@@ -240,6 +240,9 @@ body.pub .phone{max-width:520px;width:100%;margin:0 auto;border:0;border-radius:
 .top .who{color:var(--mut);white-space:nowrap}
 .pubMsg{display:grid;place-items:center;min-height:100vh;padding:20px}.pubMsg .card{max-width:420px;text-align:center}
 @media (max-width:700px){.top .who{display:none}}
+
+a.opt{color:inherit;text-decoration:none}
+a.opt span:last-child{color:#25d366}
 </style></head><body><div id="app"></div><div id="modal"></div>
 <script>window.AIB_CFG={url:"https://zhnrrucozrvyyuvlreol.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpobnJydWNvenJ2eXl1dmxyZW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQ4NjEsImV4cCI6MjExMjg2MDg2MX0.lSi3eMQxCA8SRIQdgzTAh1xkyUgrskfywVXlGSSgbmc"};</script>
 <script>
@@ -2820,6 +2823,12 @@ TCOLL.forEach(c=>S.d[c]=[]);
 const T = k=>(L[S.lang]||L.ru)[k]||L.ru[k];
 const modName = m=>S.lang==='kk'?m.kk:S.lang==='en'?m.en:m.n;
 const tenant = ()=>S.tenants.find(t=>t.id===S.tid);
+const waNum = t=>{ let d=String((t&&t.phone)||'').replace(/\D/g,''); if(d.length===11&&d[0]==='8') d='7'+d.slice(1); if(d.length===10) d='7'+d; return d.length===11?d:''; };
+function icsFile(ev, t){ const p=n=>String(n).padStart(2,'0'); const [h,m]=ev.time.split(':').map(Number); const st=new Date(ev.date+'T00:00:00'); st.setHours(h,m,0,0); const en=new Date(st.getTime()+(ev.dur||30)*60000);
+  const f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`; const x=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AiBastau//CRM//RU','BEGIN:VEVENT','UID:'+Date.now()+'@aibastau.kz','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),
+    'SUMMARY:'+x(ev.title+(t?' · '+t.name:'')),'LOCATION:'+x([t&&t.city,t&&t.address].filter(Boolean).join(', ')),'DESCRIPTION:'+x(t&&t.phone?'Телефон: '+t.phone:''),
+    'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+x(ev.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'); }
 const has = k=>{ const t=tenant(); return !!(t&&t.modules&&t.modules[k]); };
 const ROLEPAGES = {admin:['dash','calendar','clients','services','cash','stock','online','whatsapp','mailing','loyalty','certs','subs','reviews','deals','aibot','medcard','kaspi','shop'], master:['dash','calendar','clients','medcard','reviews']};
 const allowed = k=>S.role==='owner'||(ROLEPAGES[S.role.startsWith('m:')?'master':S.role]||[]).includes(k);
@@ -3437,7 +3446,7 @@ async function botAsk(q){
 const CL={
  ru:{book:'Записаться онлайн',anyStaff:'Любой свободный специалист',anyStaffS:'Покажем всё свободное время',mine:'Мои записи',mineB:'Мои записи и бонусы',certChk:'Проверить сертификат',contacts:'Контакты',daily:'Ежедневно',reviews:n=>n+' отзывов',chooseSvc:'Выберите услугу',min:'мин',staffT:null,noSlots:'Нет свободного времени, выберите другой день',
   dep:m=>`Предоплата ${m} через Kaspi, остальное после визита. При неявке предоплата не возвращается.`,name:'Ваше имя',phone:'Телефон',payBook:m=>`Оплатить ${m} и записаться`,bookAt:(d,t)=>`Записаться на ${d}, ${t}`,done:'Готово!',
-  booked:(d,t,sv,st)=>`Вы записаны на ${d} в ${t}: ${sv}, ${st}.`,depOk:m=>` Предоплата ${m} получена (демо).`,inJournal:' Запись уже в журнале бизнеса.',ank1:'Заполнить анкету до визита',ank1s:'Мастер подготовится заранее',home:'На главную',back:'← Назад',
+  booked:(d,t,sv,st)=>`Вы записаны на ${d} в ${t}: ${sv}, ${st}.`,depOk:m=>` Предоплата ${m} получена (демо).`,inJournal:' Запись уже в журнале бизнеса.',ank1:'Заполнить анкету до визита',cal:'Добавить в календарь',wa:'Написать в WhatsApp',waMsg:(d,t,sv,st,n)=>`Здравствуйте! Онлайн-запись: ${d} в ${t}, ${sv}${st?', мастер '+st:''}. Меня зовут ${n}.`,ank1s:'Мастер подготовится заранее',home:'На главную',back:'← Назад',
   find:'Найти',yourPhone:'Ваш телефон',hello:n=>`Здравствуйте, ${n}!`,noFuture:'Будущих записей нет',notFound:'Клиент с таким номером не найден',ank2:'Заполнить анкету здоровья',ank2s:'1 минута, один раз',
   card:'Карта клиента',bonus:'Бонусы',left:n=>`осталось ${n}`,qrHint:'Покажите QR на кассе: бонусы начислятся и спишутся автоматически.',check:'Проверить',validTo:d=>`действует до ${d}`,certNo:'Сертификат не найден',
   ankH:'Анкета перед визитом',ankSub:n=>`${n}, ответы увидит только ваш мастер.`,haveQ:'Есть ли у вас',allergy:'Аллергия на препараты, масла',no:'Нет',wish:'Пожелания к процедуре',wishPh:'Например: мягкое давление',
@@ -3448,7 +3457,7 @@ const CL={
   contra:['Беременность','Гипертония','Варикоз','Онкология','Кожные заболевания','Эпилепсия','Недавние операции','Ничего из этого'],mon:null,wd:null},
  kk:{book:'Онлайн жазылу',anyStaff:'Кез келген бос маман',anyStaffS:'Барлық бос уақытты көрсетеміз',mine:'Менің жазылуларым',mineB:'Жазылуларым және бонустарым',certChk:'Сертификатты тексеру',contacts:'Байланыс',daily:'Күн сайын',reviews:n=>n+' пікір',chooseSvc:'Қызметті таңдаңыз',min:'мин',staffT:'Маманды таңдаңыз',noSlots:'Бос уақыт жоқ, басқа күнді таңдаңыз',
   dep:m=>`Kaspi арқылы ${m} алдын ала төлем, қалғанын келгеннен кейін төлейсіз. Келмеген жағдайда алдын ала төлем қайтарылмайды.`,name:'Атыңыз',phone:'Телефон',payBook:m=>`${m} төлеп, жазылу`,bookAt:(d,t)=>`${d}, ${t} уақытына жазылу`,done:'Дайын!',
-  booked:(d,t,sv,st)=>`Сіз ${d}, ${t} уақытына жазылдыңыз: ${sv}, ${st}.`,depOk:m=>` ${m} алдын ала төлем қабылданды (демо).`,inJournal:' Жазылу бизнес журналында тұр.',ank1:'Келгенге дейін сауалнаманы толтыру',ank1s:'Маман алдын ала дайындалады',home:'Басты бетке',back:'← Артқа',
+  booked:(d,t,sv,st)=>`Сіз ${d}, ${t} уақытына жазылдыңыз: ${sv}, ${st}.`,depOk:m=>` ${m} алдын ала төлем қабылданды (демо).`,inJournal:' Жазылу бизнес журналында тұр.',ank1:'Келгенге дейін сауалнаманы толтыру',cal:'Күнтізбеге қосу',wa:'WhatsApp-қа жазу',waMsg:(d,t,sv,st,n)=>`Сәлеметсіз бе! Онлайн жазылу: ${d}, ${t}, ${sv}${st?', шебер '+st:''}. Менің атым ${n}.`,ank1s:'Маман алдын ала дайындалады',home:'Басты бетке',back:'← Артқа',
   find:'Іздеу',yourPhone:'Телефоныңыз',hello:n=>`Сәлеметсіз бе, ${n}!`,noFuture:'Алдағы жазылулар жоқ',notFound:'Бұл нөмірмен клиент табылмады',ank2:'Денсаулық сауалнамасын толтыру',ank2s:'1 минут, бір рет',
   card:'Клиент картасы',bonus:'Бонустар',left:n=>`${n} қалды`,qrHint:'Кассада QR көрсетіңіз: бонустар автоматты түрде есептеліп, шегеріледі.',check:'Тексеру',validTo:d=>`${d} дейін жарамды`,certNo:'Сертификат табылмады',
   ankH:'Келу алдындағы сауалнама',ankSub:n=>`${n}, жауаптарды тек сіздің маманыңыз көреді.`,haveQ:'Сізде бар ма',allergy:'Дәрілерге, майларға аллергия',no:'Жоқ',wish:'Процедураға тілектер',wishPh:'Мысалы: жұмсақ қысым',
@@ -3460,7 +3469,7 @@ const CL={
   mon:['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'],wd:['Жс','Дс','Сс','Ср','Бс','Жм','Сб']},
  en:{book:'Book online',anyStaff:'Any available specialist',anyStaffS:'We will show all free times',mine:'My bookings',mineB:'My bookings and bonuses',certChk:'Check a gift card',contacts:'Contacts',daily:'Daily',reviews:n=>n+' reviews',chooseSvc:'Choose a service',min:'min',staffT:'Choose a specialist',noSlots:'No free time, please pick another day',
   dep:m=>`Prepay ${m} via Kaspi, the rest after your visit. The prepayment is not refunded if you miss the visit.`,name:'Your name',phone:'Phone',payBook:m=>`Pay ${m} and book`,bookAt:(d,t)=>`Book for ${d}, ${t}`,done:'Done!',
-  booked:(d,t,sv,st)=>`You are booked for ${d} at ${t}: ${sv}, ${st}.`,depOk:m=>` Prepayment of ${m} received (demo).`,inJournal:' The booking is already in the business calendar.',ank1:'Fill in the form before your visit',ank1s:'Your specialist will prepare in advance',home:'Home',back:'← Back',
+  booked:(d,t,sv,st)=>`You are booked for ${d} at ${t}: ${sv}, ${st}.`,depOk:m=>` Prepayment of ${m} received (demo).`,inJournal:' The booking is already in the business calendar.',ank1:'Fill in the form before your visit',cal:'Add to calendar',wa:'Message on WhatsApp',waMsg:(d,t,sv,st,n)=>`Hello! Online booking: ${d} at ${t}, ${sv}${st?', with '+st:''}. My name is ${n}.`,ank1s:'Your specialist will prepare in advance',home:'Home',back:'← Back',
   find:'Find',yourPhone:'Your phone',hello:n=>`Hello, ${n}!`,noFuture:'No upcoming bookings',notFound:'No client with this number',ank2:'Fill in the health form',ank2s:'1 minute, only once',
   card:'Client card',bonus:'Bonuses',left:n=>`${n} left`,qrHint:'Show the QR at checkout: bonuses are added and spent automatically.',check:'Check',validTo:d=>`valid until ${d}`,certNo:'Gift card not found',
   ankH:'Pre-visit form',ankSub:n=>`${n}, only your specialist will see your answers.`,haveQ:'Do you have',allergy:'Allergy to medicines or oils',no:'None',wish:'Wishes for the procedure',wishPh:'For example: gentle pressure',
@@ -3534,7 +3543,7 @@ function clientView(){
   const t=tenant(); const n=niche(); const A=S.app; const bookable=has('calendar')&&S.d.services.some(s=>num(s.dur)>0);
   let body='';
   if(rentState(t).k==='blocked') body=`<h3>${ct('blockedH')}</h3><p>${ct('blockedP')}</p><div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div></div>`;
-  else if(A.step==='done'){ const dc=A.cid&&byId(S.d.clients,A.cid); body=`<h2>${ct('done')}</h2><p>${esc(A.msg||'')}</p>${has('medcard')&&dc&&!(dc.med&&dc.med.signedAt)?`<button class="opt" data-act="appAnketa" data-cid="${esc(dc.id)}" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${ct('ank1')}<div class="sm" style="font-weight:500;opacity:.85">${ct('ank1s')}</div></span><span>→</span></button>`:''}<button class="opt" data-act="appStep" data-s="home">${ct('home')}</button>`; }
+  else if(A.step==='done'){ const dc=A.cid&&byId(S.d.clients,A.cid); body=`<h2>${ct('done')}</h2><p>${esc(A.msg||'')}</p>${has('medcard')&&dc&&!(dc.med&&dc.med.signedAt)?`<button class="opt" data-act="appAnketa" data-cid="${esc(dc.id)}" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${ct('ank1')}<div class="sm" style="font-weight:500;opacity:.85">${ct('ank1s')}</div></span><span>→</span></button>`:''}${A.ev?`<button class="opt" data-act="appIcs"><span>${ct('cal')}</span><span>📅</span></button>`:''}${A.ev&&waNum(tenant())?`<a class="opt" href="https://wa.me/${waNum(tenant())}?text=${encodeURIComponent(A.ev.wa||'')}" target="_blank" rel="noopener"><span>${ct('wa')}</span><span>→</span></a>`:''}<button class="opt" data-act="appStep" data-s="home">${ct('home')}</button>`; }
   else if(A.step==='anketa'){ const ac=byId(S.d.clients,A.cid); const done=ac&&ac.med&&ac.med.signedAt;
     body= !ac? `<p class="mut">${esc(ct('ankOld'))}</p>` : done? `<h3>${ct('ankAlready')}</h3><p class="mut">${cdt(ac.med.signedAt)}. ${esc(ct('thanks',String(ac.name).split(' ')[0]))}</p>` :
     `<h3>${ct('ankH')}</h3><p class="mut sm" style="margin-top:-6px">${esc(ct('ankSub',String(ac.name).split(' ')[0]))}</p><form class="fm" data-form="appAnketa">
@@ -3654,6 +3663,7 @@ const ACT = {
   aiAsk:d=>aiAsk(d.q), botAsk:d=>botAsk(d.q), botReset:()=>{ S.bot=[]; render(); },
   // client app
   appStep:d=>{ S.app={...S.app,step:d.s,time:null}; render(); },
+  appIcs:()=>{ const A=S.app; if(!A.ev) return; try{ const b=new Blob([icsFile(A.ev,tenant())],{type:'text/calendar'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='zapis.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }catch(e){ toast('Не удалось создать файл календаря'); } },
   appAnketa:d=>{ S.app={step:'anketa',cid:d.cid}; render(); },
   sigClear:()=>{ S.app.sig=null; const c=$('#sig'); if(c) c.getContext('2d').clearRect(0,0,c.width,c.height); },
   wallet:d=>{ if(WAL[S.lang]) return toast(WAL[S.lang][d.k==='apple'?'apple':'google']); toast(d.k==='apple'?'Карта появится в Apple Wallet после регистрации Apple Developer (нужен DUNS). Бонусы и абонемент на ней обновляются сами.':'Карта появится в Google Wallet после подключения Google Pay API. Бонусы и абонемент на ней обновляются сами.'); },
@@ -3776,7 +3786,7 @@ const FORMS = {
     if(!cid) cid=await Store.add(P('clients'),{name:f.name,phone:f.phone,source:'Онлайн-запись',createdAt:today(),tags:['Новый'],bonus:0});
     const dep=depositOf(sv); const aid=await Store.add(P('appts'),{clientId:cid,serviceId:A.svc,staffId:A.staff,date:A.date,time:A.time,dur:num(sv.dur)||30,price:num(sv.price),status:'booked',source:'online',note:dep?'Предоплата '+money(dep):'',deposit:dep});
     if(dep) await Store.add(P('payments'),{date:today(),amount:dep,method:'kaspi',type:'income',apptId:aid,clientId:cid,staffId:A.staff,serviceId:A.svc,note:'Предоплата: '+sv.name});
-    S.app={step:'done',cid,msg:ct('booked',cdt(A.date),A.time,sv.name,sName(A.staff))+(dep?ct('depOk',money(dep)):'')+ct('inJournal')}; render(); },
+    S.app={step:'done',cid,ev:{date:A.date,time:A.time,dur:num(sv.dur)||30,title:sv.name,wa:ct('waMsg',cdt(A.date),A.time,sv.name,sName(A.staff),f.name)},msg:ct('booked',cdt(A.date),A.time,sv.name,sName(A.staff))+(dep?ct('depOk',money(dep)):'')+ct('inJournal')}; render(); },
   appAnketa:async f=>{ const A=S.app; const c=byId(S.d.clients,A.cid); if(!c) return; if(!A.sig){ toast(ct('signNeed')); return; }
     const contra=Object.keys(f).filter(k=>k.startsWith('k_')).map(k=>f[k]).filter(x=>x!=='Ничего из этого');
     const med={...(c.med||{}),allergy:f.allergy||'Нет',contra:contra.join(', ')||'Нет',wish:f.wish||'',consent:true,signedAt:today(),sig:A.sig,online:true};
@@ -4054,7 +4064,7 @@ loginView = function(){
 async function afterLogin(){ await loadMe(); if(!S.me){ toast('Не удалось войти, попробуйте ещё раз'); return; } stopData(); startData(); S.login={step:'phone'}; const h=homeHash(); if(location.hash==='#'+h) route(); else location.hash=h; }
 FORMS.login1 = async f=>{ const email=phoneEmail(f.phone); if(!email){ toast('Проверьте номер телефона'); return; } S.login={step:'phone',phone:f.phone};
   const {error}=await sb.auth.signInWithPassword({email,password:f.password}); if(error){ toast(/fetch|network/i.test(error.message)?'Нет связи с сервером':'Неверный номер или пароль'); return; } await afterLogin(); };
-FORMS.boot1 = async f=>{ try{ await fnCall('users',{action:'bootstrap',name:f.name,phone:f.phone,password:f.password,code:f.code}); }catch(e){ toast(e.message); return; }
+FORMS.boot1 = async f=>{ try{ await fnCall('users',{action:'bootstrap',name:f.name,phone:f.phone,password:f.password,code:String(f.code||'').replace(/\s/g,'')}); }catch(e){ toast(e.message); return; }
   const {error}=await sb.auth.signInWithPassword({email:phoneEmail(f.phone),password:f.password}); if(error){ toast(error.message); return; } toast('Готово, вы главный администратор AiBastau'); await afterLogin(); };
 ACT.bootForm = ()=>{ S.login={step:'boot'}; render(); };
 ACT.loginBack = ()=>{ S.login={step:'phone'}; render(); };
@@ -4092,7 +4102,7 @@ FORMS.appBook = async f=>{ const A=S.app; const sv=byId(S.d.services,A.svc);
   if(error){ toast(error.message||ct('taken')); S.app.time=null; await loadBusy(); render(); return; }
   S.d.clients=[{id:data.client_id,name:f.name,med:data.signed?{signedAt:today()}:null}];
   const dep=data.deposit?` Предоплата ${money(data.deposit)}: салон пришлёт счёт Kaspi.`:'';
-  S.app={step:'done',tid:S.tid,cid:data.client_id,token:data.token,msg:ct('booked',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id))+dep};
+  S.app={step:'done',tid:S.tid,cid:data.client_id,token:data.token,ev:{date:A.date,time:A.time,dur:num(sv&&sv.dur)||30,title:sv?sv.name:'',wa:ct('waMsg',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id),f.name)},msg:ct('booked',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id))+dep};
   await loadBusy(); render(); };
 ACT.appAnketa = d=>{ S.app={step:'anketa',cid:d.cid,token:S.app.token,tid:S.tid}; render(); };
 FORMS.appAnketa = async f=>{ const A=S.app; if(!A.sig){ toast(ct('signNeed')); return; } if(!A.token){ toast('Ссылка на анкету устарела'); return; }
