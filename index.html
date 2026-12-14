@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiBastau — CRM, онлайн-запись и приложения для бизнеса</title>
+<meta name="description" content="AiBastau — CRM-платформа для салонов, клиник и сервисного бизнеса: онлайн-запись, ИИ-администратор 24/7, предоплата, карты лояльности в Wallet. Плюс сайты и мобильные приложения под ключ. Казахстан.">
+<meta property="og:title" content="AiBastau — CRM и приложения для бизнеса">
+<meta property="og:description" content="Онлайн-запись, ИИ-администратор 24/7, предоплата, Wallet-карты, сайты и приложения под ключ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aibastau.kz/">
+<meta name="theme-color" content="#0b1f1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2;--surface:#fff;--ink:#0b1f1c;--ink-2:#30423f;--muted:#64736f;--line:#e4e1d8;
+  --brand:#0f766e;--brand-ink:#0b5a54;--brand-soft:#e3f2ef;--accent:#f59e0b;--dark:#0b1f1c;
+  --r:20px;--shadow:0 1px 2px rgba(11,31,28,.04),0 8px 28px rgba(11,31,28,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+a{color:var(--brand);text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--brand-ink);background:var(--brand-soft);padding:6px 12px;border-radius:999px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.25)}
+.btn-primary:hover{background:var(--brand-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-light{background:#fff;color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.85);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);letter-spacing:-.03em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.logo b{color:var(--brand)}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a{color:var(--ink-2);font-size:15px;font-weight:500}
+.menu a:hover{color:var(--brand)}
+.menu .btn{padding:10px 18px;font-size:15px;color:#fff}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px);margin:18px 0 0;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#0f766e,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.trust div{font-size:14px;color:var(--muted)}
+.trust b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+
+/* mockup */
+.mock{position:relative}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.panel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e4e1d8;display:block}
+.panel-title{font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px}
+.kpi small{color:var(--muted);font-size:12px;display:block}
+.kpi strong{font-size:20px;letter-spacing:-.02em}
+.kpi .up{color:#15803d;font-size:12px;font-weight:600}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px}
+.slot time{color:var(--muted);font-weight:600;font-size:13px}
+.slot .who b{display:block;font-size:14px}
+.slot .who span{color:var(--muted);font-size:12px}
+.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tag.paid{background:#dcfce7;color:#166534}.tag.ai{background:#e0e7ff;color:#3730a3}.tag.new{background:#fef3c7;color:#92400e}
+.chat{position:absolute;left:-28px;bottom:-24px;width:250px;background:var(--dark);color:#e6f2ef;border-radius:18px;padding:14px;box-shadow:0 18px 40px rgba(11,31,28,.25);font-size:13px}
+.chat .row{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;margin-top:6px}
+.chat .me{background:#14b8a6;color:#04201c;margin-left:28px}
+.chat small{opacity:.7;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+section{padding:96px 0}
+.head{max-width:760px;margin-bottom:48px}
+.head .eyebrow{margin-bottom:16px}
+
+/* niches */
+.niches{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.niche{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500}
+
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.card h3{font-size:20px;margin:16px 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feature-big{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--dark);color:#e6f2ef;border:0}
+.feature-big h3{color:#fff;font-size:26px}
+.feature-big p{color:#a9c1bc}
+.feature-big .ico{background:rgba(20,184,166,.15)}
+.feature-big .ico svg{stroke:#5eead4}
+.bubble{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;font-size:14px}
+.bubble p{color:#cfe3df;margin:0 0 10px}
+.bubble p:last-child{margin:0}
+.bubble .b{color:#5eead4;font-weight:600}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.app h3{font-size:19px}
+.app ul{margin:14px 0 0;padding:0;list-style:none}
+.app li{padding:7px 0 7px 26px;position:relative;color:var(--ink-2);font-size:15px;border-top:1px dashed var(--line)}
+.app li:first-child{border-top:0}
+.app li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--brand);position:relative}
+.plan.featured::before{content:"Популярный";position:absolute;top:-13px;left:28px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.plan h3{margin:0;font-size:20px}
+.price{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:14px 0 2px}
+.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan .desc{color:var(--muted);font-size:15px;margin:0 0 18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.plan li{padding:8px 0 8px 26px;position:relative;font-size:15px;color:var(--ink-2)}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+.note{margin-top:22px;color:var(--muted);font-size:14.5px;display:flex;gap:24px;flex-wrap:wrap}
+.note span::before{content:"• ";color:var(--brand)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* portfolio */
+.work .card{display:flex;flex-direction:column;gap:6px}
+.work .pill{align-self:flex-start;font-size:12px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);padding:4px 10px;border-radius:999px}
+.work .card a{margin-top:auto;padding-top:14px;font-weight:600}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{position:relative;padding-top:64px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;top:24px;left:28px;font-weight:800;font-size:15px;color:var(--brand)}
+.step h3{font-size:18px;margin:0 0 6px}
+
+/* guarantee */
+.guarantee{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--brand-soft);border:1px solid #c9e7e1;border-radius:24px;padding:32px}
+.guarantee .big{font-size:56px;font-weight:800;color:var(--brand);letter-spacing:-.04em;line-height:1}
+.guarantee h3{font-size:22px;margin-bottom:6px}
+.guarantee p{margin:0;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted)}
+
+/* cta / contact */
+.cta{background:var(--dark);color:#e6f2ef;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#a9c1bc}
+form.lead-form{background:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;color:var(--ink)}
+form.lead-form label{font-size:13px;font-weight:600;color:var(--ink-2)}
+form.lead-form input,form.lead-form select,form.lead-form textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:6px}
+form.lead-form textarea{min-height:84px;resize:vertical}
+form.lead-form small{color:var(--muted);font-size:12.5px}
+
+/* requisites */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.req dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:15px}
+.req dt{color:var(--muted)}
+.req dd{margin:0;font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{color:var(--ink-2)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  .hero-grid,.cta{grid-template-columns:1fr}
+  .grid3,.apps,.pricing{grid-template-columns:1fr 1fr}
+  .svc,.steps{grid-template-columns:1fr 1fr}
+  .feature-big{grid-column:span 2}
+  .chat{left:auto;right:12px}
+}
+@media (max-width:720px){
+  section{padding:68px 0}
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu .btn{margin-top:12px;border:0}
+  .burger{display:block}
+  .grid3,.grid2,.apps,.pricing,.svc,.steps,.req{grid-template-columns:1fr}
+  .feature-big{grid-column:auto;grid-template-columns:1fr}
+  .guarantee{grid-template-columns:1fr;text-align:left}
+  .cta{padding:32px 22px}
+  .req dl{grid-template-columns:120px 1fr}
+  .chat{position:relative;left:0;right:0;bottom:0;width:auto;margin-top:14px}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="AiBastau, на главную"><span class="logo-mark">Ai</span><span>Ai<b>Bastau</b></span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#platform">Платформа</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#services">Разработка</a>
+      <a href="#work">Кейсы</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn btn-primary" href="#contact">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">CRM нового поколения · Казахстан</span>
+      <h1>Записи, клиенты и деньги вашего бизнеса <em>в одном приложении</em></h1>
+      <p class="lead">AiBastau — CRM-платформа для салонов, клиник и сервисного бизнеса. Онлайн-запись, ИИ-администратор 24/7, предоплата, напоминания и карты лояльности в Apple и Google Wallet. Подключим и перенесём вашу базу сами.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Получить демо</a>
+        <a class="btn btn-ghost" href="#platform">Что умеет платформа</a>
+      </div>
+      <div class="trust">
+        <div><b>24/7</b>ИИ отвечает клиентам</div>
+        <div><b>14 дней</b>гарантия возврата</div>
+        <div><b>RU · KZ · EN</b>языки интерфейса</div>
+      </div>
+    </div>
+
+    <div class="mock reveal" aria-hidden="true">
+      <div class="panel">
+        <div class="panel-top"><div class="dots"><i></i><i></i><i></i></div><div class="panel-title">Сегодня · Массажный салон</div><div></div></div>
+        <div class="kpis">
+          <div class="kpi"><small>Записей</small><strong>18</strong> <span class="up">+4</span></div>
+          <div class="kpi"><small>Выручка</small><strong>146k ₸</strong></div>
+          <div class="kpi"><small>Загрузка</small><strong>87%</strong></div>
+        </div>
+        <div class="slots">
+          <div class="slot"><time>10:00</time><div class="who"><b>Айгерим К.</b><span>Классический массаж · 60 мин</span></div><span class="tag paid">Предоплата</span></div>
+          <div class="slot"><time>11:30</time><div class="who"><b>Дмитрий С.</b><span>Спортивный массаж · 90 мин</span></div><span class="tag ai">Записал ИИ</span></div>
+          <div class="slot"><time>13:00</time><div class="who"><b>Мадина Т.</b><span>Антицеллюлитный · 45 мин</span></div><span class="tag new">Новый клиент</span></div>
+          <div class="slot"><time>15:00</time><div class="who"><b>Ерлан Б.</b><span>Массаж спины · 30 мин</span></div><span class="tag paid">Предоплата</span></div>
+        </div>
+      </div>
+      <div class="chat">
+        <small>ИИ-администратор · WhatsApp</small>
+        <div class="row">Здравствуйте! Есть время на массаж завтра вечером?</div>
+        <div class="row me">Да, свободно 18:00 и 19:30. Записать вас?</div>
+        <div class="row">18:00 подойдёт 👍</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NICHES -->
+<section style="padding-top:56px;padding-bottom:40px">
+  <div class="wrap reveal">
+    <p style="margin:0;color:var(--muted);font-weight:600">Подходит для любого бизнеса, который работает по записи</p>
+    <div class="niches">
+      <span class="niche">💆 Массажные салоны</span><span class="niche">💅 Салоны красоты</span><span class="niche">✨ Лазерная эпиляция</span><span class="niche">🦷 Клиники и стоматологии</span><span class="niche">🏋️ Фитнес и студии</span><span class="niche">🚗 Автосервисы</span><span class="niche">🎓 Учебные центры</span><span class="niche">🎁 Подарочные сертификаты</span><span class="niche">🍽️ Рестораны</span><span class="niche">🛍️ Магазины</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Платформа</span>
+      <h2>Всё, что нужно владельцу, администратору и мастеру</h2>
+      <p class="lead">Включайте только нужные модули. Платформа растёт вместе с вашим бизнесом.</p>
+    </div>
+    <div class="grid3">
+      <div class="card feature-big reveal">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v3l2 3H3l2-3v-3a7 7 0 0 1 7-7z"/><path d="M9 19a3 3 0 0 0 6 0"/></svg></div>
+          <h3>ИИ-администратор 24/7</h3>
+          <p>Отвечает клиентам в WhatsApp, Instagram и Telegram, подбирает свободное время и сам записывает в журнал. Даже ночью и в выходные.</p>
+        </div>
+        <div class="bubble">
+          <p>«Сколько стоит массаж спины?»</p>
+          <p class="b">— 8 000 ₸ за 30 минут. Ближайшее окно сегодня в 17:00, записать?</p>
+          <p>«Да, на 17:00»</p>
+          <p class="b">— Готово! Ссылка на предоплату отправлена ✅</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Онлайн-запись</h3>
+        <p>Красивая страница записи для клиентов, журнал по мастерам и кабинетам, перенос записи в один клик.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>Предоплата при записи</h3>
+        <p>Клиент вносит предоплату через Kaspi или карту. Меньше неявок и пустых окон.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Напоминания и «пора снова»</h3>
+        <p>Автоматические напоминания о визите и приглашения вернуться, когда подходит срок следующей процедуры.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="16" cy="14.5" r="2"/></svg></div>
+        <h3>Карта в Apple и Google Wallet</h3>
+        <p>Бонусы, абонементы и сертификаты прямо в телефоне клиента, без установки отдельного приложения.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+        <h3>Анкеты и медкарта</h3>
+        <p>Онлайн-анкета с подписью до визита, история процедур и противопоказания в карточке клиента.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Отчёт владельцу каждый день</h3>
+        <p>Выручка, загрузка мастеров, новые и вернувшиеся клиенты. Короткая сводка приходит каждое утро.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/></svg></div>
+        <h3>Роли и доступы</h3>
+        <p>Владелец, администратор и мастер видят только своё. Вход по SMS, без паролей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE APPS -->
+<section style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Три интерфейса</span>
+      <h2>Один бизнес, три удобных приложения</h2>
+    </div>
+    <div class="apps">
+      <div class="card app reveal">
+        <h3>Веб-панель</h3>
+        <p>Для администратора и владельца</p>
+        <ul><li>Журнал записей и расписание</li><li>Клиентская база и история</li><li>Склад, кассы, отчёты</li><li>Настройка модулей и цен</li></ul>
+      </div>
+      <div class="card app reveal">
+        <h3>Приложение владельца</h3>
+        <p>Бизнес в кармане</p>
+        <ul><li>Выручка и загрузка в реальном времени</li><li>Уведомления о записях и оплатах</li><li>Утренний отчёт</li><li>Контроль сотрудников</li></ul>
+      </div>
+      <div class="card app reveal">
+        <h3>Приложение клиента</h3>
+        <p>Запись в два касания</p>
+        <ul><li>Выбор услуги, мастера и времени</li><li>Предоплата и чеки</li><li>Бонусы и абонементы</li><li>Брендирование под ваш бизнес</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Тарифы</span>
+      <h2>Понятная аренда без скрытых платежей</h2>
+      <p class="lead">Ежемесячная оплата счётом Kaspi. Подключение и перенос базы делаем сами.</p>
+    </div>
+    <div class="pricing">
+      <div class="card plan reveal">
+        <h3>Старт</h3>
+        <div class="price">29 000 ₸ <small>/ мес</small></div>
+        <p class="desc">Для небольшой студии или частного мастера</p>
+        <ul><li>Онлайн-запись и журнал</li><li>Клиентская база</li><li>SMS и WhatsApp-напоминания</li><li>Отчёт владельцу</li></ul>
+        <a class="btn btn-ghost" href="#contact">Выбрать</a>
+      </div>
+      <div class="card plan featured reveal">
+        <h3>Бизнес</h3>
+        <div class="price">49 000 ₸ <small>/ мес</small></div>
+        <p class="desc">Для салона или клиники с командой</p>
+        <ul><li>Всё из тарифа «Старт»</li><li>Предоплата при записи</li><li>ИИ-администратор 24/7</li><li>3 модуля на выбор</li><li>Роли сотрудников</li></ul>
+        <a class="btn btn-primary" href="#contact">Выбрать</a>
+      </div>
+      <div class="card plan reveal">
+        <h3>Про</h3>
+        <div class="price">79 000 ₸ <small>/ мес</small></div>
+        <p class="desc">Для сетей и требовательного бизнеса</p>
+        <ul><li>Всё из тарифа «Бизнес»</li><li>Все модули</li><li>Карты в Apple и Google Wallet</li><li>Брендированное приложение клиента</li><li>Приоритетная поддержка</li></ul>
+        <a class="btn btn-ghost" href="#contact">Выбрать</a>
+      </div>
+    </div>
+    <div class="note reveal">
+      <span>Подключение — от 100 000 ₸, под ключ с переносом базы — 200 000 ₸</span>
+      <span>Дополнительные модули — от 3 000 ₸ / мес</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee reveal">
+      <div class="big">14</div>
+      <div><h3>Дней гарантии возврата</h3><p>Если в первые 14 дней платформа вам не подойдёт, вернём оплату за месяц. Без лишних вопросов.</p></div>
+      <a class="btn btn-primary" href="#contact">Попробовать</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Разработка под ключ</span>
+      <h2>Нужно своё решение? Сделаем</h2>
+      <p class="lead">Кроме платформы, разрабатываем сайты, мобильные приложения и ботов под задачи конкретного бизнеса.</p>
+    </div>
+    <div class="svc">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Сайты</h3><p>Лендинги и сайты компаний с формами заявок, аналитикой и SEO.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Мобильные приложения</h3><p>iOS и Android: каталог, запись, бонусы, push-уведомления.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V4M9 13h.01M15 13h.01"/></svg></div><h3>Чат-боты</h3><p>Боты для WhatsApp, Telegram и Instagram с ИИ и записью.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><h3>Интеграции</h3><p>Kaspi, 1С, WhatsApp Business API, Google и Яндекс.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Кейсы</span>
+      <h2>Проекты, которые уже работают</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><span class="pill">Сервисная компания</span><h3>ServicePRO</h3><p>Система для сервисной компании в Атырау: учёт объектов, сметы, планировки и 3D-проекты помещений.</p></div>
+      <div class="card reveal"><span class="pill">Салон красоты</span><h3>Deva Laser Studio</h3><p>Сайт студии лазерной эпиляции: услуги, цены и запись клиентов.</p><a href="https://devalaserstudio.kz" target="_blank" rel="noopener">devalaserstudio.kz →</a></div>
+      <div class="card reveal"><span class="pill">Пилот</span><h3>Массажный салон</h3><p>Первый бизнес на платформе AiBastau: онлайн-запись, предоплата 30% и ИИ-администратор.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Как подключиться</span>
+      <h2>От заявки до первых записей — за несколько дней</h2>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><h3>Демо</h3><p>Показываем платформу на примере вашей ниши, отвечаем на вопросы.</p></div>
+      <div class="card step reveal"><h3>Настройка</h3><p>Заводим услуги, мастеров, цены и график. Переносим вашу базу клиентов.</p></div>
+      <div class="card step reveal"><h3>Обучение</h3><p>Учим администратора и мастеров. Подключаем WhatsApp и оплату.</p></div>
+      <div class="card step reveal"><h3>Поддержка</h3><p>Остаёмся на связи, обновляем платформу и добавляем модули.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Вопросы</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Сколько времени занимает подключение?</summary><p>Обычно от 2 до 5 рабочих дней: настройка услуг и сотрудников, перенос базы, обучение команды.</p></details>
+      <details><summary>Можно перенести базу из другой CRM?</summary><p>Да. Переносим клиентов, историю визитов и абонементы из Excel, YCLIENTS, Altegio и других систем. Это входит в подключение.</p></details>
+      <details><summary>Как оплачивается аренда?</summary><p>Раз в месяц счётом на Kaspi для ТОО и ИП. Работаем по договору с закрывающими документами.</p></details>
+      <details><summary>Что будет, если вовремя не оплатить?</summary><p>3 дня доступ сохраняется в режиме просмотра, затем аккаунт приостанавливается. Данные не удаляются.</p></details>
+      <details><summary>Где хранятся данные клиентов?</summary><p>На защищённых облачных серверах с резервным копированием. Доступ разграничен по ролям, каждый сотрудник видит только своё.</p></details>
+      <details><summary>Есть ли пробный период?</summary><p>Вместо триала мы даём гарантию: если в первые 14 дней платформа не подойдёт, вернём оплату за месяц.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Покажем платформу на примере вашего бизнеса</h2>
+        <p class="lead" style="color:#a9c1bc">Оставьте заявку, мы свяжемся в течение рабочего дня и проведём демо онлайн или у вас в офисе.</p>
+        <p style="margin-top:22px">✉️ <a href="mailto:ramazan@aibastau.kz" style="color:#5eead4">ramazan@aibastau.kz</a></p>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <div><label for="f-name">Имя</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-phone">Телефон или WhatsApp</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+7"></div>
+        <div><label for="f-biz">Сфера бизнеса</label>
+          <select id="f-biz" name="biz"><option>Массажный салон</option><option>Салон красоты</option><option>Клиника</option><option>Фитнес / студия</option><option>Автосервис</option><option>Другое</option></select></div>
+        <div><label for="f-msg">Комментарий</label><textarea id="f-msg" name="msg" placeholder="Что хотите автоматизировать?"></textarea></div>
+        <button class="btn btn-primary" type="submit">Получить демо</button>
+        <small>Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html">политикой конфиденциальности</a>.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- REQUISITES -->
+<section id="company" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:28px"><h2 style="font-size:28px">Реквизиты</h2></div>
+    <div class="req reveal">
+      <div class="card">
+        <dl>
+          <dt>Наименование</dt><dd>ТОО «AiBastau»</dd>
+          <dt>БИН</dt><dd>170140010271</dd>
+          <dt>Директор</dt><dd>Гаджикулиев Рамазан Дмитриевич</dd>
+          <dt>Адрес</dt><dd>Республика Казахстан, г. Атырау, пр. Азаттык, 26, офис 3</dd>
+          <dt>Email</dt><dd><a href="mailto:ramazan@aibastau.kz">ramazan@aibastau.kz</a></dd>
+        </dl>
+      </div>
+      <div class="card" lang="en">
+        <dl>
+          <dt>Legal name</dt><dd>AiBastau LLP</dd>
+          <dt>BIN</dt><dd>170140010271</dd>
+          <dt>Director</dt><dd>Ramazan Gadzhikuliev</dd>
+          <dt>Address</dt><dd>26 Azattyk Avenue, office 3, Atyrau, Republic of Kazakhstan</dd>
+          <dt>Email</dt><dd><a href="mailto:ramazan@aibastau.kz">ramazan@aibastau.kz</a></dd>
+          <dt>Website</dt><dd>aibastau.kz</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#top" style="font-size:18px"><span class="logo-mark" style="width:28px;height:28px;font-size:12px">Ai</span><span>Ai<b>Bastau</b></span></a><div style="margin-top:10px">© 2026 ТОО «AiBastau» · Атырау, Казахстан</div></div>
+    <nav><a href="#platform">Платформа</a><a href="#pricing">Тарифы</a><a href="#services">Разработка</a><a href="#company">Реквизиты</a><a href="/privacy.html">Политика конфиденциальности</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  document.getElementById('leadForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,body='Имя: '+f.name.value+'\nТелефон: '+f.phone.value+'\nСфера: '+f.biz.value+'\n\n'+f.msg.value;
+    location.href='mailto:ramazan@aibastau.kz?subject='+encodeURIComponent('Заявка с сайта AiBastau')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
