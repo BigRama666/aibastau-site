@@ -5,6 +5,10 @@ const PROD = !!window.AIB_CFG; // боевая версия на aibastau.kz (и
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n=>(Math.round(Number(n)||0)).toLocaleString('ru-RU')+' ₸';
 const num = v=>{ const n=Number(String(v??'').replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; };
+// Настройки бизнеса попадают в разметку только через эти проверки (часы числом 0–24, цвет только #RRGGBB, ссылка только Kaspi).
+const hh = v=>Math.min(24,Math.max(0,num(v)));
+const hFrom = t=>hh(((t||{}).hours||{}).from??9), hTo = t=>hh(((t||{}).hours||{}).to??21);
+const safeColor = (v,def='')=>/^#[0-9a-f]{3,8}$/i.test(String(v||''))?String(v):def;
 const today = ()=>ymd(new Date());
 const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const WD = ['вс','пн','вт','ср','чт','пт','сб'];
@@ -350,7 +354,7 @@ function pEditTenant(id){
    <div class="two"><label>Тариф<select name="plan">${PLANS.map(p=>`<option value="${p.k}" ${p.k===t.plan?'selected':''}>${p.n} · ${money(p.p)}</option>`).join('')}</select></label><label>Подключение<select name="setup">${SETUP.map(p=>`<option value="${p.k}" ${p.k===t.setup?'selected':''}>${p.n} · ${money(p.p)}</option>`).join('')}</select></label></div>
    <div class="two"><label>Скидка, %<input type="number" name="discount" min="0" max="90" value="${esc(t.discount||0)}"></label><label>Индивидуальная цена в месяц, ₸ (пусто = по прайсу)<input type="number" name="customPrice" value="${esc(t.customPrice||'')}"></label></div>
    <div class="two"><label>Цена подключения, ₸ (пусто = по прайсу)<input type="number" name="setupCustom" value="${esc(t.setupCustom||'')}"></label><label>Оплачено до<input type="date" name="paidUntil" value="${esc(t.paidUntil||'')}"></label></div>
-   <div class="two"><label>Цвет бренда<input type="color" name="color" value="${esc(t.color||n.color)}" style="height:44px"></label><label>Часы работы<div class="row"><input name="from" type="number" min="0" max="23" value="${(t.hours||{}).from??9}" style="width:80px"> – <input name="to" type="number" min="1" max="24" value="${(t.hours||{}).to??21}" style="width:80px"></div></label></div>
+   <div class="two"><label>Цвет бренда<input type="color" name="color" value="${esc(t.color||n.color)}" style="height:44px"></label><label>Часы работы<div class="row"><input name="from" type="number" min="0" max="23" value="${hFrom(t)}" style="width:80px"> – <input name="to" type="number" min="1" max="24" value="${hTo(t)}" style="width:80px"></div></label></div>
    ${logoField(t)}
    <div class="row"><button class="pri">Сохранить</button></div></form>
   <div class="card" style="margin-top:14px"><div class="row sb"><h2 style="margin:0">Конструктор модулей</h2><button class="sm" data-act="applyNiche" data-id="${esc(t.id)}">Сбросить к шаблону ниши</button></div><p class="mut sm">Включение и выключение срабатывает сразу: модуль появляется или исчезает в панели бизнеса. Данные модуля при выключении сохраняются.</p>${modToggles(t.modules||{},'tMod')}</div>
@@ -483,7 +487,7 @@ function bClients(){
 function bStaff(){
   const n=niche(); const pay=S.d.payments.filter(p=>p.type==='income'&&inR(p.date,periodRange('month')));
   return head(esc(n.staffTs),'Сотрудники, их процент и выручка за текущий месяц',`<button class="pri" data-act="editStaff">+ Добавить</button>`)+
-  `<div class="grid g3">${S.d.staff.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(s=>{ const r=sum(pay.filter(p=>p.staffId===s.id),p=>p.amount); return `<div class="card click" data-act="editStaff" data-id="${esc(s.id)}" style="cursor:pointer;border-top:5px solid ${esc(s.color)}"><h3>${esc(s.name)} ${s.active===false?'<span class="pill bad">не работает</span>':''}</h3><div class="mut sm">${esc(s.role||'')}</div><div class="mut sm">${esc(s.phone||'')}</div><div class="sm" style="margin-top:6px">${Array.isArray(s.days)&&s.days.length<7?WD7.filter(x=>s.days.includes(x[1])).map(x=>x[0]).join(', '):'Без выходных'}${s.from||s.to?` · ${s.from||(tenant().hours||{}).from||9}:00–${s.to||(tenant().hours||{}).to||21}:00`:''}${Array.isArray(s.svcs)&&s.svcs.length?` · ${s.svcs.length} услуг`:''}</div><div class="row sb" style="margin-top:10px"><span>Выручка за месяц</span><b>${money(r)}</b></div><div class="row sb"><span>Процент</span><b>${esc(s.percent||0)}%</b></div></div>`; }).join('')||'<div class="card empty">Пока никого</div>'}</div>`;
+  `<div class="grid g3">${S.d.staff.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(s=>{ const r=sum(pay.filter(p=>p.staffId===s.id),p=>p.amount); return `<div class="card click" data-act="editStaff" data-id="${esc(s.id)}" style="cursor:pointer;border-top:5px solid ${esc(s.color)}"><h3>${esc(s.name)} ${s.active===false?'<span class="pill bad">не работает</span>':''}</h3><div class="mut sm">${esc(s.role||'')}</div><div class="mut sm">${esc(s.phone||'')}</div><div class="sm" style="margin-top:6px">${Array.isArray(s.days)&&s.days.length<7?WD7.filter(x=>s.days.includes(x[1])).map(x=>x[0]).join(', '):'Без выходных'}${s.from||s.to?` · ${num(s.from)||hFrom(tenant())}:00–${num(s.to)||hTo(tenant())}:00`:''}${Array.isArray(s.svcs)&&s.svcs.length?` · ${s.svcs.length} услуг`:''}</div><div class="row sb" style="margin-top:10px"><span>Выручка за месяц</span><b>${money(r)}</b></div><div class="row sb"><span>Процент</span><b>${esc(s.percent||0)}%</b></div></div>`; }).join('')||'<div class="card empty">Пока никого</div>'}</div>`;
 }
 function bServices(){
   const cats=[...new Set(S.d.services.map(s=>s.cat||'Без категории'))];
@@ -538,7 +542,7 @@ function sleeping(days){ const st=clientStats(); const lim=addDays(today(),-days
 
 /* --- modules --- */
 function siteCodeCard(){
-  const link=bookLink(S.tid), col=tenant().color||niche().color||'#101418';
+  const link=bookLink(S.tid), col=safeColor(tenant().color)||safeColor(niche().color)||'#101418';
   const btn=`<a href="${link}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 26px;border-radius:12px;background:${col};color:#fff;font:600 16px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none">Записаться онлайн</a>`;
   const frame=`<iframe src="${link}" title="Онлайн-запись" loading="lazy" style="width:100%;max-width:480px;height:780px;border:0;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,.12)"></iframe>`;
   return `<div class="card" style="margin-bottom:14px"><h2>На сайт бизнеса</h2><p class="mut sm" style="margin-top:0">Скопируйте код и вставьте на сайт: в Tilda это блок «HTML-код» (T123), в WordPress блок «Произвольный HTML». Услуги, цены и свободное время подтянутся сами.</p>
@@ -548,7 +552,7 @@ function siteCodeCard(){
 function bOnline(){
   const on=S.d.appts.filter(a=>a.source==='online');
   return head('Онлайн-запись и приложение клиента','Клиент записывается сам: из Instagram, 2GIS, WhatsApp или приложения',`<button class="pri" data-act="nav" data-h="c-${esc(S.tid)}">Открыть приложение клиента</button>`)+
-  `<div class="grid g3" style="margin-bottom:14px"><div class="kpi hi"><span>Онлайн-записей всего</span><b>${on.length}</b></div><div class="kpi"><span>За 30 дней</span><b>${on.filter(a=>a.date>=addDays(today(),-29)).length}</b></div><div class="kpi"><span>Часы для записи</span><b>${(tenant().hours||{}).from??9}:00–${(tenant().hours||{}).to??21}:00</b></div></div>
+  `<div class="grid g3" style="margin-bottom:14px"><div class="kpi hi"><span>Онлайн-записей всего</span><b>${on.length}</b></div><div class="kpi"><span>За 30 дней</span><b>${on.filter(a=>a.date>=addDays(today(),-29)).length}</b></div><div class="kpi"><span>Часы для записи</span><b>${hFrom(tenant())}:00–${hTo(tenant())}:00</b></div></div>
   <div class="card" style="margin-bottom:14px"><h2>Ссылка для Instagram, 2GIS и WhatsApp</h2><div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap"><div id="olqr" class="qrBox" style="margin:0"></div><div class="grow" style="min-width:240px">
    <p style="margin-top:0">Поставьте ссылку в шапку профиля Instagram и в карточку 2GIS, а QR распечатайте на ресепшн и на зеркала.</p>
    <div class="row"><input id="olLink" readonly value="${esc(bookLink(S.tid))}" style="flex:1;width:auto"><button data-act="copyField" data-f="olLink">Копировать</button></div>
@@ -604,7 +608,9 @@ const certLive = c=>certSold(c)&&c.status!=='used'&&num(c.balance)>0&&!(c.expire
 const certDays = ()=>Math.min(1095,Math.max(30,num(tenant()&&tenant().certDays)||180));
 const certNoms = t=>(Array.isArray(t&&t.certNoms)&&t.certNoms.length?t.certNoms:[10000,20000,30000,50000]).map(Number).filter(x=>x>=1000).slice(0,6);
 const giftUrl = c=>c&&c.token?(window.AIB_CFG?location.origin+location.pathname:'https://aibastau.kz/app/')+'#g-'+c.token:'';
-const newCode = ()=>{ let c; do{ c='AB-'+(1000+Math.floor(Math.random()*9000))+'-'+(1000+Math.floor(Math.random()*9000)); }while((S.d.certs||[]).some(x=>String(x.code).toLowerCase()===c.toLowerCase())); return c; };
+// Номер сертификата: 8 случайных знаков без похожих (0/O, 1/I/L), криптостойкий генератор, как в базе (app.cert_code).
+const CODE_ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const newCode = ()=>{ let c; do{ const b=crypto.getRandomValues(new Uint8Array(8)); const x=Array.from(b,v=>CODE_ABC[v%32]).join(''); c='AB-'+x.slice(0,4)+'-'+x.slice(4); }while((S.d.certs||[]).some(y=>String(y.code).toLowerCase()===c.toLowerCase())); return c; };
 const uuid4 = ()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{ const r=Math.random()*16|0; return (ch==='x'?r:(r&3|8)).toString(16); });
 const GIFT_KEY='aib_gift';
 const giftToks = tid=>{ try{ return (JSON.parse(localStorage.getItem(GIFT_KEY)||'{}')[tid])||[]; }catch(e){ return []; } };
@@ -733,7 +739,7 @@ function bSettings(){
   const t=tenant();
   return head(T('settings'),'Данные бизнеса')+`<form class="card fm" data-form="tenantInfo" data-id="${esc(t.id)}" style="max-width:640px"><div class="two"><label>Название<input name="name" value="${esc(t.name)}"></label><label>Телефон<input name="phone" value="${esc(t.phone||'')}"></label></div>
   <div class="two"><label>Город<input name="city" value="${esc(t.city||'')}"></label><label>Цвет бренда<input type="color" name="color" value="${esc(t.color||'#1f6feb')}" style="height:44px"></label></div>
-  <label>Часы работы<div class="row"><input name="from" type="number" min="0" max="23" value="${(t.hours||{}).from??9}" style="width:80px"> – <input name="to" type="number" min="1" max="24" value="${(t.hours||{}).to??21}" style="width:80px"></div></label>${logoField(t)}<button class="pri">Сохранить</button></form>
+  <label>Часы работы<div class="row"><input name="from" type="number" min="0" max="23" value="${hFrom(t)}" style="width:80px"> – <input name="to" type="number" min="1" max="24" value="${hTo(t)}" style="width:80px"></div></label>${logoField(t)}<button class="pri">Сохранить</button></form>
   <div class="card" style="margin-top:14px;max-width:640px"><h2>Подключённые модули</h2><p>${MODULES.filter(m=>has(m.k)).map(m=>esc(m.n)).join(', ')}</p><p class="mut sm">Чтобы добавить модуль, напишите в AiBastau. Тариф: ${esc(tenantPrice(t).planName)}, ${money(tenantPrice(t).total)} в месяц.</p></div>`;
 }
 
@@ -797,7 +803,7 @@ async function botAsk(q){
         if(!cid) cid=await Store.add(P('clients'),{name,phone,source:'WhatsApp',createdAt:today(),tags:['Новый'],bonus:0});
         await Store.add(P('appts'),{clientId:cid,serviceId,staffId,date,time,dur:num(sv.dur)||30,price:num(sv.price),status:'booked',source:'ai',note:'Записал ИИ-администратор'}); return {ok:true}; }},
   ];
-  const wd0=new Date(); const intro=`Ты вежливый администратор «${t.name}» (${n.n}, ${t.city||''}), отвечаешь клиентам в WhatsApp. Сегодня ${today()} (${WD[wd0.getDay()]}), сейчас ${pad(wd0.getHours())}:${pad(wd0.getMinutes())}. Часы работы ${(t.hours||{}).from??9}:00–${(t.hours||{}).to??21}:00. Отвечай на языке клиента (русский или казахский), коротко, 1–3 предложения, как живой человек, без Markdown. Цены и время бери только из инструментов. Предлагай 2–3 конкретных времени. Перед записью уточни имя и телефон. После записи подтверди дату, время, услугу и мастера.\n\nСообщение клиента: `;
+  const wd0=new Date(); const intro=`Ты вежливый администратор «${t.name}» (${n.n}, ${t.city||''}), отвечаешь клиентам в WhatsApp. Сегодня ${today()} (${WD[wd0.getDay()]}), сейчас ${pad(wd0.getHours())}:${pad(wd0.getMinutes())}. Часы работы ${hFrom(t)}:00–${hTo(t)}:00. Отвечай на языке клиента (русский или казахский), коротко, 1–3 предложения, как живой человек, без Markdown. Цены и время бери только из инструментов. Предлагай 2–3 конкретных времени. Перед записью уточни имя и телефон. После записи подтверди дату, время, услугу и мастера.\n\nСообщение клиента: `;
   const msgs=S.bot.filter(m=>m.t&&!m.sys).map((m,i)=>({role:m.r==='user'?'user':'assistant',content:(i===0?intro:'')+m.t}));
   const qm=S.bot[S.bot.length-1]; const out={r:'assistant',t:'…'}; S.bot.push(out); render();
   try{ const res=await sample(msgs,{tools,cache:false,onText:({text})=>{ out.t=text; const el=$('#bchat'); if(el&&el.lastElementChild){ el.lastElementChild.textContent=text; el.scrollTop=el.scrollHeight; } }}); out.t=res.text||out.t; }
@@ -941,7 +947,7 @@ function clientView(){
     <button class="pri" style="background:var(--tc);border-color:var(--tc)">${ct('giftNext')}</button>${agreeLink('agreeBuy')}</form>`; }
   else if(A.step==='giftPay'){ const g=A.gift||{};
     body=`<h3>${ct('giftPayH')}</h3>${giftCardHtml({...g,status:'pending'},t)}<p style="margin:2px 0">${esc(ct('giftPayP',money(g.nominal)))}</p>
-    ${t.kaspiLink?`<a class="opt" href="${esc(t.kaspiLink)}" target="_blank" rel="noopener" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${esc(ct('payKaspi',money(g.nominal)))}</span><span style="color:#fff">→</span></a>`:''}
+    ${kaspiOk(t.kaspiLink)?`<a class="opt" href="${esc(t.kaspiLink)}" target="_blank" rel="noopener" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${esc(ct('payKaspi',money(g.nominal)))}</span><span style="color:#fff">→</span></a>`:''}
     ${t.kaspiPhone?`<p class="mut sm" style="margin:0">${esc(t.kaspiLink?ct('kaspiTo',t.kaspiPhone):ct('kaspiTo2',t.kaspiPhone))}</p>`:''}${!t.kaspiLink&&!t.kaspiPhone?`<div class="note">${esc(ct('giftNoKaspi'))}</div>`:''}
     <button class="opt" data-act="appGifts"><span>${ct('myGifts')}</span><span>→</span></button>`; }
   else if(A.step==='gifts'){ const L=A.list||[];
@@ -956,7 +962,7 @@ function clientView(){
     <button class="opt" data-act="appStep" data-s="mine"><span>${has('loyalty')?ct('mineB'):ct('mine')}</span><span>→</span></button>
     ${has('certs')?`<button class="opt" data-act="appStep" data-s="gift"><span>${ct('giftBuy')}<div class="mut sm" style="font-weight:500">${ct('giftBuyS')}</div></span><span>🎁</span></button>${giftToks(t.id).length?`<button class="opt" data-act="appGifts"><span>${ct('myGifts')}</span><span>→</span></button>`:''}<button class="opt" data-act="appStep" data-s="cert"><span>${ct('certChk')}</span><span>→</span></button>`:''}
     ${has('reviews')&&S.d.reviews.length?`<div class="card"><b>★ ${(sum(S.d.reviews,r=>r.rating)/S.d.reviews.length).toFixed(1)}</b> <span class="mut sm">${ct('reviews',S.d.reviews.length)}</span>${(()=>{ const rv=S.d.reviews.find(r=>String(r.text||'').trim()); return rv?`<div class="sm" style="margin-top:6px">«${esc(rv.text)}»</div>`:''; })()}</div>`:''}
-    <div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div><div class="mut">${ct('daily')} ${(t.hours||{}).from??9}:00–${(t.hours||{}).to??21}:00</div></div>`; }
+    <div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div><div class="mut">${ct('daily')} ${hFrom(t)}:00–${hTo(t)}:00</div></div>`; }
   const back=A.step&&!['home','done','giftView'].includes(A.step)?`<button class="ghost sm" data-act="appStep" data-s="home" style="color:#fff;padding:0;min-height:28px">${ct('back')}</button>`:'';
   return `<div class="ph"><div class="grow"><h1>Приложение клиента</h1><p>Так клиенты «${esc(t.name)}» записываются и проверяют бонусы. Работает по-настоящему: запись сразу появляется в журнале бизнеса.</p></div></div>
   <div class="phoneWrap"><div class="phone" style="--tc:${esc(t.color||'#1f6feb')}"><div class="ph-top"><div class="row sb" style="min-height:28px">${back||'<span></span>'}<div class="lsw" role="group" aria-label="Язык">${[['ru','RU'],['kk','ҚАЗ'],['en','EN']].map(([l,x])=>`<button class="${S.lang===l?'on':''}" data-act="setLang" data-l="${l}">${x}</button>`).join('')}</div></div><div class="row" style="gap:12px;flex-wrap:nowrap;margin-top:6px">${brandMark(t,'bm lg')}<div><b>${esc(t.name)}</b><span>${esc((NICHE_L[S.lang]||{})[t.niche]||n.n)}</span></div></div></div><div class="ph-body">${body}${installHtml('client')}<div class="poweredBy">${esc(ct('powered')).replace('{A}','<b>AiBastau</b>')}</div></div></div>
@@ -1029,7 +1035,7 @@ const ACT = {
   delClient:d=>confirmBox('Удалить клиента? История визитов останется в журнале.',async()=>{ await Store.del(P('clients')+'/'+d.id); }),
   editStaff:d=>{ const s=d.id?byId(S.d.staff,d.id):{color:COLORS[S.d.staff.length%COLORS.length],percent:40,active:true}; modal(mh(d.id?'Сотрудник':'Новый сотрудник')+`<form class="fm" data-form="staff" data-id="${esc(d.id||'')}"><div class="two"><label>Имя<input name="name" value="${esc(s.name||'')}" required></label><label>Должность<input name="role" value="${esc(s.role||'')}"></label></div><div class="two"><label>Телефон<input name="phone" value="${esc(s.phone||'')}"></label><label>Процент от услуг<input type="number" name="percent" value="${esc(s.percent??40)}"></label></div><div class="two"><label>Цвет в журнале<input type="color" name="color" value="${esc(s.color)}" style="height:44px"></label><label class="row" style="color:var(--ink)"><input type="checkbox" name="active" ${s.active!==false?'checked':''} style="width:20px;height:20px"> Работает</label></div>
   <div class="sm" style="font-weight:700">Рабочие дни</div><div class="chips">${WD7.map(([l,k])=>`<label class="chip"><input type="checkbox" name="wd_${k}" ${!Array.isArray(s.days)||s.days.includes(k)?'checked':''}> ${l}</label>`).join('')}</div>
-  <div class="two"><label>Начало дня (пусто = как у бизнеса)<input type="number" name="from" min="0" max="23" value="${esc(s.from||'')}" placeholder="${esc((tenant().hours||{}).from??9)}"></label><label>Конец дня<input type="number" name="to" min="1" max="24" value="${esc(s.to||'')}" placeholder="${esc((tenant().hours||{}).to??21)}"></label></div>
+  <div class="two"><label>Начало дня (пусто = как у бизнеса)<input type="number" name="from" min="0" max="23" value="${esc(s.from||'')}" placeholder="${esc(hFrom(tenant()))}"></label><label>Конец дня<input type="number" name="to" min="1" max="24" value="${esc(s.to||'')}" placeholder="${esc(hTo(tenant()))}"></label></div>
   ${S.d.services.length?`<div class="sm" style="font-weight:700">Какие услуги делает <span class="mut" style="font-weight:500">(ничего не выбрано = все)</span></div><div class="chips" style="max-height:160px;overflow:auto">${S.d.services.filter(x=>num(x.dur)>0).map(x=>`<label class="chip"><input type="checkbox" name="sv_${esc(x.id)}" ${Array.isArray(s.svcs)&&s.svcs.includes(x.id)?'checked':''}> ${esc(x.name)}</label>`).join('')}</div>`:''}
   <div class="row"><button class="pri">Сохранить</button>${d.id?`<span class="grow"></span><button type="button" class="ghost danger" data-act="delDoc" data-p="staff/${esc(d.id)}">Удалить</button>`:''}</div></form>`,true); },
   editService:d=>{ const s=d.id?byId(S.d.services,d.id):{dur:60,price:5000,materials:[]}; const m=(s.materials||[])[0]||{}; modal(mh(d.id?'Услуга':'Новая услуга')+`<form class="fm" data-form="service" data-id="${esc(d.id||'')}"><div class="two"><label>Категория<input name="cat" value="${esc(s.cat||'')}" list="cats"><datalist id="cats">${[...new Set(S.d.services.map(x=>x.cat))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label>Название<input name="name" value="${esc(s.name||'')}" required></label></div><div class="two"><label>Цена, ₸<input type="number" name="price" value="${esc(s.price)}"></label><label>Длительность, мин (0 для товара)<input type="number" name="dur" value="${esc(s.dur)}"></label></div><label>Повторять через, дней (для напоминаний, пусто = по категории)<input type="number" name="repeat" value="${esc(s.repeat||'')}" placeholder="${esc(repeatDays(s)||'')}"></label>${has('stock')?`<div class="two"><label>Расход со склада<select name="itemId"><option value="">Нет</option>${opts(S.d.stock,m.itemId)}</select></label><label>Количество<input type="number" step="0.1" name="qty" value="${esc(m.qty||1)}"></label></div>`:''}<div class="row"><button class="pri">Сохранить</button>${d.id?`<span class="grow"></span><button type="button" class="ghost danger" data-act="delDoc" data-p="services/${esc(d.id)}">Удалить</button>`:''}</div></form>`); },
@@ -1264,7 +1270,7 @@ document.addEventListener('drop',async e=>{ const id=S.dragId; const sl=e.target
   if(clash){ toast(`Это время занято: ${clash.time} ${cName(clash.clientId)}`); render(); return; }
   await Store.update(P('appts')+'/'+id,{staffId:st,time:tm}); toast(`Перенесено на ${tm}, ${sName(st)}`); });
 function afterRender(){
-  const kq=$('#kqr'); if(kq&&!kq.dataset.on){ kq.dataset.on=1; if(window.QRCode&&tenant()&&tenant().kaspiLink) new QRCode(kq,{text:tenant().kaspiLink,width:170,height:170}); else kq.remove(); }
+  const kq=$('#kqr'); if(kq&&!kq.dataset.on){ kq.dataset.on=1; if(window.QRCode&&tenant()&&kaspiOk(tenant().kaspiLink)) new QRCode(kq,{text:tenant().kaspiLink,width:170,height:170}); else kq.remove(); }
   for(const id of ['tgqr','tgbq']){ const el=$('#'+id); if(el&&!el.dataset.on){ el.dataset.on=1; if(window.QRCode) new QRCode(el,{text:el.dataset.url,width:150,height:150}); else el.remove(); } }
   const oq=$('#olqr'); if(oq&&!oq.dataset.on){ oq.dataset.on=1; if(window.QRCode) new QRCode(oq,{text:bookLink(S.tid),width:140,height:140}); else oq.remove(); }
   const q=$('#wqr'); if(q&&!window.QRCode) q.remove(); if(q&&window.QRCode){ try{ new QRCode(q,{text:q.dataset.code,width:84,height:84,colorDark:'#101418',colorLight:'#ffffff'}); }catch(e){} }

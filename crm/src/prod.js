@@ -389,34 +389,43 @@ FORMS.appBook = async f=>{ const A=S.app; const sv=byId(S.d.services,A.svc); con
   const {data,error}=await sb.rpc('book_online',{t:S.tid,p_service:A.svc,p_staff:A.staff==='any'?'any':A.staff,p_date:A.date,p_time:A.time,p_name:f.name,p_phone:f.phone});
   if(error){ toast(error.message||ct('taken')); S.app.time=null; await loadBusy(); render(); return; }
   addTok(S.tid,data.token);
-  S.d.clients=[{id:data.client_id,name:f.name,med:data.signed?{signedAt:today()}:null}];
+  // limited: номер уже есть в базе салона. Ключ открывает только эту запись: без анкеты и Telegram (их присылает салон).
+  S.d.clients=[{id:data.client_id||'new',name:f.name,med:data.signed||data.limited?{signedAt:today()}:null}];
   let extra='';
   if(A.resched){ const {error:ce}=await sb.rpc('client_cancel',{token:A.resched.tok,p_appt:A.resched.id}); extra=' '+(ce?ct('reschedFail',ce.message):ct('reschedDone'))+'.'; }
   const dep=data.deposit?(t.kaspiLink||t.kaspiPhone?` Предоплата ${money(data.deposit)} через Kaspi.`:` Предоплата ${money(data.deposit)}: салон пришлёт счёт Kaspi.`):'';
-  S.app={step:'done',tid:S.tid,cid:data.client_id,token:data.token,ev:{date:A.date,time:A.time,dur:num(sv&&sv.dur)||30,title:sv?sv.name:'',wa:ct('waMsg',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id),f.name)},msg:ct('booked',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id))+dep+extra,
-    payUrl:data.deposit&&t.kaspiLink?t.kaspiLink:'', payLabel:ct('payKaspi',money(data.deposit)), payNote:data.deposit&&t.kaspiPhone?ct('kaspiTo',t.kaspiPhone):''};
-  const bot=has('telegram')?await tgBotName():null; if(bot) S.app.tgUrl='https://t.me/'+bot+'?start=c_'+data.token;
+  S.app={step:'done',tid:S.tid,cid:data.limited?null:data.client_id,token:data.limited?null:data.token,ev:{date:A.date,time:A.time,dur:num(sv&&sv.dur)||30,title:sv?sv.name:'',wa:ct('waMsg',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id),f.name)},msg:ct('booked',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id))+dep+extra,
+    payUrl:data.deposit&&kaspiOk(t.kaspiLink)?t.kaspiLink:'', payLabel:ct('payKaspi',money(data.deposit)), payNote:data.deposit&&t.kaspiPhone?ct('kaspiTo',t.kaspiPhone):''};
+  const bot=has('telegram')&&!data.limited?await tgBotName():null; if(bot) S.app.tgUrl='https://t.me/'+bot+'?start=c_'+data.token;
   await loadBusy(); render(); };
 
 /* ---- «Мои записи»: ключ клиента хранится только на его телефоне ---- */
 const TOKS_KEY='aib_tok';
 const getToks = tid=>{ try{ return (JSON.parse(localStorage.getItem(TOKS_KEY)||'{}')[tid])||[]; }catch(e){ return []; } };
-const addTok = (tid,tok)=>{ if(!tid||!tok) return; try{ const all=JSON.parse(localStorage.getItem(TOKS_KEY)||'{}'); all[tid]=[tok,...(all[tid]||[]).filter(x=>x!==tok)].slice(0,3); localStorage.setItem(TOKS_KEY,JSON.stringify(all)); }catch(e){} };
+const addTok = (tid,tok)=>{ if(!tid||!tok) return; try{ const all=JSON.parse(localStorage.getItem(TOKS_KEY)||'{}'); all[tid]=[tok,...(all[tid]||[]).filter(x=>x!==tok)].slice(0,10); localStorage.setItem(TOKS_KEY,JSON.stringify(all)); }catch(e){} };
+const dropTok = (tid,tok)=>{ try{ const all=JSON.parse(localStorage.getItem(TOKS_KEY)||'{}'); all[tid]=(all[tid]||[]).filter(x=>x!==tok); localStorage.setItem(TOKS_KEY,JSON.stringify(all)); }catch(e){} };
 const canChange = (a,h)=>{ const [y,m,d]=a.date.split('-').map(Number); const [hh,mm]=String(a.time).split(':').map(Number); return new Date(y,m-1,d,hh,mm).getTime()-h*3600e3>Date.now(); };
 async function loadMy(){ const out=[];
-  for(const tok of getToks(S.tid)){ const {data}=await sb.rpc('client_appts',{token:tok}); if(data&&data.tenant_id===S.tid) out.push({...data,token:tok}); }
-  const bot=has('telegram')&&out.length?await tgBotName():null;
+  for(const tok of getToks(S.tid)){ const {data,error}=await sb.rpc('client_appts',{token:tok}); if(error) continue;
+    if(!data||(data.limited&&!(data.appts||[]).length)){ dropTok(S.tid,tok); continue; }   // ключ устарел: запись прошла, отменена или удалена
+    if(data.tenant_id===S.tid) out.push({...data,token:tok}); }
+  const bot=has('telegram')&&out.some(c=>!c.limited)?await tgBotName():null;
   if(S.app.step==='my'){ S.app.loading=false; S.app.my=out; S.app.tgBot=bot; render(); } }
 ACT.appMy = async ()=>{ S.app={step:'my',tid:S.tid,loading:true}; render(); await loadMy(); };
 myView = ()=>{ const A=S.app; const head=`<h3>${has('loyalty')?ct('mineB'):ct('mine')}</h3>`;
   if(A.loading) return head+'<p class="mut">…</p>';
   const my=A.my||[]; if(!my.length) return head+`<p class="mut">${ct('noFuture')}</p>`;
-  return head+my.map(c=>`<p style="margin:0 0 8px">${esc(ct('hello',String(c.name).split(' ')[0]))}</p>
-    ${has('loyalty')?`<div class="card sm" style="margin-bottom:10px"><b>${ct('bonus')}</b>: ${money(c.bonus)}</div>`:''}
-    ${has('medcard')&&!c.signed?`<a class="opt" href="#f-${esc(c.token)}"><span>${ct('ank2')}<div class="mut sm" style="font-weight:500">${ct('ank2s')}</div></span><span>→</span></a>`:''}
-    ${A.tgBot?`<a class="opt" href="https://t.me/${esc(A.tgBot)}?start=c_${esc(c.token)}" target="_blank" rel="noopener"><span>${ct('tgRem')}</span><span>✈️</span></a>`:''}
-    ${c.appts.map(a=>{ const ok=a.status==='booked'&&canChange(a,c.cancelHours); return `<div class="card" style="margin-bottom:10px"><div class="row sb"><b>${cdt(a.date)}, ${esc(a.time)}</b>${cpill(a.status)}</div><div class="mut sm">${esc(a.service||'')}${a.staff?' · '+esc(a.staff):''}</div>
-      ${ok?`<div class="row" style="margin-top:8px"><button class="sm" data-act="myResched" data-tok="${esc(c.token)}" data-id="${esc(a.id)}" data-svc="${esc(a.serviceId||'')}" data-staff="${esc(a.staffId||'')}">${ct('resched')}</button><button class="sm ghost danger" data-act="myCancel" data-tok="${esc(c.token)}" data-id="${esc(a.id)}">${ct('cancel')}</button></div>`:a.status==='booked'?`<div class="mut sm" style="margin-top:6px">${ct('tooLate')}${tenant().phone?': '+esc(tenant().phone):''}</div>`:''}</div>`; }).join('')||`<p class="mut">${ct('noFuture')}</p>`}`).join('')+`<p class="mut sm">${esc(ct('cancelRule',my[0].cancelHours))}</p>`; };
+  // Постоянный ключ (если есть) даёт имя, бонусы, анкету и Telegram; разовые ключи добавляют только свои записи.
+  const main=my.find(c=>!c.limited)||my[0]; const seen=new Set();
+  const appts=my.flatMap(c=>(c.appts||[]).map(a=>({...a,tok:c.token,ch:c.cancelHours}))).filter(a=>!seen.has(a.id)&&seen.add(a.id))
+    .sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+  return head+`<p style="margin:0 0 8px">${esc(ct('hello',String(main.name).split(' ')[0]))}</p>
+    ${has('loyalty')&&!main.limited?`<div class="card sm" style="margin-bottom:10px"><b>${ct('bonus')}</b>: ${money(main.bonus)}</div>`:''}
+    ${has('medcard')&&!main.limited&&!main.signed?`<a class="opt" href="#f-${esc(main.token)}"><span>${ct('ank2')}<div class="mut sm" style="font-weight:500">${ct('ank2s')}</div></span><span>→</span></a>`:''}
+    ${A.tgBot&&!main.limited?`<a class="opt" href="https://t.me/${esc(A.tgBot)}?start=c_${esc(main.token)}" target="_blank" rel="noopener"><span>${ct('tgRem')}</span><span>✈️</span></a>`:''}
+    ${appts.map(a=>{ const ok=a.status==='booked'&&canChange(a,a.ch); return `<div class="card" style="margin-bottom:10px"><div class="row sb"><b>${cdt(a.date)}, ${esc(a.time)}</b>${cpill(a.status)}</div><div class="mut sm">${esc(a.service||'')}${a.staff?' · '+esc(a.staff):''}</div>
+      ${ok?`<div class="row" style="margin-top:8px"><button class="sm" data-act="myResched" data-tok="${esc(a.tok)}" data-id="${esc(a.id)}" data-svc="${esc(a.serviceId||'')}" data-staff="${esc(a.staffId||'')}">${ct('resched')}</button><button class="sm ghost danger" data-act="myCancel" data-tok="${esc(a.tok)}" data-id="${esc(a.id)}">${ct('cancel')}</button></div>`:a.status==='booked'?`<div class="mut sm" style="margin-top:6px">${ct('tooLate')}${tenant().phone?': '+esc(tenant().phone):''}</div>`:''}</div>`; }).join('')||`<p class="mut">${ct('noFuture')}</p>`}
+    <p class="mut sm">${esc(ct('cancelRule',main.cancelHours))}</p>`; };
 ACT.myCancel = d=>{ modal(mh(esc(ct('cancelQ')))+`<div class="row"><button class="pri" id="myCx" style="background:var(--bad);border-color:var(--bad);color:#fff">${esc(ct('yesCancel'))}</button><button data-act="close">${esc(ct('keep'))}</button></div>`);
   $('#myCx').onclick=async()=>{ closeModal(); const {error}=await sb.rpc('client_cancel',{token:d.tok,p_appt:d.id}); if(error){ toast(error.message); return; } toast(ct('cancelled')); await loadBusy(); await loadMy(); }; };
 ACT.myResched = d=>{ const st=S.d.staff.some(x=>x.id===d.staff)?d.staff:null; S.app={step:st?'time':'staff',tid:S.tid,svc:d.svc,staff:st,resched:{tok:d.tok,id:d.id}}; render(); toast(ct('reschedNote')); };

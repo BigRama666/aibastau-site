@@ -3,15 +3,18 @@
 // create:    добавить владельца (только AiBastau), администратора или мастера (AiBastau или владелец)
 // reset:     сменить пароль сотруднику; remove: убрать доступ
 // team_list / team_add / team_remove: команда AiBastau (только для её участников)
+// Правило безопасности: владелец меняет пароль только тем аккаунтам, которые сам создал в своём бизнесе
+// и которые больше никуда не входят. Чужой существующий аккаунт можно добавить, но его пароль не трогаем.
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const J = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
 export const phoneEmail = (p) => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1); if (d.length === 10) d = '7' + d; return d.length === 11 ? d + '@u.aibastau.kz' : null; };
 
-async function ensureUser(admin, email, password, name) {
+async function ensureUser(admin, email, password, name, appMeta) {
   const { data: found } = await admin.rpc('admin_user_id', { p_email: email });
   if (found) return { id: found, existed: true };
   if (String(password || '').length < 8) return { error: 'Пароль для нового входа: не меньше 8 символов' };
-  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name: name || '' } });
+  // app_metadata меняет только служебный ключ, сам пользователь не может: по нему видно, какой бизнес создал аккаунт.
+  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name: name || '' }, app_metadata: appMeta || {} });
   if (error) return { error: error.message };
   return { id: data.user.id, existed: false };
 }
@@ -92,7 +95,12 @@ export async function handle(req, env, createClient) {
       const { data: st } = await admin.from('staff').select('id').eq('tenant_id', tid).eq('id', staff_id).maybeSingle();
       if (!st) return J({ error: 'Выберите сотрудника из списка' }, 400);
     }
-    const u = await ensureUser(admin, email, password, b.name); if (u.error) return J({ error: u.error }, 400);
+    const u = await ensureUser(admin, email, password, b.name, { tenant: tid }); if (u.error) return J({ error: u.error }, 400);
+    if (u.existed) {
+      // Номер уже входит в AiBastau: пароль не меняем; владельца этим путём не переназначить и не понизить.
+      const { data: cur } = await admin.from('members').select('role').eq('user_id', u.id).eq('tenant_id', tid).maybeSingle();
+      if (cur && cur.role === 'owner' && !isAdmin) return J({ error: 'Доступ владельца меняет AiBastau' }, 403);
+    }
     const { error } = await admin.from('members').upsert({ user_id: u.id, tenant_id: tid, role, staff_id, name: b.name || null, phone: b.phone || null });
     if (error) return J({ error: error.message }, 400);
     return J({ ok: true, existed: u.existed });
@@ -105,6 +113,17 @@ export async function handle(req, env, createClient) {
 
   if (b.action === 'reset') {
     if (password.length < 8) return J({ error: 'Пароль: не меньше 8 символов' }, 400);
+    const { data: tadm } = await admin.from('platform_admins').select('user_id').eq('user_id', uid).maybeSingle();
+    if (tadm) return J({ error: 'Пароль сотрудника AiBastau меняет только он сам' }, 403);
+    if (!isAdmin) {
+      const { data: au } = await admin.auth.admin.getUserById(uid);
+      const target = au && au.user;
+      const createdHere = !!(target && target.app_metadata && target.app_metadata.tenant === tid);
+      const { data: elsewhere } = await admin.from('members').select('tenant_id').eq('user_id', uid).neq('tenant_id', tid);
+      if (!createdHere || (elsewhere && elsewhere.length)) {
+        return J({ error: 'Этот сотрудник входит в AiBastau со своим паролем. Он меняет пароль сам в разделе «Мой пароль», а если забыл, напишите в AiBastau' }, 403);
+      }
+    }
     const { error } = await admin.auth.admin.updateUserById(uid, { password });
     if (error) return J({ error: error.message }, 400);
     return J({ ok: true });
