@@ -2,8 +2,14 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AiBastau CRM</title>
 <meta name="description" content="AiBastau CRM: онлайн-запись, клиенты, касса и приложение для клиентов вашего бизнеса.">
-<meta name="theme-color" content="#1f6feb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6feb'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d1014">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AiBastau">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0d1014);--card:light-dark(#ffffff,#161a20);--ink:light-dark(#101418,#e9edf2);--mut:light-dark(#5b6573,#98a2b0);--line:light-dark(#e3e6ea,#262c35);--side:#101418;--sideInk:#e9edf2;--acc:#ffd84a;--brand:#1f6feb;--ok:#1a7f37;--bad:#cf222e;--warn:#9a6700;--soft:light-dark(#f0f2f5,#1d222a)}
@@ -2863,6 +2869,7 @@ function brandMark(t,cls='bm'){ return brandOk(t.logo)?`<img class="${cls}" src=
 const bookLink = id=>window.AIB_CFG?location.origin+location.pathname+'#c-'+id:'https://aibastau.kz/r/'+id;
 const anketaHash = c=>!c?'':window.AIB_CFG?(c.anketaToken?'f-'+c.anketaToken:''):'a-'+S.tid+'-'+c.id;
 const poweredBy = ()=>`<div class="poweredBy">работает на <b>AiBastau</b></div>`;
+let installHtml = ()=>'';
 
 function go(hash){ if(location.hash==='#'+hash) route(); else location.hash=hash; }
 function route(){ closeModal();
@@ -3572,7 +3579,7 @@ function clientView(){
     <div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div><div class="mut">${ct('daily')} ${(t.hours||{}).from??9}:00–${(t.hours||{}).to??21}:00</div></div>`; }
   const back=A.step&&A.step!=='home'&&A.step!=='done'?`<button class="ghost sm" data-act="appStep" data-s="home" style="color:#fff;padding:0;min-height:28px">${ct('back')}</button>`:'';
   return `<div class="ph"><div class="grow"><h1>Приложение клиента</h1><p>Так клиенты «${esc(t.name)}» записываются и проверяют бонусы. Работает по-настоящему: запись сразу появляется в журнале бизнеса.</p></div></div>
-  <div class="phoneWrap"><div class="phone" style="--tc:${esc(t.color||'#1f6feb')}"><div class="ph-top"><div class="row sb" style="min-height:28px">${back||'<span></span>'}<div class="lsw" role="group" aria-label="Язык">${[['ru','RU'],['kk','ҚАЗ'],['en','EN']].map(([l,x])=>`<button class="${S.lang===l?'on':''}" data-act="setLang" data-l="${l}">${x}</button>`).join('')}</div></div><div class="row" style="gap:12px;flex-wrap:nowrap;margin-top:6px">${brandMark(t,'bm lg')}<div><b>${esc(t.name)}</b><span>${esc((NICHE_L[S.lang]||{})[t.niche]||n.n)}</span></div></div></div><div class="ph-body">${body}<div class="poweredBy">${esc(ct('powered')).replace('{A}','<b>AiBastau</b>')}</div></div></div>
+  <div class="phoneWrap"><div class="phone" style="--tc:${esc(t.color||'#1f6feb')}"><div class="ph-top"><div class="row sb" style="min-height:28px">${back||'<span></span>'}<div class="lsw" role="group" aria-label="Язык">${[['ru','RU'],['kk','ҚАЗ'],['en','EN']].map(([l,x])=>`<button class="${S.lang===l?'on':''}" data-act="setLang" data-l="${l}">${x}</button>`).join('')}</div></div><div class="row" style="gap:12px;flex-wrap:nowrap;margin-top:6px">${brandMark(t,'bm lg')}<div><b>${esc(t.name)}</b><span>${esc((NICHE_L[S.lang]||{})[t.niche]||n.n)}</span></div></div></div><div class="ph-body">${body}${installHtml('client')}<div class="poweredBy">${esc(ct('powered')).replace('{A}','<b>AiBastau</b>')}</div></div></div>
   <div class="card"><h2>Что видит клиент</h2><ul><li>Свободное время считается по журналу: занятые слоты скрыты.</li><li>Новый клиент сам попадает в базу по номеру телефона.</li>${has('loyalty')?'<li>Бонусный счёт по номеру телефона.</li>':''}${has('certs')?'<li>Проверка остатка подарочного сертификата.</li>':''}</ul>
   <p class="mut sm">На этапе 2 это же приложение выходит в App Store и Google Play под брендом бизнеса или в общем каталоге AiBastau.</p>
   <div class="row"><button data-act="nav" data-h="b-${esc(t.id)}-calendar">Открыть журнал бизнеса</button></div></div></div>`;
@@ -4005,6 +4012,7 @@ route = function(){
   const h=location.hash.slice(1);
   if(isPublic(h)) return routePublic(h);
   document.body.classList.remove('pub'); S.pubErr=null;
+  if(!S.me&&h===''&&isStandalone()){ let pub=null; try{ pub=localStorage.getItem('aib_pub'); }catch(e){} if(pub){ location.replace('#c-'+pub); return; } }
   if(!S.me){ if(S.pub){ S.pub=false; S.tid=null; S.tenants=[]; } S.view='login'; if(!S.login||S.login.step==='nomember') S.login={step:'phone'}; closeModal(); render(); return; }
   if(S.pub){ S.pub=false; S.tid=null; S.tenants=[]; S.tenantsLoaded=false; startData(); Store.each('tenants',null,st=>{ S.tenants=Store.list(st); S.tenantsLoaded=st.loaded; }); }
   if(h==='login'||h===''){ location.replace('#'+homeHash()); if(h==='') _route(); return; }
@@ -4017,7 +4025,7 @@ window.addEventListener('hashchange',()=>route());
 async function routePublic(h){
   document.body.classList.add('pub'); closeModal(); S.pubErr=null; let m;
   S.unsubs.forEach(u=>u()); S.unsubs=[]; S.pub=true;
-  if((m=h.match(/^c-([a-z0-9-]+)$/))){ S.view='client'; if(!(S.app&&S.app.tid===m[1]&&S.app.step==='done')) S.app={step:'home',tid:m[1]}; await openPublic(m[1]); }
+  if((m=h.match(/^c-([a-z0-9-]+)$/))){ try{ localStorage.setItem('aib_pub',m[1]); }catch(e){} S.view='client'; if(!(S.app&&S.app.tid===m[1]&&S.app.step==='done')) S.app={step:'home',tid:m[1]}; await openPublic(m[1]); }
   else if((m=h.match(/^f-([0-9a-f-]{36})$/))){ S.view='client';
     const {data,error}=await sb.rpc('anketa_get',{token:m[1]});
     if(error||!data){ S.tenants=[]; S.tid=null; S.pubErr='Ссылка на анкету устарела. Попросите салон прислать новую.'; }
@@ -4059,7 +4067,7 @@ topBar = function(){
     <button ${cur?`data-act="nav" data-h="c-${esc(cur)}"`:'data-act="needBiz"'}>${T('app')}</button>
   </div>
   ${S.view==='biz'&&ts.length>1?`<select id="tsel" aria-label="Бизнес">${ts.map(t=>`<option value="${esc(t.id)}" ${t.id===S.tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
-  <span class="grow"></span>${st}<span class="who sm"><b>+${esc(S.me.phone)}</b>${who?` · ${esc(who)}`:''}</span><button class="topBtn" data-act="logout">Выйти</button>${lang}</div>`;
+  <span class="grow"></span>${st}<span class="who sm"><b>+${esc(S.me.phone)}</b>${who?` · ${esc(who)}`:''}</span>${installHtml('top')}<button class="topBtn" data-act="logout">Выйти</button>${lang}</div>`;
 };
 
 /* ---- вход ---- */
@@ -4108,7 +4116,7 @@ FORMS.memAdd = async (f,el)=>{ const tid=el.dataset.t; if(f.role==='master'&&!f.
   try{ const r=await fnCall('users',{action:'create',tenant_id:tid,role:f.role,staff_id:f.staff_id||null,name:f.name,phone:f.phone,password:f.password}); toast(r.existed?'Доступ добавлен, вход по прежнему паролю':'Доступ создан. Передайте номер и пароль сотруднику'); el.reset(); loadMembers(tid); }catch(e){ toast(e.message); } };
 ACT.memReset = d=>{ modal(mh('Новый пароль')+`<form class="fm" data-form="memPass" data-u="${esc(d.u)}" data-t="${esc(d.t)}"><label>Новый пароль, от 8 символов<input name="password" minlength="8" required autocomplete="new-password"></label><button class="pri">Сохранить</button></form>`); };
 FORMS.memPass = async (f,el)=>{ try{ await fnCall('users',{action:'reset',tenant_id:el.dataset.t,user_id:el.dataset.u,password:f.password}); closeModal(); toast('Пароль изменён'); }catch(e){ toast(e.message); } };
-ACT.memDel = async d=>{ if(!confirm('Убрать доступ этого сотрудника?')) return; try{ await fnCall('users',{action:'remove',tenant_id:d.t,user_id:d.u}); toast('Доступ убран'); loadMembers(d.t); }catch(e){ toast(e.message); } };
+ACT.memDel = d=>confirmBox('Убрать доступ этого сотрудника? Он больше не сможет войти в этот бизнес.',async()=>{ try{ await fnCall('users',{action:'remove',tenant_id:d.t,user_id:d.u}); }catch(e){ toast(e.message); throw e; } loadMembers(d.t); });
 FORMS.myPass = async (f,el)=>{ const {error}=await sb.auth.updateUser({password:f.password}); if(error){ toast(error.message); return; } el.reset(); toast('Пароль изменён'); };
 const _bSettings = bSettings; bSettings = function(){ return _bSettings()+accessCard(tenant())+passwordCard(); };
 const _pEdit = pEditTenant; pEditTenant = function(id){ const t=S.tenants.find(x=>x.id===id); return _pEdit(id)+(t?accessCard(t):''); };
@@ -4142,6 +4150,23 @@ if(!window.claude) window.claude={use:async()=>null};
   route();
 })();
 }
+
+/* ---- установка как приложение ---- */
+const isStandalone = ()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS = ()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; schedule(); });
+window.addEventListener('appinstalled',()=>{ installEvt=null; toast('Приложение установлено'); schedule(); });
+const INST={ru:['Установить приложение','Иконка на экране телефона, открывается без браузера'],kk:['Қосымшаны орнату','Телефон экранындағы белгіше'],en:['Install the app','An icon on your home screen']};
+installHtml = where=>{ if(isStandalone()) return ''; if(!installEvt&&!isIOS()&&where==='top') return '';
+  const L=INST[S.lang]||INST.ru;
+  if(where==='top') return `<button class="topBtn" data-act="installApp" title="${esc(L[1])}">${installEvt?'⤓ ':''}Установить</button>`;
+  return `<button class="opt" data-act="installApp"><span>${esc(L[0])}<div class="sm" style="font-weight:500;opacity:.7">${esc(L[1])}</div></span><span>⤓</span></button>`; };
+ACT.installApp = async ()=>{ if(installEvt){ installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt=null; schedule(); return; }
+  const ios=isIOS();
+  modal(mh('Установить приложение')+(ios?`<ol class="steps"><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх).</li><li>Выберите <b>«На экран „Домой“»</b> и нажмите «Добавить».</li></ol><p class="mut sm">Иконка появится на экране телефона, приложение откроется без адресной строки.</p>`
+    :`<ol class="steps"><li>Откройте эту страницу в <b>Chrome</b> на телефоне или компьютере.</li><li>Откройте меню <b>⋮</b> и выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</li></ol><p class="mut sm">На Mac в Safari: меню «Файл» → «Добавить в Dock».</p>`)+`<button class="pri" data-act="close">Понятно</button>`); };
+if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 }
 
