@@ -9,7 +9,7 @@ cat <<'H'
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AiBastau CRM</title>
 <meta name="claude:search" content="Рабочий прототип CRM-конструктора: кабинет платформы, где подключают бизнесы разных ниш и включают им модули, панель бизнеса с журналом записи, клиентами, кассой, складом и аналитикой, и приложение клиента для онлайн-записи. Похоже на YCLIENTS, Altegio и amoCRM.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 H
 cat src/style.css

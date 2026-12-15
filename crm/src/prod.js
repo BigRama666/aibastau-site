@@ -178,7 +178,7 @@ async function loadBusy(){ if(!S.tid) return; const {data}=await sb.rpc('public_
 /* ---- отрисовка ---- */
 const _render = render;
 render = function(){
-  if(S.pub&&S.pubErr){ $('#app').innerHTML=`<main class="pubMsg"><div class="card"><div class="logo" style="color:var(--ink)"><i>A</i>AiBastau</div><h2>${esc(S.pubErr)}</h2><p class="mut"><a href="#k">Все бизнесы AiBastau</a></p></div></main>`; return; }
+  if(S.pub&&S.pubErr){ $('#app').innerHTML=`<main class="pubMsg"><div class="card">${LOGO()}<h2>${esc(S.pubErr)}</h2><p class="mut"><a href="#k">Все бизнесы AiBastau</a></p></div></main>`; return; }
   _render();
   if(S.pub&&S.me&&!document.getElementById('backPanel')){ const b=document.createElement('a'); b.id='backPanel'; b.href='#'+(S.tid&&roleFor(S.tid)?'b-'+S.tid+'-dash':homeHash()); b.textContent='← В панель'; document.body.querySelector('#app').prepend(b); }
 };
@@ -187,12 +187,12 @@ clientView = function(){ const h=_clientView(); return getToks(S.tid).length?h.r
 topBar = function(){
   if(S.pub) return '';
   const lang=`<select id="lang" aria-label="Язык"><option value="ru" ${S.lang==='ru'?'selected':''}>RU</option><option value="kk" ${S.lang==='kk'?'selected':''}>KZ</option><option value="en" ${S.lang==='en'?'selected':''}>EN</option></select>`;
-  if(!S.me) return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div><span class="grow"></span>${lang}</div>`;
+  if(!S.me) return `<div class="top"><div class="logo">${LOGO()}</div><span class="grow"></span>${lang}</div>`;
   const mine=S.me.admin?S.tenants:S.tenants.filter(t=>roleFor(t.id)); const ts=mine.slice().sort((a,b)=>String(a.name).localeCompare(b.name));
   const cur=S.tid&&ts.some(t=>t.id===S.tid)?S.tid:(ts[0]&&ts[0].id)||'';
   const st=S.stale?`<span class="badge warn">Нет связи с сервером</span>`:`<span class="dotOk" title="Сервер на связи" role="img" aria-label="Сервер на связи"></span>`;
   const m=S.tid&&S.me.members.find(x=>x.tenant_id===S.tid); const who=S.me.admin&&!m?'AiBastau':ROLE_RU[(m||{}).role]||'';
-  return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div>
+  return `<div class="top"><div class="logo">${LOGO()}</div>
   <div class="seg" role="tablist">
     ${S.me.admin?`<button class="${S.view==='admin'?'on':''}" data-act="nav" data-h="p-overview">${T('platform')}</button>`:''}
     <button class="${S.view==='biz'?'on':''}" ${cur?`data-act="nav" data-h="b-${esc(cur)}-dash"`:'data-act="needBiz"'}>${T('biz')}</button>
@@ -202,11 +202,26 @@ topBar = function(){
   <span class="grow"></span>${st}<span class="who sm"><b>+${esc(S.me.phone)}</b>${who?` · ${esc(who)}`:''}</span>${S.view==='biz'&&S.tid?`<button class="topBtn bell" data-act="bell" aria-label="Уведомления">🔔${S.unread?`<b>${S.unread}</b>`:''}</button>`:''}<button class="topBtn" data-act="help">Помощь</button>${installHtml('top')}<button class="topBtn" data-act="logout">Выйти</button>${lang}</div>`;
 };
 
+/* ---- верхняя панель и меню профиля в боевой версии ---- */
+roleLabel = function(){ if(!S.me) return ''; const m=S.tid&&S.me.members.find(x=>x.tenant_id===S.tid); if(S.view==='admin'||(S.me.admin&&!m)) return 'Команда AiBastau'; return ({owner:'Владелец',admin:'Администратор',master:'Мастер'})[(m||{}).role]||''; };
+meInitials = function(){ if(!S.me) return '•'; const m=S.tid&&S.me.members.find(x=>x.tenant_id===S.tid), st=m&&m.staff_id&&byId(S.d.staff,m.staff_id);
+  return m&&m.name?inits(m.name):st?inits(st.name):S.me.admin?'AB':(String(roleLabel()||'•')[0]||'•').toUpperCase(); };
+const mePhone = ()=>{ const d=String(S.me&&S.me.phone||''); return /^\d{11}$/.test(d)?d.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,'+$1 $2 $3 $4 $5'):'+'+d; };
+barStatus = function(){ return S.stale?`<span class="badge warn">Нет связи с сервером</span>`:''; };
+barTools = function(){ return S.view==='biz'&&S.tid?`<button class="iconBtn" data-act="bell" aria-label="Уведомления${S.unread?': '+S.unread+' новых':''}">${ic('bell')}${S.unread?`<b>${S.unread}</b>`:''}</button>`:''; };
+menuHtml = function(){ const t=tenant(); const mine=S.me.admin?S.tenants:S.tenants.filter(x=>roleFor(x.id)); const ts=mine.slice().sort((a,b)=>String(a.name).localeCompare(b.name)); const cur=S.tid&&ts.some(x=>x.id===S.tid)?S.tid:(ts[0]&&ts[0].id)||'';
+  return `<div class="menu" role="menu"><div class="mh"><b>${esc(mePhone())}</b><span>${esc(roleLabel())}${t&&S.view==='biz'?' · '+esc(t.name):''}</span></div>
+  ${S.view==='biz'?tenantSelect(ts):''}
+  <div class="ml">Открыть</div>${S.me.admin?`<a href="#p-overview" class="${S.view==='admin'?'on':''}">${ic('layers')}Кабинет AiBastau</a>`:''}
+  ${cur?`<a href="#b-${esc(cur)}-dash" class="${S.view==='biz'?'on':''}">${ic('today')}Панель бизнеса</a><a href="#c-${esc(cur)}">${ic('eye')}Страница записи клиента</a>`:''}
+  ${installHtml('menu')}<button class="mi" data-act="help">${ic('help')}Помощь и поддержка</button>
+  <hr><div class="ml">Язык</div>${langSeg()}<div class="ml">Тема</div>${themeSeg()}<hr><button class="mi" data-act="logout">${ic('logout')}Выйти</button></div>`; };
+
 /* ---- вход ---- */
 loginView = function(){
   if(S.ready===undefined){ S.ready=null; sb.rpc('system_ready').then(r=>{ S.ready=r.data!==false; if(r.data===false&&(!S.login||S.login.step==='phone')){ S.login={step:'boot'}; render(); } }); }
   const L=S.login||{step:'phone'};
-  const shell=inner=>`<div class="card loginCard"><div class="logo" style="color:var(--ink);margin-bottom:14px"><i>A</i>AiBastau CRM</div>${inner}</div>`;
+  const shell=inner=>`<div class="card loginCard">${inner}</div>`;
   if(L.step==='nomember') return shell(`<h1>Нет доступа к бизнесу</h1><p class="mut">Вы вошли, но этот номер ещё не добавлен ни в один бизнес. Попросите владельца добавить вас в разделе «Настройки», или напишите в AiBastau.</p><button class="pri" data-act="logout">Выйти</button>`);
   if(L.step==='boot') return shell(`<h1>Первый запуск</h1><p class="mut" style="margin-top:-4px">${S.ready===false?'Система ещё пустая. ':''}Создайте главный вход AiBastau: ваше имя, номер, новый пароль и код первого запуска, который прислал Claude.</p>
     <form class="fm" data-form="boot1"><label>Ваше имя<input name="name" required autocomplete="name"></label><label>Номер телефона<input name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
@@ -547,9 +562,10 @@ let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; schedule(); });
 window.addEventListener('appinstalled',()=>{ installEvt=null; toast('Приложение установлено'); schedule(); });
 const INST={ru:['Установить приложение','Иконка на экране телефона, открывается без браузера'],kk:['Қосымшаны орнату','Телефон экранындағы белгіше'],en:['Install the app','An icon on your home screen']};
-installHtml = where=>{ if(isStandalone()) return ''; try{ if(window.self!==window.top) return ''; }catch(e){ return ''; } if(!installEvt&&!isIOS()&&where==='top') return '';
+installHtml = where=>{ if(isStandalone()) return ''; try{ if(window.self!==window.top) return ''; }catch(e){ return ''; } if(!installEvt&&!isIOS()&&where!=='client') return '';
   const L=INST[S.lang]||INST.ru;
   if(where==='top') return `<button class="topBtn" data-act="installApp" title="${esc(L[1])}">${installEvt?'⤓ ':''}Установить</button>`;
+  if(where==='menu') return `<button class="mi" data-act="installApp">${ic('download')}${esc(L[0])}</button>`;
   return `<button class="opt" data-act="installApp"><span>${esc(L[0])}<div class="sm" style="font-weight:500;opacity:.7">${esc(L[1])}</div></span><span>⤓</span></button>`; };
 ACT.installApp = async ()=>{ if(installEvt){ installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt=null; schedule(); return; }
   const ios=isIOS();

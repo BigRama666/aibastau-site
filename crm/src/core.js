@@ -132,7 +132,7 @@ function seedTenant(tid, nicheKey, today, demo){
   }
   clients.forEach(c=>{ const {id,...d}=c; out.push({path:P('clients')+'/'+id, data:d}); });
   if(N.staff.length && services.some(s=>s.dur>0) && N.mods.includes('calendar')){
-    let n=0; const bookSv = services.filter(s=>s.dur>0);
+    let n=0; const bookSv = services.filter(s=>s.dur>0); const nowD = new Date(), nowM = nowD.getHours()*60+nowD.getMinutes();
     for(let day=-14; day<=4; day++){
       const date = addDays(today,day);
       staff.forEach(s=>{
@@ -140,13 +140,13 @@ function seedTenant(tid, nicheKey, today, demo){
         const visits = day>0 ? Math.floor(R()*2) : 1+Math.floor(R()*2);
         for(let k=0;k<visits && t<19*60;k++){
           const pool = s.svcs&&s.svcs.length ? bookSv.filter(v=>s.svcs.includes(v.id)) : bookSv; const sv = pick(pool.length?pool:bookSv); const cl = pick(clients); n++;
-          const past = day<0 || (day===0 && t<12*60);
-          const status = past ? (R()<.08?'noshow':'paid') : (day===0?'came':'booked');
-          const st = day===0 && t>=12*60 ? 'booked' : status;
+          // сегодня: закончившиеся визиты оплачены, идущий сейчас — «пришёл», остальные впереди
+          const roll = day<=0 ? R() : 1, method = day<=0 ? pick(['kaspi','kaspi','kaspi','cash','card']) : '';
+          const st = day<0 || (day===0 && t+sv.dur<=nowM) ? (roll<.08?'noshow':'paid') : (day===0 && t<=nowM ? 'came' : 'booked');
           const price = sv.price || 0;
           const a = {date, time:pad(Math.floor(t/60))+':'+pad(t%60), dur:sv.dur, staffId:s.id, clientId:cl.id, serviceId:sv.id, price, status:st, source: R()<.35?'online':(R()<.3?'whatsapp':'admin'), note:''};
           out.push({path:P('appts')+'/a'+n, data:a});
-          if(st==='paid' && price>0){ out.push({path:P('payments')+'/p'+n, data:{date, amount:price, method:pick(['kaspi','kaspi','kaspi','cash','card']), type:'income', apptId:'a'+n, clientId:cl.id, staffId:s.id, serviceId:sv.id, note:sv.name}}); }
+          if(st==='paid' && price>0){ out.push({path:P('payments')+'/p'+n, data:{date, amount:price, method, type:'income', apptId:'a'+n, clientId:cl.id, staffId:s.id, serviceId:sv.id, note:sv.name}}); }
           t += sv.dur + (R()<.5?30:60);
         }
       });
