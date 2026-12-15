@@ -4415,7 +4415,7 @@ function teamCard(){ if(!S.me||!S.me.admin) return ''; const T=S.team;
 FORMS.teamAdd = async (f,el)=>{ try{ const r=await fnCall('users',{action:'team_add',name:f.name,phone:f.phone,password:f.password}); toast(r.existed?'Добавлен. Входит по своему прежнему паролю':'Добавлен. Передайте номер и пароль лично'); el.reset(); loadTeam(); }catch(e){ toast(e.message); } };
 ACT.teamDel = d=>confirmBox('Убрать человека из команды AiBastau? Он потеряет доступ ко всей платформе.',async()=>{ try{ await fnCall('users',{action:'team_remove',user_id:d.u}); }catch(e){ toast(e.message); throw e; } loadTeam(); });
 const _pOverview = pOverview;
-pOverview = ()=>_pOverview()+teamCard()+tgAdminCard();
+pOverview = ()=>_pOverview()+teamCard()+passwordCard()+tgAdminCard();
 
 const aiCall = async body=>{
   const {data:{session}} = await sb.auth.getSession();
