@@ -4402,8 +4402,20 @@ ACT.tgAdmLoad = async()=>{ S.tgAdm={loading:true}; render(); try{ const j=await 
 ACT.tgSetup = async()=>{ S.tgAdm={...(S.tgAdm||{}),loading:true}; render();
   try{ const j=await tgCall({action:'setup'}); S.tgAdm={bot:j.bot,configured:true}; TGBOT=j.bot; toast('Бот @'+j.bot+' включён'); }
   catch(e){ S.tgAdm={configured:e.code!=='not_configured',err:e.message}; } render(); };
+// Команда AiBastau: партнёры с полным доступом ко всей платформе
+async function loadTeam(){ try{ const r=await fnCall('users',{action:'team_list'}); S.team=r.team||[]; }catch(e){ S.team={err:e.message}; } schedule(); }
+function teamCard(){ if(!S.me||!S.me.admin) return ''; const T=S.team;
+  if(!T){ S.team='loading'; loadTeam(); }
+  const list=Array.isArray(T)?T:[];
+  const rows=list.map(m=>`<tr><td><b>${esc(m.name||'Без имени')}</b><div class="mut sm">+${esc(m.phone||'')}</div></td><td class="nowrap" style="text-align:right">${m.user_id===S.me.uid?'<span class="pill ok">это вы</span>':`<button class="sm ghost" data-act="teamDel" data-u="${esc(m.user_id)}">Убрать</button>`}</td></tr>`).join('');
+  return `<div class="card" style="margin-top:14px"><h2>Команда AiBastau</h2><p class="mut sm" style="margin-top:-4px">Люди с полным доступом: видят все бизнесы, подключают новые, меняют тарифы и доступы. Добавляйте только партнёров.</p>
+  ${T==='loading'?'<p class="mut">Загружаю…</p>':T&&T.err?`<p class="mut">${esc(T.err)}</p>`:`<table class="tbl"><tbody>${rows}</tbody></table>`}
+  <form class="fm" data-form="teamAdd" style="margin-top:10px"><div class="two"><label>Имя<input name="name" required></label><label>Номер телефона<input name="phone" inputmode="tel" required placeholder="+7 7__ ___ __ __"></label></div>
+  <label>Пароль для входа, от 8 символов<input name="password" minlength="8" autocomplete="new-password" placeholder="если номер уже входит в AiBastau, оставьте пустым"></label><button class="pri">Добавить в команду</button></form></div>`; }
+FORMS.teamAdd = async (f,el)=>{ try{ const r=await fnCall('users',{action:'team_add',name:f.name,phone:f.phone,password:f.password}); toast(r.existed?'Добавлен. Входит по своему прежнему паролю':'Добавлен. Передайте номер и пароль лично'); el.reset(); loadTeam(); }catch(e){ toast(e.message); } };
+ACT.teamDel = d=>confirmBox('Убрать человека из команды AiBastau? Он потеряет доступ ко всей платформе.',async()=>{ try{ await fnCall('users',{action:'team_remove',user_id:d.u}); }catch(e){ toast(e.message); throw e; } loadTeam(); });
 const _pOverview = pOverview;
-pOverview = ()=>_pOverview()+tgAdminCard();
+pOverview = ()=>_pOverview()+teamCard()+tgAdminCard();
 
 const aiCall = async body=>{
   const {data:{session}} = await sb.auth.getSession();
