@@ -3276,6 +3276,14 @@ function bAnalytics(){
 function sleeping(days){ const st=clientStats(); const lim=addDays(today(),-days); return S.d.clients.map(c=>({...c,last:(st[c.id]||{}).last||''})).filter(c=>c.last&&c.last<lim).sort((a,b)=>a.last.localeCompare(b.last)); }
 
 /* --- modules --- */
+function siteCodeCard(){
+  const link=bookLink(S.tid), col=tenant().color||niche().color||'#101418';
+  const btn=`<a href="${link}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 26px;border-radius:12px;background:${col};color:#fff;font:600 16px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none">Записаться онлайн</a>`;
+  const frame=`<iframe src="${link}" title="Онлайн-запись" loading="lazy" style="width:100%;max-width:480px;height:780px;border:0;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,.12)"></iframe>`;
+  return `<div class="card" style="margin-bottom:14px"><h2>На сайт бизнеса</h2><p class="mut sm" style="margin-top:0">Скопируйте код и вставьте на сайт: в Tilda это блок «HTML-код» (T123), в WordPress блок «Произвольный HTML». Услуги, цены и свободное время подтянутся сами.</p>
+  <div class="two"><div><b>Кнопка «Записаться»</b><p class="mut sm" style="margin:4px 0 8px">Открывает запись в новой вкладке.</p><div style="margin-bottom:8px">${btn}</div><textarea id="siteBtn" readonly rows="4">${esc(btn)}</textarea><button data-act="copyField" data-f="siteBtn" style="margin-top:6px">Копировать код кнопки</button></div>
+  <div><b>Запись прямо на странице</b><p class="mut sm" style="margin:4px 0 8px">Окно записи встраивается в сайт, клиент никуда не уходит.</p><textarea id="siteFrame" readonly rows="4">${esc(frame)}</textarea><button data-act="copyField" data-f="siteFrame" style="margin-top:6px">Копировать код окна</button></div></div></div>`;
+}
 function bOnline(){
   const on=S.d.appts.filter(a=>a.source==='online');
   return head('Онлайн-запись и приложение клиента','Клиент записывается сам: из Instagram, 2GIS, WhatsApp или приложения',`<button class="pri" data-act="nav" data-h="c-${esc(S.tid)}">Открыть приложение клиента</button>`)+
@@ -3284,6 +3292,7 @@ function bOnline(){
    <p style="margin-top:0">Поставьте ссылку в шапку профиля Instagram и в карточку 2GIS, а QR распечатайте на ресепшн и на зеркала.</p>
    <div class="row"><input id="olLink" readonly value="${esc(bookLink(S.tid))}" style="flex:1;width:auto"><button data-act="copyField" data-f="olLink">Копировать</button></div>
    <p class="mut sm">${PROD?'Ссылка уже работает: откройте её на телефоне и проверьте запись сами.':'Ссылка и QR заработают с боевой версией на домене aibastau.kz. В прототипе запись открывается во вкладке «Приложение клиента».'}</p></div></div></div>
+  ${siteCodeCard()}
   <form class="card fm" data-form="deposit" style="margin-bottom:14px"><h2>Предоплата от неявок</h2><p class="mut sm" style="margin:0">Клиент при онлайн-записи вносит часть суммы через Kaspi. Если не пришёл, предоплата остаётся у бизнеса. Так делают Fresha и Booksy.</p>
   <div class="two"><label>Предоплата, % от услуги (0 = выключено)<input type="number" name="pct" min="0" max="100" value="${esc((tenant().deposit||{}).pct||0)}"></label><label>Только для услуг дороже, ₸<input type="number" name="min" value="${esc((tenant().deposit||{}).min||0)}"></label></div>
   <label>Клиент может сам отменить или перенести запись не позже чем за, часов<input type="number" name="ch" min="0" max="72" value="${esc(tenant().cancelHours??3)}"></label>${(tenant().deposit||{}).pct&&!tenant().kaspiLink&&!tenant().kaspiPhone&&has('kaspi')?'<p class="mut sm" style="margin:0">Чтобы клиент сразу видел кнопку оплаты, добавьте ссылку Kaspi в разделе «Kaspi-оплата».</p>':''}<button class="pri">Сохранить</button></form>
@@ -3635,7 +3644,7 @@ function clientView(){
   else { body=`${bookable?`<button class="opt" data-act="appStep" data-s="svc" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${ct('book')}</span><span>→</span></button>`:`<h3>${ct('catalog')}</h3>${S.d.services.map(s=>`<button class="opt" data-act="appSvcBuy" data-id="${esc(s.id)}"><span>${esc(s.name)}</span><span class="nowrap">${money(s.price)}</span></button>`).join('')}`}
     <button class="opt" data-act="appStep" data-s="mine"><span>${has('loyalty')?ct('mineB'):ct('mine')}</span><span>→</span></button>
     ${has('certs')?`<button class="opt" data-act="appStep" data-s="cert"><span>${ct('certChk')}</span><span>→</span></button>`:''}
-    ${has('reviews')&&S.d.reviews.length?`<div class="card"><b>★ ${(sum(S.d.reviews,r=>r.rating)/S.d.reviews.length).toFixed(1)}</b> <span class="mut sm">${ct('reviews',S.d.reviews.length)}</span><div class="sm" style="margin-top:6px">«${esc(S.d.reviews[0].text)}»</div></div>`:''}
+    ${has('reviews')&&S.d.reviews.length?`<div class="card"><b>★ ${(sum(S.d.reviews,r=>r.rating)/S.d.reviews.length).toFixed(1)}</b> <span class="mut sm">${ct('reviews',S.d.reviews.length)}</span>${(()=>{ const rv=S.d.reviews.find(r=>String(r.text||'').trim()); return rv?`<div class="sm" style="margin-top:6px">«${esc(rv.text)}»</div>`:''; })()}</div>`:''}
     <div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div><div class="mut">${ct('daily')} ${(t.hours||{}).from??9}:00–${(t.hours||{}).to??21}:00</div></div>`; }
   const back=A.step&&A.step!=='home'&&A.step!=='done'?`<button class="ghost sm" data-act="appStep" data-s="home" style="color:#fff;padding:0;min-height:28px">${ct('back')}</button>`:'';
   return `<div class="ph"><div class="grow"><h1>Приложение клиента</h1><p>Так клиенты «${esc(t.name)}» записываются и проверяют бонусы. Работает по-настоящему: запись сразу появляется в журнале бизнеса.</p></div></div>
@@ -4468,7 +4477,7 @@ let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; schedule(); });
 window.addEventListener('appinstalled',()=>{ installEvt=null; toast('Приложение установлено'); schedule(); });
 const INST={ru:['Установить приложение','Иконка на экране телефона, открывается без браузера'],kk:['Қосымшаны орнату','Телефон экранындағы белгіше'],en:['Install the app','An icon on your home screen']};
-installHtml = where=>{ if(isStandalone()) return ''; if(!installEvt&&!isIOS()&&where==='top') return '';
+installHtml = where=>{ if(isStandalone()) return ''; try{ if(window.self!==window.top) return ''; }catch(e){ return ''; } if(!installEvt&&!isIOS()&&where==='top') return '';
   const L=INST[S.lang]||INST.ru;
   if(where==='top') return `<button class="topBtn" data-act="installApp" title="${esc(L[1])}">${installEvt?'⤓ ':''}Установить</button>`;
   return `<button class="opt" data-act="installApp"><span>${esc(L[0])}<div class="sm" style="font-weight:500;opacity:.7">${esc(L[1])}</div></span><span>⤓</span></button>`; };
