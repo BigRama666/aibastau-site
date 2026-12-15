@@ -2839,6 +2839,7 @@ const has = k=>{ const t=tenant(); return !!(t&&t.modules&&t.modules[k]); };
 const ROLEPAGES = {admin:['dash','calendar','clients','services','cash','stock','online','whatsapp','mailing','loyalty','certs','subs','reviews','deals','aibot','medcard','kaspi','shop'], master:['dash','calendar','clients','medcard','reviews']};
 const allowed = k=>S.role==='owner'||(ROLEPAGES[S.role.startsWith('m:')?'master':S.role]||[]).includes(k);
 const myStaff = ()=>S.role.startsWith('m:')?S.role.slice(2):null;
+const ro = ()=>!!myStaff(); // мастер: смотрит и отмечает свои записи, но не создаёт клиентов, записи и отзывы
 const niche = ()=>NICHES[(tenant()||{}).niche]||NICHES.beauty;
 
 /* ---- аренда: правило неуплаты ---- */
@@ -3142,7 +3143,7 @@ function bDash(){
   const newC=S.d.clients.filter(c=>(c.createdAt||'')>=addDays(t,-29)).length;
   const days=[...Array(14)].map((_,i)=>addDays(t,i-13)); const vals=days.map(d=>sum(inc.filter(p=>p.date===d),p=>p.amount)); const mx=Math.max(1,...vals);
   const low=S.d.stock.filter(i=>num(i.qty)<=num(i.min));
-  return head(`Добрый день, ${esc(tenant().owner||'')}`.replace(/, $/,''),`${esc(tenant().name)} · ${dt(t)}, ${wd(t)}`, `<div class="row"><button data-act="dayReport">Отчёт дня</button>${has('calendar')?`<button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button>`:''}</div>`)+
+  return head(`Добрый день, ${esc(tenant().owner||'')}`.replace(/, $/,''),`${esc(tenant().name)} · ${dt(t)}, ${wd(t)}`, `<div class="row"><button data-act="dayReport">Отчёт дня</button>${has('calendar')&&!ro()?`<button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button>`:''}</div>`)+
   onboarding()+`<div class="grid g4" style="margin-bottom:14px"><div class="kpi hi"><span>Выручка сегодня</span><b>${money(rT)}</b></div><div class="kpi"><span>Выручка за месяц</span><b>${money(rM)}</b></div>
    ${has('calendar')?`<div class="kpi"><span>${esc(n.apptT)} сегодня</span><b>${todayA.length}</b></div>`:`<div class="kpi"><span>Продаж за месяц</span><b>${inc.filter(p=>p.date.slice(0,7)===t.slice(0,7)).length}</b></div>`}
    <div class="kpi"><span>Новых клиентов за 30 дней</span><b>${newC}</b></div></div>
@@ -3190,19 +3191,19 @@ function bCalendar(){
   const cols = staff.length ? `<div class="cal" style="grid-template-columns:56px repeat(${staff.length},minmax(150px,1fr))">
     <div class="hd"></div>${staff.map(s=>`<div class="hd"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${esc(s.color)}"></span> ${esc(s.name)}${staffHours(s,d)?'':' <span class="pill">выходной</span>'}</div>`).join('')}
     <div>${rows.map(m=>`<div class="tm" style="height:${H}px">${m%60===0?fromMin(m):''}</div>`).join('')}</div>
-    ${staff.map(s=>{ const sh=staffHours(s,d); return `<div class="col">${rows.map(m=>`<div class="slot${!sh||m<sh.from*60||m>=sh.to*60?' off':''}" data-act="newAppt" data-staff="${esc(s.id)}" data-time="${fromMin(m)}" title="Записать на ${fromMin(m)}"></div>`).join('')}
+    ${staff.map(s=>{ const sh=staffHours(s,d); return `<div class="col">${rows.map(m=>`<div class="slot${!sh||m<sh.from*60||m>=sh.to*60?' off':''}" ${ro()?'':`data-act="newAppt" data-staff="${esc(s.id)}" data-time="${fromMin(m)}" title="Записать на ${fromMin(m)}"`}></div>`).join('')}
       ${ap.filter(a=>a.staffId===s.id).map(a=>{ const top=(toMin(a.time)-h.from*60)/30*H; const ht=Math.max(H-2,(num(a.dur)||30)/30*H-2);
-        const dr=a.status==='booked'||a.status==='came';
+        const dr=!ro()&&(a.status==='booked'||a.status==='came');
         return `<div class="ap ${esc(a.status)}" style="top:${top}px;height:${ht}px;background:${esc(s.color)}" data-act="openAppt" data-id="${esc(a.id)}" ${dr?`draggable="true" data-drag="${esc(a.id)}"`:''}><b>${esc(a.time)} ${esc(cName(a.clientId))}</b>${esc(vName(a.serviceId))}${a.source==='online'?' · онлайн':a.source==='ai'?' · ИИ':''}</div>`; }).join('')}</div>`; }).join('')}</div>`
     : `<div class="card empty">Добавьте ${esc(n.staffTs.toLowerCase())} в разделе «Сотрудники», чтобы вести журнал.</div>`;
   return head('Журнал записи',`${dt(d)}, ${wd(d)} · ${ap.filter(a=>a.status!=='cancel').length} · выручка дня ${money(sum(ap.filter(a=>a.status==='paid'),a=>a.price))}`,
-    `<div class="row"><button data-act="day" data-n="-1" aria-label="Предыдущий день">←</button><input type="date" id="caldate" value="${esc(d)}" style="width:auto"><button data-act="day" data-n="1" aria-label="Следующий день">→</button><button data-act="day" data-n="0">Сегодня</button><button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button></div>`)+cols+`<p class="mut sm">Нажмите на пустую ячейку, чтобы записать клиента, или на запись, чтобы отметить приход и оплату. Запись можно перетащить на другое время или к другому сотруднику.</p>`;
+    `<div class="row"><button data-act="day" data-n="-1" aria-label="Предыдущий день">←</button><input type="date" id="caldate" value="${esc(d)}" style="width:auto"><button data-act="day" data-n="1" aria-label="Следующий день">→</button><button data-act="day" data-n="0">Сегодня</button>${ro()?'':`<button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button>`}</div>`)+cols+`<p class="mut sm">${ro()?'Здесь ваши записи. Нажмите на запись, чтобы отметить, что клиент пришёл.':'Нажмите на пустую ячейку, чтобы записать клиента, или на запись, чтобы отметить приход и оплату. Запись можно перетащить на другое время или к другому сотруднику.'}</p>`;
 }
 
 function bClients(){
   const st=clientStats(); const q=S.q.toLowerCase(); const n=niche();
   const list=S.d.clients.filter(c=>!q||String(c.name).toLowerCase().includes(q)||phoneDigits(c.phone).includes(phoneDigits(q)||'~')).sort((a,b)=>String(a.name).localeCompare(b.name));
-  return head('Клиенты',`${S.d.clients.length} в базе`,`<div class="row">${S.role!=='owner'?'':`<button data-act="importCl">Импорт из Excel</button><button data-act="exportCl">В Excel</button>`}<button class="pri" data-act="editClient">+ ${esc(n.clientT)}</button></div>`)+
+  return head('Клиенты',`${S.d.clients.length} в базе`,`<div class="row">${S.role!=='owner'?'':`<button data-act="importCl">Импорт из Excel</button><button data-act="exportCl">В Excel</button>`}${ro()?'':`<button class="pri" data-act="editClient">+ ${esc(n.clientT)}</button>`}</div>`)+
   `<div class="card"><input id="cq" placeholder="Поиск по имени или телефону" value="${esc(S.q)}" style="margin-bottom:10px">
   <div class="scroll"><table class="stack"><thead><tr><th>Имя</th><th>Телефон</th><th>Визитов</th><th>Потратил</th><th>Последний визит</th>${has('loyalty')?'<th>Бонусы</th>':''}</tr></thead><tbody>
   ${list.map(c=>{ const s=st[c.id]||{}; return `<tr class="click" data-act="openClient" data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b> ${(c.tags||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join(' ')}${c.car?`<div class="mut sm">${esc(c.car)}</div>`:''}</td><td class="nowrap">${esc(c.phone)}</td><td>${s.visits||0}</td><td class="nowrap">${money(s.spent||0)}</td><td>${s.last?dt(s.last):'—'}</td>${has('loyalty')?`<td>${money(c.bonus||0)}</td>`:''}</tr>`; }).join('')||'<tr><td colspan="6" class="empty">Никого не нашли</td></tr>'}
@@ -3333,7 +3334,7 @@ function bSubs(){
 function bReviews(){
   const r=S.d.reviews; const avg=r.length?sum(r,x=>x.rating)/r.length:0; const by={};
   r.forEach(x=>{ (by[x.staffId]=by[x.staffId]||[]).push(num(x.rating)); });
-  return head('Отзывы и рейтинг','Оценки после визита',`<button class="pri" data-act="newReview">+ Отзыв</button>`)+
+  return head('Отзывы и рейтинг','Оценки после визита',ro()?'':`<button class="pri" data-act="newReview">+ Отзыв</button>`)+
   `<div class="grid g3" style="margin-bottom:14px"><div class="kpi hi"><span>Средняя оценка</span><b>${avg.toFixed(1)} из 5</b></div><div class="kpi"><span>Отзывов</span><b>${r.length}</b></div><div class="kpi"><span>Лучший сотрудник</span><b style="font-size:19px">${esc(sName((Object.entries(by).sort((a,b)=>sum(b[1])/b[1].length-sum(a[1])/a[1].length)[0]||[])[0]))}</b></div></div>
   <div class="card">${r.slice().sort((a,b)=>String(b.date).localeCompare(a.date)).map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row sb"><b>${esc(x.clientName)}</b><span style="color:#d4a017">${'★'.repeat(num(x.rating))}${'☆'.repeat(5-num(x.rating))}</span></div><div>${esc(x.text)}</div><div class="mut sm">${dt(x.date)} · ${esc(sName(x.staffId))}</div></div>`).join('')||'<p class="mut">Отзывов нет</p>'}</div>`;
 }
@@ -3629,7 +3630,7 @@ function clientModal(c){
   ${has('medcard')?`<div class="two"><label>Аллергия<input name="allergy" value="${esc((c.med||{}).allergy||'Нет')}"></label><label>Противопоказания<input name="contra" value="${esc((c.med||{}).contra||'Нет')}"></label></div><div class="two"><label>Фототип<input name="phototype" value="${esc((c.med||{}).phototype||'')}"></label><label class="row" style="color:var(--ink)"><input type="checkbox" name="consent" ${(c.med||{}).consent?'checked':''} style="width:20px;height:20px"> Согласие подписано</label></div>`:''}
   ${has('loyalty')?`<label>Бонусы, ₸<input type="number" name="bonus" value="${esc(c.bonus||0)}"></label>`:''}
   <label>Заметка<textarea name="note">${esc(c.note||'')}</textarea></label>
-  <div class="row"><button class="pri">Сохранить</button>${c.id&&has('calendar')?`<button type="button" data-act="newAppt" data-client="${esc(c.id)}">Записать</button>`:''}${c.id&&has('whatsapp')?`<a href="${esc(wa(c.phone,'Здравствуйте, '+String(c.name).split(' ')[0]+'!'))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<span class="grow"></span>${c.id?`<button type="button" class="ghost danger" data-act="delClient" data-id="${esc(c.id)}">Удалить</button>`:''}</div></form>
+  ${ro()?'<p class="mut sm" style="margin:0">Карточку клиента меняет администратор или владелец.</p>':''}<div class="row">${ro()?'':'<button class="pri">Сохранить</button>'}${c.id&&has('calendar')&&!ro()?`<button type="button" data-act="newAppt" data-client="${esc(c.id)}">Записать</button>`:''}${c.id&&has('whatsapp')?`<a href="${esc(wa(c.phone,'Здравствуйте, '+String(c.name).split(' ')[0]+'!'))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<span class="grow"></span>${c.id&&!ro()?`<button type="button" class="ghost danger" data-act="delClient" data-id="${esc(c.id)}">Удалить</button>`:''}</div></form>
   ${c.id?`<div><div class="grid g2" style="margin-bottom:10px"><div class="kpi"><span>Визитов</span><b>${st.visits||0}</b></div><div class="kpi"><span>Потратил</span><b>${money(st.spent||0)}</b></div></div>
   ${subs.map(s=>`<div class="note" style="margin-bottom:8px">Абонемент «${esc(s.name)}»: осталось ${esc(s.left)} из ${esc(s.visits)}</div>`).join('')}
   <h3>История</h3><div style="max-height:340px;overflow:auto">${hist.map(a=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${dt(a.date)}, ${esc(a.time)}<div class="mut sm">${esc(vName(a.serviceId))} · ${esc(sName(a.staffId))}</div></span><span>${pill(a.status)}<div class="sm r">${money(a.price)}</div></span></div>`).join('')}${pays.map(p=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${dt(p.date)}<div class="mut sm">${esc(p.note||'')}</div></span><b>${money(p.amount)}</b></div>`).join('')}${hist.length||pays.length?'':'<p class="mut">Визитов ещё не было</p>'}</div></div>`:''}</div>`, !!c.id);
