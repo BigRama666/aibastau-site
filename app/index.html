@@ -2923,8 +2923,8 @@ function topBar(){
   return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div>
   <div class="seg" role="tablist">
     <button class="${S.view==='admin'?'on':''}" data-act="nav" data-h="p-overview">${T('platform')}</button>
-    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('biz')}</button>
-    <button class="${S.view==='client'?'on':''}" data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('app')}</button>
+    <button class="${S.view==='biz'?'on':''}" ${cur?`data-act="nav" data-h="b-${esc(cur)}-dash"`:'data-act="needBiz"'}>${T('biz')}</button>
+    <button class="${S.view==='client'?'on':''}" ${cur?`data-act="nav" data-h="c-${esc(cur)}"`:'data-act="needBiz"'}>${T('app')}</button>
     <button class="${S.view==='catalog'?'on':''}" data-act="nav" data-h="k">${T('cat')}</button>
   </div>
   ${S.view!=='admin'&&S.view!=='catalog'&&S.view!=='login'&&ts.length?`<select id="tsel" aria-label="Бизнес">${ts.map(t=>`<option value="${esc(t.id)}" ${t.id===S.tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
@@ -3663,6 +3663,7 @@ const ACT = {
   aiAsk:d=>aiAsk(d.q), botAsk:d=>botAsk(d.q), botReset:()=>{ S.bot=[]; render(); },
   // client app
   appStep:d=>{ S.app={...S.app,step:d.s,time:null}; render(); },
+  needBiz:()=>{ toast('Сначала подключите бизнес: панель и приложение появятся сразу после этого'); location.hash='p-new'; },
   appIcs:()=>{ const A=S.app; if(!A.ev) return; try{ const b=new Blob([icsFile(A.ev,tenant())],{type:'text/calendar'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='zapis.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }catch(e){ toast('Не удалось создать файл календаря'); } },
   appAnketa:d=>{ S.app={step:'anketa',cid:d.cid}; render(); },
   sigClear:()=>{ S.app.sig=null; const c=$('#sig'); if(c) c.getContext('2d').clearRect(0,0,c.width,c.height); },
@@ -4039,8 +4040,8 @@ topBar = function(){
   return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div>
   <div class="seg" role="tablist">
     ${S.me.admin?`<button class="${S.view==='admin'?'on':''}" data-act="nav" data-h="p-overview">${T('platform')}</button>`:''}
-    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('biz')}</button>
-    <button data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('app')}</button>
+    <button class="${S.view==='biz'?'on':''}" ${cur?`data-act="nav" data-h="b-${esc(cur)}-dash"`:'data-act="needBiz"'}>${T('biz')}</button>
+    <button ${cur?`data-act="nav" data-h="c-${esc(cur)}"`:'data-act="needBiz"'}>${T('app')}</button>
   </div>
   ${S.view==='biz'&&ts.length>1?`<select id="tsel" aria-label="Бизнес">${ts.map(t=>`<option value="${esc(t.id)}" ${t.id===S.tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
   <span class="grow"></span>${st}<span class="who sm"><b>+${esc(S.me.phone)}</b>${who?` · ${esc(who)}`:''}</span><button class="topBtn" data-act="logout">Выйти</button>${lang}</div>`;
