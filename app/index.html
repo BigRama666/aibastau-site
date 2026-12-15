@@ -91,6 +91,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 .cal .slot:hover{background:var(--soft)}
 .cal .ap{position:absolute;left:3px;right:3px;border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;cursor:pointer;color:#101418;border-left:4px solid rgba(0,0,0,.35)}
 .cal .ap b{display:block}
+.ap.sh{white-space:nowrap;text-overflow:ellipsis;padding-top:3px}.ap.sh b{display:inline}
 .cal .ap.paid{opacity:.75}.cal .ap.cancel,.cal .ap.noshow{opacity:.4;text-decoration:line-through}
 /* modules */
 .mods{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
@@ -128,6 +129,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 .phone .ph-top b{font-size:20px;display:block}
 .phone .ph-body{padding:14px;display:grid;gap:10px}
 .opt{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;text-align:left;width:100%;font-weight:600}
+.opt>span:first-child{flex:1 1 auto;min-width:0}.opt>.nowrap{flex:none}
 .opt.on{border-color:var(--tc);box-shadow:inset 0 0 0 2px var(--tc)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .slots button{padding:6px 0;min-height:38px}
@@ -3133,7 +3135,7 @@ function pNiches(){
   <div class="grid g2">${Object.entries(NICHES).map(([k,n])=>`<div class="card"><div class="row"><span class="niche" style="padding:0;border:0;min-height:0;background:none"><i style="background:${n.color};margin:0">${n.icon}</i></span><div><h2 style="margin:0">${esc(n.n)}</h2><span class="mut sm">${esc(n.staffTs)} · ${esc(n.apptT)} · ${esc(n.clientT)}</span></div></div>
   <p class="sm" style="margin:10px 0 6px"><b>Модули:</b> ${n.mods.map(m=>esc(MODMAP[m].n)).join(', ')}</p>
   <p class="sm mut" style="margin:0"><b>Стартовые услуги:</b> ${n.services.map(s=>esc(s[1])).join(', ')}</p>
-  ${(()=>{ const ex=S.tenants.find(t=>t.niche===k&&(t.demo||/^demo/.test(t.id))); return `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">${ex?`<button class="pri sm" data-act="nav" data-h="b-${esc(ex.id)}-dash">Панель бизнеса</button><button class="sm" data-act="nav" data-h="c-${esc(ex.id)}">Приложение клиента</button>`:`<button class="pri sm" data-act="nicheDemo" data-k="${k}" ${S.busy?'disabled':''}>Открыть демо</button>`}<button class="ghost sm" data-act="nicheNew" data-k="${k}">Подключить с этим шаблоном</button></div>`; })()}</div>`).join('')}</div>`;
+  ${(()=>{ const ex=S.tenants.find(t=>t.id==='demo'+k)||S.tenants.find(t=>t.niche===k&&/^demo/.test(t.id))||S.tenants.find(t=>t.niche===k&&t.demo); return `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">${ex?`<button class="pri sm" data-act="nav" data-h="b-${esc(ex.id)}-dash">Панель бизнеса</button><button class="sm" data-act="nav" data-h="c-${esc(ex.id)}">Приложение клиента</button>`:`<button class="pri sm" data-act="nicheDemo" data-k="${k}" ${S.busy?'disabled':''}>Открыть демо</button>`}<button class="ghost sm" data-act="nicheNew" data-k="${k}">Подключить с этим шаблоном</button></div>`; })()}</div>`).join('')}</div>`;
 }
 function pModules(){
   return `<div class="ph"><div class="grow"><h1>Модули и тарифы</h1><p>Прайс аренды. Цены предварительные, правим после первых продаж.</p></div></div>
@@ -3175,7 +3177,7 @@ function bDash(){
   const low=S.d.stock.filter(i=>num(i.qty)<=num(i.min));
   return head(`Добрый день, ${esc(tenant().owner||'')}`.replace(/, $/,''),`${esc(tenant().name)} · ${dt(t)}, ${wd(t)}`, `<div class="row"><button data-act="dayReport">Отчёт дня</button>${has('calendar')&&!ro()?`<button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button>`:''}</div>`)+
   onboarding()+`<div class="grid g4" style="margin-bottom:14px"><div class="kpi hi"><span>Выручка сегодня</span><b>${money(rT)}</b></div><div class="kpi"><span>Выручка за месяц</span><b>${money(rM)}</b></div>
-   ${has('calendar')?`<div class="kpi"><span>${esc(n.apptT)} сегодня</span><b>${todayA.length}</b></div>`:`<div class="kpi"><span>Продаж за месяц</span><b>${inc.filter(p=>p.date.slice(0,7)===t.slice(0,7)).length}</b></div>`}
+   ${has('calendar')?`<div class="kpi"><span>${esc(APPT_PL[n.apptT]||'Записей')} сегодня</span><b>${todayA.length}</b></div>`:`<div class="kpi"><span>Продаж за месяц</span><b>${inc.filter(p=>p.date.slice(0,7)===t.slice(0,7)).length}</b></div>`}
    <div class="kpi"><span>Новых клиентов за 30 дней</span><b>${newC}</b></div></div>
   <div class="grid g2"><div class="card"><h2>Выручка за 14 дней</h2><div class="cols">${days.map((d,i)=>`<div title="${dt(d)}: ${money(vals[i])}"><i class="${d===t?'today':''}" style="height:${vals[i]/mx*100}%"></i><small>${d.slice(8)}</small></div>`).join('')}</div></div>
   ${has('calendar')?`<div class="card"><h2>Сегодня</h2>${todayA.length?`<table><tbody>${todayA.slice(0,8).map(a=>`<tr class="click" data-act="openAppt" data-id="${esc(a.id)}"><td class="nowrap"><b>${esc(a.time)}</b></td><td>${esc(cName(a.clientId))}<div class="mut sm">${esc(vName(a.serviceId))} · ${esc(sName(a.staffId))}</div></td><td>${pill(a.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Записей нет</p>'}</div>`:`<div class="card"><h2>Последние продажи</h2>${payTable(inc.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7))}</div>`}</div>
@@ -3212,6 +3214,7 @@ function bMasterDash(){
 }
 function pill(s){ const x=STAT[s]||[s,'']; return `<span class="pill ${x[1]}">${x[0]}</span>`; }
 
+const APPT_PL={'Бронь':'Броней','Заказ':'Заказов','Заказ-наряд':'Заказ-нарядов','Занятие':'Занятий','Запись':'Записей','Приём':'Приёмов','Процедура':'Процедур','Сеанс':'Сеансов','Урок':'Уроков'};
 function bCalendar(){
   const t=tenant(), n=niche(); const d=S.date; const h=t.hours||{from:9,to:21};
   const staff=S.d.staff.filter(s=>s.active!==false&&(!myStaff()||s.id===myStaff())).sort((a,b)=>a.id.localeCompare(b.id));
@@ -3224,7 +3227,8 @@ function bCalendar(){
     ${staff.map(s=>{ const sh=staffHours(s,d); return `<div class="col">${rows.map(m=>`<div class="slot${!sh||m<sh.from*60||m>=sh.to*60?' off':''}" ${ro()?'':`data-act="newAppt" data-staff="${esc(s.id)}" data-time="${fromMin(m)}" title="Записать на ${fromMin(m)}"`}></div>`).join('')}
       ${ap.filter(a=>a.staffId===s.id).map(a=>{ const top=(toMin(a.time)-h.from*60)/30*H; const ht=Math.max(H-2,(num(a.dur)||30)/30*H-2);
         const dr=!ro()&&(a.status==='booked'||a.status==='came');
-        return `<div class="ap ${esc(a.status)}" style="top:${top}px;height:${ht}px;background:${esc(s.color)}" data-act="openAppt" data-id="${esc(a.id)}" ${dr?`draggable="true" data-drag="${esc(a.id)}"`:''}><b>${esc(a.time)} ${esc(cName(a.clientId))}</b>${esc(vName(a.serviceId))}${a.source==='online'?' · онлайн':a.source==='ai'?' · ИИ':''}</div>`; }).join('')}</div>`; }).join('')}</div>`
+        const tip=a.time+' '+cName(a.clientId)+' · '+vName(a.serviceId), short=ht<40;
+        return `<div class="ap ${esc(a.status)}${short?' sh':''}" title="${esc(tip)}" style="top:${top}px;height:${ht}px;background:${esc(s.color)}" data-act="openAppt" data-id="${esc(a.id)}" ${dr?`draggable="true" data-drag="${esc(a.id)}"`:''}><b>${esc(a.time)} ${esc(cName(a.clientId))}</b>${short?' · ':''}${esc(vName(a.serviceId))}${a.source==='online'?' · онлайн':a.source==='ai'?' · ИИ':''}</div>`; }).join('')}</div>`; }).join('')}</div>`
     : `<div class="card empty">Добавьте ${esc(n.staffTs.toLowerCase())} в разделе «Сотрудники», чтобы вести журнал.</div>`;
   return head('Журнал записи',`${dt(d)}, ${wd(d)} · ${ap.filter(a=>a.status!=='cancel').length} · выручка дня ${money(sum(ap.filter(a=>a.status==='paid'),a=>a.price))}`,
     `<div class="row"><button data-act="day" data-n="-1" aria-label="Предыдущий день">←</button><input type="date" id="caldate" value="${esc(d)}" style="width:auto"><button data-act="day" data-n="1" aria-label="Следующий день">→</button><button data-act="day" data-n="0">Сегодня</button>${ro()?'':`<button class="pri" data-act="newAppt">+ ${esc(n.apptT)}</button>`}</div>`)+cols+`<p class="mut sm">${ro()?'Здесь ваши записи. Нажмите на запись, чтобы отметить, что клиент пришёл.':'Нажмите на пустую ячейку, чтобы записать клиента, или на запись, чтобы отметить приход и оплату. Запись можно перетащить на другое время или к другому сотруднику.'}</p>`;
