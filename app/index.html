@@ -2952,8 +2952,8 @@ function adminPage(){
   return pOverview();
 }
 function pOverview(){
-  const ts=S.tenants; const act=ts.filter(t=>t.status!=='paused');
-  const mrr=sum(act,t=>tenantPrice(t).total); const setup=sum(ts,t=>tenantPrice(t).setup);
+  const ts=S.tenants; const act=ts.filter(t=>t.status!=='paused'&&!t.demo);
+  const mrr=sum(act,t=>tenantPrice(t).total); const setup=sum(ts.filter(t=>!t.demo),t=>tenantPrice(t).setup);
   const nc={}; ts.forEach(t=>nc[t.niche]=(nc[t.niche]||0)+1);
   const mc={}; ts.forEach(t=>MODULES.filter(m=>m.p>0&&t.modules&&t.modules[m.k]).forEach(m=>mc[m.k]=(mc[m.k]||0)+1));
   const mx=Math.max(1,...Object.values(mc));
@@ -2975,7 +2975,7 @@ function pOverview(){
 function tenantTable(ts){
   if(!ts.length) return `<div class="empty">Бизнесов пока нет. <a href="#p-new">Подключить первый</a></div>`;
   return `<div class="scroll"><table class="stack"><thead><tr><th>Бизнес</th><th>Ниша</th><th>Тариф</th><th>Модули</th><th>В месяц</th><th>Статус</th><th></th></tr></thead><tbody>${ts.map(t=>{ const pr=tenantPrice(t); const n=NICHES[t.niche]||{}; const cnt=MODULES.filter(m=>t.modules&&t.modules[m.k]).length;
-    return `<tr><td><b>${esc(t.name)}</b><div class="mut sm">${esc(t.city||'')}</div></td><td>${esc(n.n||t.niche)}</td><td>${esc(pr.planName)}</td><td>${cnt} из ${MODULES.length}</td><td class="nowrap">${money(pr.total)}</td><td>${statusPill(t.status)}</td>
+    return `<tr><td><b>${esc(t.name)}</b>${t.demo?' <span class="pill">демо</span>':''}<div class="mut sm">${esc(t.city||'')}</div></td><td>${esc(n.n||t.niche)}</td><td>${esc(pr.planName)}</td><td>${cnt} из ${MODULES.length}</td><td class="nowrap">${money(pr.total)}</td><td>${statusPill(t.status)}</td>
     <td class="nowrap"><button class="sm" data-act="nav" data-h="p-edit${esc(t.id)}">Настроить</button> <button class="sm pri" data-act="nav" data-h="b-${esc(t.id)}-dash">Панель</button></td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function statusPill(s){ return s==='active'?'<span class="pill ok">Активен</span>':s==='paused'?'<span class="pill bad">Пауза</span>':'<span class="pill warn">Пилот</span>'; }
@@ -3091,10 +3091,11 @@ function parseImport(text){ const out=[]; for(const line of String(text).split(/
   const rest=c.filter(x=>x&&x!==ph&&x!==name&&x!==bd).join(', '); let p=phoneDigits(ph); if(p.length===11&&p[0]==='8') p='7'+p.slice(1); if(p.length===10) p='7'+p;
   out.push({name,phone:'+'+p.slice(0,1)+' '+p.slice(1,4)+' '+p.slice(4,7)+' '+p.slice(7,9)+' '+p.slice(9,11),birthday,note:rest}); } return out; }
 function pNiches(){
-  return `<div class="ph"><div class="grow"><h1>Шаблоны ниш</h1><p>Шаблон задаёт термины («мастер», «врач», «тренер»), стартовый прайс, роли и набор модулей. Новую нишу добавляем за вечер.</p></div></div>
+  return `<div class="ph"><div class="grow"><h1>Шаблоны ниш</h1><p>Шаблон задаёт термины («мастер», «врач», «тренер»), стартовый прайс, роли и набор модулей. Новую нишу добавляем за вечер. «Открыть демо» создаёт пример бизнеса этой ниши с клиентами и записями, чтобы показать владельцу.</p></div></div>${S.busy?`<div class="note" style="margin-bottom:12px"><b>${esc(S.busy)}</b> Не закрывайте страницу, это займёт до минуты.</div>`:''}
   <div class="grid g2">${Object.entries(NICHES).map(([k,n])=>`<div class="card"><div class="row"><span class="niche" style="padding:0;border:0;min-height:0;background:none"><i style="background:${n.color};margin:0">${n.icon}</i></span><div><h2 style="margin:0">${esc(n.n)}</h2><span class="mut sm">${esc(n.staffTs)} · ${esc(n.apptT)} · ${esc(n.clientT)}</span></div></div>
   <p class="sm" style="margin:10px 0 6px"><b>Модули:</b> ${n.mods.map(m=>esc(MODMAP[m].n)).join(', ')}</p>
-  <p class="sm mut" style="margin:0"><b>Стартовые услуги:</b> ${n.services.map(s=>esc(s[1])).join(', ')}</p></div>`).join('')}</div>`;
+  <p class="sm mut" style="margin:0"><b>Стартовые услуги:</b> ${n.services.map(s=>esc(s[1])).join(', ')}</p>
+  ${(()=>{ const ex=S.tenants.find(t=>t.niche===k&&(t.demo||/^demo/.test(t.id))); return `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">${ex?`<button class="pri sm" data-act="nav" data-h="b-${esc(ex.id)}-dash">Панель бизнеса</button><button class="sm" data-act="nav" data-h="c-${esc(ex.id)}">Приложение клиента</button>`:`<button class="pri sm" data-act="nicheDemo" data-k="${k}" ${S.busy?'disabled':''}>Открыть демо</button>`}<button class="ghost sm" data-act="nicheNew" data-k="${k}">Подключить с этим шаблоном</button></div>`; })()}</div>`).join('')}</div>`;
 }
 function pModules(){
   return `<div class="ph"><div class="grow"><h1>Модули и тарифы</h1><p>Прайс аренды. Цены предварительные, правим после первых продаж.</p></div></div>
@@ -3694,6 +3695,13 @@ const ACT = {
   appDate:d=>{ S.app={...S.app,date:d.d,time:null}; render(); },
   appTime:d=>{ S.app={...S.app,time:d.t}; render(); },
   // admin
+  nicheDemo:async d=>{ if(S.busy) return; const k=d.k, n=NICHES[k]; if(!n) return; const id='demo'+k;
+    if(S.tenants.find(t=>t.id===id)){ go('b-'+id+'-dash'); return; }
+    S.busy='Создаю демо «'+n.n+'»…'; render();
+    try{ await Store.set('tenants/'+id,{name:'Демо: '+n.n,niche:k,plan:'biz',setup:'basic',discount:0,modules:Object.fromEntries(n.mods.map(m=>[m,true])),city:'Атырау',phone:'+7 701 000 00 00',owner:'Айгерим',status:'trial',demo:true,color:n.color,createdAt:today(),hours:{from:9,to:21},loyaltyPct:5});
+      await seedRun(id,k,true); S.busy=null; toast('Демо готово'); go('b-'+id+'-dash');
+    }catch(e){ S.busy=null; render(); } },
+  nicheNew:d=>{ const n=NICHES[d.k]; if(!n) return; S.wiz={step:2,niche:d.k,name:'',city:'Атырау',phone:'',owner:'',plan:'biz',setup:'basic',modules:Object.fromEntries(n.mods.map(m=>[m,true])),demo:false}; go('p-new'); },
   wizNiche:d=>{ S.wiz.niche=d.k; S.wiz.modules=Object.fromEntries(NICHES[d.k].mods.map(k=>[k,true])); S.wiz.step=2; render(); },
   wizBack:()=>{ S.wiz.step--; render(); },
   wizPlan:d=>{ S.wiz.plan=d.k; render(); }, wizSetup:d=>{ S.wiz.setup=d.k; render(); },
@@ -3726,6 +3734,7 @@ async function seedRun(id,nicheKey,demo,onlyDemo){
     const amap={}; ops.forEach(o=>{ const m=o.path.match(/\/appts\/(a\d+)n/); if(m) amap[m[1]]=o.path.split('/').pop(); });
     ops=ops.map(o=>{ const d={...o.data}; if(d.clientId) d.clientId=cmap[d.clientId]||d.clientId; if(d.apptId) d.apptId=amap[d.apptId]||d.apptId; if(d.staffId){ d.staffId=st[Number(String(d.staffId).slice(1))%st.length]; } if(d.serviceId){ const s=sv[Number(String(d.serviceId).slice(1))%sv.length]; d.serviceId=s.id; if('price' in d&&o.path.includes('/appts/')){ d.price=num(s.price); d.dur=num(s.dur)||60; } if(o.path.includes('/payments/')) { d.amount=num(s.price)||d.amount; d.note=s.name; } } return {...o,data:d}; });
   }
+  if(Store.setMany){ S.busy=`Загружаю данные: 0 из ${ops.length}`; render(); await Store.setMany(ops,(i,n)=>{ S.busy=`Загружаю данные: ${i} из ${n}`; render(); }); return; }
   for(let i=0;i<ops.length;i++){ if(i%5===0){ S.busy=`Загружаю данные: ${i} из ${ops.length}`; render(); } await Store.set(ops[i].path,ops[i].data); }
 }
 function confirmBox(text,fn){ modal(mh('Подтвердите')+`<p>${esc(text)}</p><div class="row"><button class="pri danger" id="cfYes" style="background:var(--bad);border-color:var(--bad);color:#fff">Да</button><button data-act="close">Отмена</button></div>`); $('#cfYes').onclick=async()=>{ closeModal(); try{ await fn(); toast('Готово'); }catch(e){} }; }
@@ -3944,6 +3953,12 @@ Object.assign(Store,{
   applyLocal(coll,tid,o,del){ this.each(coll,tid,st=>{ if(del) st.rows.delete(o.id); else st.rows.set(o.id,o); this.emitS(st); }); },
   async set(path,data){ const {coll,tid,id}=pathDoc(path); if(!SPEC[coll]) return; const row=toRow(coll,data); row.id=id; if(tid) row.tenant_id=tid;
     const {data:res,error}=await sb.from(coll).upsert(row).select(); if(error){ err(error); return; } if(res&&res[0]) this.applyLocal(coll,tid,fromRow(coll,res[0])); },
+  async setMany(ops,progress){ const groups=new Map();
+    for(const o of ops){ const {coll,tid,id}=pathDoc(o.path); if(!SPEC[coll]) continue; const row=toRow(coll,o.data); row.id=id; if(tid) row.tenant_id=tid; if(!groups.has(coll)) groups.set(coll,[]); groups.get(coll).push(row); }
+    let done=0; const total=ops.length;
+    for(const [coll,rows] of groups){ for(let i=0;i<rows.length;i+=200){ const part=rows.slice(i,i+200);
+      const {data:res,error}=await sb.from(coll).upsert(part,{defaultToNull:false}).select(); if(error){ err(error); throw error; }
+      (res||[]).forEach(r=>this.applyLocal(coll,r.tenant_id||null,fromRow(coll,r))); done+=part.length; if(progress) progress(done,total); } } },
   async update(path,data){ const {coll,tid,id}=pathDoc(path); if(!SPEC[coll]) return; const cur=this.cached(coll,tid,id)||{};
     const cols=toRow(coll,data); cols.extra=toRow(coll,{...cur,...data}).extra;
     let q=sb.from(coll).update(cols).eq('id',id); if(tid) q=q.eq('tenant_id',tid);
