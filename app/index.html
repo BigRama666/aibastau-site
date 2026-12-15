@@ -2923,8 +2923,8 @@ function topBar(){
   return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div>
   <div class="seg" role="tablist">
     <button class="${S.view==='admin'?'on':''}" data-act="nav" data-h="p-overview">${T('platform')}</button>
-    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled'}>${T('biz')}</button>
-    <button class="${S.view==='client'?'on':''}" data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled'}>${T('app')}</button>
+    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('biz')}</button>
+    <button class="${S.view==='client'?'on':''}" data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('app')}</button>
     <button class="${S.view==='catalog'?'on':''}" data-act="nav" data-h="k">${T('cat')}</button>
   </div>
   ${S.view!=='admin'&&S.view!=='catalog'&&S.view!=='login'&&ts.length?`<select id="tsel" aria-label="Бизнес">${ts.map(t=>`<option value="${esc(t.id)}" ${t.id===S.tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
@@ -2981,7 +2981,7 @@ function tenantTable(ts){
 function statusPill(s){ return s==='active'?'<span class="pill ok">Активен</span>':s==='paused'?'<span class="pill bad">Пауза</span>':'<span class="pill warn">Пилот</span>'; }
 const LSTAGES=[['new','Новый лид'],['demo','Показали демо'],['kp','Отправили КП'],['won','Подключён'],['lost','Отказ']];
 function pPitch(){
-  const T=(S.tenants.find(t=>t.id==='demo2')||S.tenants[0]||{}).id||'';
+  const T=(S.tenants.find(t=>t.id==='demo2')||S.tenants.find(t=>t.niche==='massage')||S.tenants[0]||{}).id||'';
   const steps=[
    ['Начните с боли','Спросите: «Сколько клиентов в месяц не приходят? Кто отвечает в WhatsApp ночью? Сколько вы теряете на неявках?» Запишите цифры, они понадобятся для цены.',''],
    ['Журнал записи',`Покажите день по мастерам. Перетащите запись на другое время, нажмите на пустую ячейку и запишите клиента. Скажите: «Это заменяет тетрадь и WhatsApp администратора».`,`b-${T}-calendar`],
@@ -2996,8 +2996,8 @@ function pPitch(){
    ['«Мы ведём в тетради, нам нормально»','Покажите отчёт дня и «Кого вернуть»: в тетради этого не видно. Предложите 14 дней с гарантией возврата.'],
    ['«Мастера не будут пользоваться»','Мастер видит только свой график с телефона, вход по SMS. Ничего лишнего, обучение 15 минут.'],
    ['«А если перестанем платить?»','Данные остаются, 3 дня панель только для просмотра, потом пауза. Оплатили, и всё сразу открылось.']];
-  return `<div class="ph"><div class="grow"><h1>Как показывать клиенту</h1><p>Сценарий демо на 10 минут на примере массажного салона «Релакс». Каждая кнопка открывает нужный экран.</p></div></div>
-  <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start"><div class="card"><ol class="pitch">${steps.map(([h,t,l],i)=>`<li><div class="grow"><b>${esc(h)}</b><p>${esc(t)}</p></div>${l?`<button data-act="nav" data-h="${esc(l)}">Открыть</button>`:''}</li>`).join('')}</ol></div>
+  return `<div class="ph"><div class="grow"><h1>Как показывать клиенту</h1><p>Сценарий демо на 10 минут на примере массажного салона «Релакс». Каждая кнопка открывает нужный экран.</p>${T?'':`<div class="note" style="margin-top:8px">Кнопки «Открыть» заработают, когда появится хотя бы один бизнес. Подключите массажный салон с галочкой «Заполнить демо-клиентами и записями». <button class="pri sm" data-act="nav" data-h="p-new">Подключить демо-бизнес</button></div>`}</div></div>
+  <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start"><div class="card"><ol class="pitch">${steps.map(([h,t,l],i)=>`<li><div class="grow"><b>${esc(h)}</b><p>${esc(t)}</p></div>${l&&(T||l==='p-leads')?`<button data-act="nav" data-h="${esc(l)}">Открыть</button>`:''}</li>`).join('')}</ol></div>
   <div class="card"><h2>Возражения</h2>${obj.map(([q,a])=>`<details class="obj"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
   <h2 style="margin-top:18px">После встречи</h2><ol class="sm"><li>Заведите лид в «Продажи AiBastau» со следующим шагом и датой.</li><li>Отправьте КП из кабинета бизнеса.</li><li>После оплаты нажмите «Подключить» в карточке лида.</li></ol>
   <div class="row"><button data-act="nav" data-h="p-leads">Открыть продажи</button></div></div></div>`;
@@ -4039,8 +4039,8 @@ topBar = function(){
   return `<div class="top"><div class="logo"><i>A</i>AiBastau CRM</div>
   <div class="seg" role="tablist">
     ${S.me.admin?`<button class="${S.view==='admin'?'on':''}" data-act="nav" data-h="p-overview">${T('platform')}</button>`:''}
-    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled'}>${T('biz')}</button>
-    <button data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled'}>${T('app')}</button>
+    <button class="${S.view==='biz'?'on':''}" data-act="nav" data-h="b-${esc(cur)}-dash" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('biz')}</button>
+    <button data-act="nav" data-h="c-${esc(cur)}" ${cur?'':'disabled title="Сначала подключите бизнес"'}>${T('app')}</button>
   </div>
   ${S.view==='biz'&&ts.length>1?`<select id="tsel" aria-label="Бизнес">${ts.map(t=>`<option value="${esc(t.id)}" ${t.id===S.tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
   <span class="grow"></span>${st}<span class="who sm"><b>+${esc(S.me.phone)}</b>${who?` · ${esc(who)}`:''}</span><button class="topBtn" data-act="logout">Выйти</button>${lang}</div>`;
