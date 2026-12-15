@@ -3390,11 +3390,12 @@ function bAi(){
   `<div class="card"><div class="chat" id="chat">${S.chat.length?S.chat.map(m=>`<div class="msg ${m.r==='user'?'u':'a'}">${esc(m.t)}</div>`).join(''):`<div class="mut">Например:</div>${ex.map(e=>`<button class="opt" data-act="aiAsk" data-q="${esc(e)}">${esc(e)}</button>`).join('')}`}</div>
   <form class="row" data-form="ai" style="margin-top:12px"><input name="q" id="aiq" placeholder="Ваш вопрос" style="flex:1;width:auto" ${S.aiBusy?'disabled':''}><button class="pri" ${S.aiBusy?'disabled':''}>${S.aiBusy?'Думаю…':'Спросить'}</button></form></div>`;
 }
+let AI_OFF_MSG='ИИ-помощник подключается отдельно. Напишите в AiBastau, и мы его включим.';
 async function aiAsk(q){
   if(S.aiBusy||!q.trim()) return;
   let sample=null; try{ sample=await claude.use('sample'); }catch(e){}
   S.chat.push({r:'user',t:q}); S.aiBusy=true; render();
-  if(!sample){ S.chat.push({r:'assistant',t:'ИИ-помощник подключается отдельно. Напишите в AiBastau, и мы его включим.'}); S.aiBusy=false; render(); return; }
+  if(!sample){ S.chat[S.chat.length-1].sys=1; S.chat.push({r:'assistant',t:AI_OFF_MSG,sys:1}); S.aiBusy=false; render(); return; }
   const t=tenant(), n=niche();
   const tools=[
     {name:'stats', description:'Выручка, число оплат, средний чек, топ сотрудников и услуг за период. from/to в формате YYYY-MM-DD.', inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},
@@ -3406,12 +3407,12 @@ async function aiAsk(q){
     {name:'services', description:'Прайс услуг.', inputSchema:{type:'object',properties:{}}, execute:()=>S.d.services.map(s=>({name:s.name,price:s.price,dur:s.dur}))},
   ];
   const intro=`Ты ИИ-ассистент CRM AiBastau для бизнеса «${t.name}» (${n.n}, город ${t.city||'—'}). Сегодня ${today()}. Отвечай по-русски, коротко и по делу, суммы в тенге (₸). Данные бизнеса бери только через инструменты, не выдумывай цифры. Без Markdown-таблиц, простым текстом.\n\nВопрос: `;
-  const msgs=S.chat.filter(m=>m.t).map((m,i)=>({role:m.r==='user'?'user':'assistant',content:(i===0?intro:'')+m.t}));
-  const out={r:'assistant',t:'…'}; S.chat.push(out); render();
+  const msgs=S.chat.filter(m=>m.t&&!m.sys).map((m,i)=>({role:m.r==='user'?'user':'assistant',content:(i===0?intro:'')+m.t}));
+  const qm=S.chat[S.chat.length-1]; const out={r:'assistant',t:'…'}; S.chat.push(out); render();
   try{
     const res=await sample(msgs,{tools,cache:false,onText:({text})=>{ out.t=text; const el=$('#chat'); if(el&&el.lastElementChild){ el.lastElementChild.textContent=text; el.scrollTop=el.scrollHeight; } }});
     out.t=res.text||out.t;
-  }catch(e){ out.t=e&&e.code==='not_granted'?'Доступ к ИИ не разрешён в этом просмотре.':e&&e.code==='rate_limited'?'Слишком много запросов, попробуйте через минуту.':'Не получилось ответить: '+(e&&e.message||''); }
+  }catch(e){ out.sys=qm.sys=1; out.t=e&&e.code==='not_granted'?'Доступ к ИИ не разрешён в этом просмотре.':e&&e.code==='rate_limited'?'Слишком много запросов, попробуйте через минуту.':'Не получилось ответить: '+(e&&e.message||''); }
   S.aiBusy=false; render(); const el=$('#chat'); if(el) el.scrollTop=el.scrollHeight;
 }
 
@@ -3429,7 +3430,7 @@ function bAibot(){
 async function botAsk(q){
   if(S.botBusy||!q.trim()) return; let sample=null; try{ sample=await claude.use('sample'); }catch(e){}
   S.bot.push({r:'user',t:q}); S.botBusy=true; render();
-  if(!sample){ S.bot.push({r:'assistant',t:'ИИ-помощник подключается отдельно. Напишите в AiBastau, и мы его включим.'}); S.botBusy=false; render(); return; }
+  if(!sample){ S.bot[S.bot.length-1].sys=1; S.bot.push({r:'assistant',t:AI_OFF_MSG,sys:1}); S.botBusy=false; render(); return; }
   const t=tenant(), n=niche(); const staff=S.d.staff.filter(s=>s.active!==false);
   const tools=[
     {name:'services', description:'Список услуг с id, ценой и длительностью.', inputSchema:{type:'object',properties:{}}, execute:()=>S.d.services.filter(s=>num(s.dur)>0).map(s=>({id:s.id,name:s.name,price:s.price,dur:s.dur}))},
@@ -3443,10 +3444,10 @@ async function botAsk(q){
         await Store.add(P('appts'),{clientId:cid,serviceId,staffId,date,time,dur:num(sv.dur)||30,price:num(sv.price),status:'booked',source:'ai',note:'Записал ИИ-администратор'}); return {ok:true}; }},
   ];
   const wd0=new Date(); const intro=`Ты вежливый администратор «${t.name}» (${n.n}, ${t.city||''}), отвечаешь клиентам в WhatsApp. Сегодня ${today()} (${WD[wd0.getDay()]}), сейчас ${pad(wd0.getHours())}:${pad(wd0.getMinutes())}. Часы работы ${(t.hours||{}).from??9}:00–${(t.hours||{}).to??21}:00. Отвечай на языке клиента (русский или казахский), коротко, 1–3 предложения, как живой человек, без Markdown. Цены и время бери только из инструментов. Предлагай 2–3 конкретных времени. Перед записью уточни имя и телефон. После записи подтверди дату, время, услугу и мастера.\n\nСообщение клиента: `;
-  const msgs=S.bot.map((m,i)=>({role:m.r==='user'?'user':'assistant',content:(i===0?intro:'')+m.t}));
-  const out={r:'assistant',t:'…'}; S.bot.push(out); render();
+  const msgs=S.bot.filter(m=>m.t&&!m.sys).map((m,i)=>({role:m.r==='user'?'user':'assistant',content:(i===0?intro:'')+m.t}));
+  const qm=S.bot[S.bot.length-1]; const out={r:'assistant',t:'…'}; S.bot.push(out); render();
   try{ const res=await sample(msgs,{tools,cache:false,onText:({text})=>{ out.t=text; const el=$('#bchat'); if(el&&el.lastElementChild){ el.lastElementChild.textContent=text; el.scrollTop=el.scrollHeight; } }}); out.t=res.text||out.t; }
-  catch(e){ out.t=e&&e.code==='rate_limited'?'Слишком много запросов, попробуйте через минуту.':'Не получилось ответить: '+(e&&e.message||''); }
+  catch(e){ out.sys=qm.sys=1; out.t=e&&e.code==='rate_limited'?'Слишком много запросов, попробуйте через минуту.':'Не получилось ответить: '+(e&&e.message||''); }
   S.botBusy=false; render(); const el=$('#bchat'); if(el) el.scrollTop=el.scrollHeight;
 }
 
@@ -4138,8 +4139,41 @@ FORMS.appAnketa = async f=>{ const A=S.app; if(!A.sig){ toast(ct('signNeed')); r
 FORMS.appCert = async f=>{ S.app.code=f.code; const {data}=await sb.rpc('public_cert',{t:S.tid,p_code:f.code}); S.d.certs=data?[data]:[]; render(); };
 FORMS.appBuy = async f=>{ const {error}=await sb.rpc('public_order',{t:S.tid,p_service:S.app.svc,p_name:f.name,p_phone:f.phone,p_to:f.to||''}); if(error){ toast(error.message); return; } S.app={step:'done',tid:S.tid,msg:ct('orderOk')}; render(); };
 
-/* ---- ИИ: в боевой версии подключается отдельным ключом ---- */
-if(!window.claude) window.claude={use:async()=>null};
+/* ---- ИИ: через функцию ai. Ключ Anthropic хранится в Supabase, в браузер не попадает ---- */
+AI_OFF_MSG='ИИ-помощник ещё не подключён. Как только AiBastau добавит ключ, он заработает здесь же, без обновления.';
+const aiCall = async body=>{
+  const {data:{session}} = await sb.auth.getSession();
+  const r = await fetch(CFG.url+'/functions/v1/ai', {method:'POST', headers:{'Content-Type':'application/json', apikey:CFG.key, Authorization:'Bearer '+(session?session.access_token:CFG.key)}, body:JSON.stringify(body)});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok||j.error){ const e=new Error(j.message||('Ошибка '+r.status)); e.code=j.error; throw e; }
+  return j; };
+let aiOn=false;
+const aiPing = async tid=>{ try{ const j=await aiCall({ping:true, tenant_id:tid}); aiOn=!!j.configured; }catch(e){ aiOn=false; } return aiOn; };
+async function aiSample(msgs, opt={}){
+  const tid=(tenant()||{}).id, tools=opt.tools||[];
+  const defs=tools.map(t=>({name:t.name, description:t.description||'', input_schema:t.inputSchema||{type:'object',properties:{}}}));
+  const conv=msgs.map(m=>({role:m.role, content:m.content}));
+  let text='';
+  for(let i=0;i<8;i++){
+    const res=await aiCall({tenant_id:tid, messages:conv, tools:defs});
+    const content=res.content||[];
+    conv.push({role:'assistant', content});          // ответ модели возвращаем целиком, без правок
+    const said=content.filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+    if(said){ text=said; if(opt.onText) opt.onText({text}); }
+    if(res.stop_reason==='refusal'){ if(!said) text='На этот вопрос ответить не могу, попробуйте спросить иначе.'; break; }
+    const uses=content.filter(b=>b.type==='tool_use');
+    if(res.stop_reason!=='tool_use'||!uses.length) break;
+    const results=[];
+    for(const u of uses){
+      const tool=tools.find(t=>t.name===u.name);
+      try{ if(!tool) throw new Error('нет такого инструмента'); const out=await tool.execute(u.input||{}); results.push({type:'tool_result', tool_use_id:u.id, content:JSON.stringify(out===undefined?null:out).slice(0,30000)}); }
+      catch(e){ results.push({type:'tool_result', tool_use_id:u.id, content:String(e&&e.message||e), is_error:true}); }
+    }
+    conv.push({role:'user', content:results});
+  }
+  return {text:text||'Не получилось ответить, попробуйте ещё раз.'};
+}
+window.claude={use:async n=>{ if(n!=='sample') return null; if(!aiOn) await aiPing((tenant()||{}).id); return aiOn?aiSample:null; }};
 
 /* ---- старт ---- */
 (async()=>{
