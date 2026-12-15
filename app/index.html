@@ -252,6 +252,12 @@ a.opt span:last-child{color:#25d366}
 a.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:700}
 .topBtn.bell{position:relative}
 .topBtn.bell b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5534b;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.tgchat{background:linear-gradient(160deg,#cfe3d1,#a9cdb3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tgm{background:#fff;color:#101418;border-radius:12px 12px 12px 4px;padding:9px 12px;max-width:92%;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.tgm.c{align-self:flex-end;border-radius:12px 12px 4px 12px;background:#effdde}
+.tgm .tgw{font-size:11px;color:#2b7a3d;font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
+.tgm .tgb{margin-top:8px;text-align:center;background:rgba(36,129,204,.1);color:#2481cc;border-radius:8px;padding:6px;font-weight:600;font-size:13px}
+a.btn.tg{background:#2aabee;border-color:#2aabee;color:#fff}
 </style></head><body><div id="app"></div><div id="modal"></div>
 <script>window.AIB_CFG={url:"https://zhnrrucozrvyyuvlreol.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpobnJydWNvenJ2eXl1dmxyZW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQ4NjEsImV4cCI6MjExMjg2MDg2MX0.lSi3eMQxCA8SRIQdgzTAh1xkyUgrskfywVXlGSSgbmc",supportWa:""};</script>
 <script>
@@ -2596,11 +2602,11 @@ const MODULES = [
   {k:'kaspi',    g:'ops',  n:'Kaspi-оплата',      kk:'Kaspi төлем',       en:'Kaspi Pay',     p:5000, d:'Счёт и QR на оплату визита или сертификата.'},
   {k:'branches', g:'ops',  n:'Филиалы',           kk:'Филиалдар',         en:'Branches',      p:10000,d:'Несколько точек в одном кабинете, сотрудники по филиалам.'},
   {k:'fiscal',   g:'ops',  n:'Онлайн-касса (ККМ)',kk:'Онлайн касса',      en:'Fiscal receipts',p:5000,d:'Фискальные чеки через Webkassa или ReKassa.'},
-  {k:'telegram', g:'ops',  n:'Telegram-бот',      kk:'Telegram-бот',      en:'Telegram bot',  p:5000, d:'Запись и уведомления в Telegram.'},
+  {k:'telegram', g:'ops',  n:'Telegram-бот',      kk:'Telegram-бот',      en:'Telegram bot',  p:5000, d:'Новые записи и итоги дня вам и мастерам, напоминания клиентам в Telegram.'},
   {k:'shop',     g:'ops',  n:'Интернет-витрина',  kk:'Интернет-дүкен',    en:'Web shop',      p:10000,d:'Каталог товаров и сертификатов с заказом онлайн.'},
 ];
 const GROUPS = {core:'Ядро (входит в тариф)', grow:'Продажи и клиенты', ops:'Операции и интеграции'};
-const STAGE2 = {fiscal:1, telegram:1}; // подключение интеграции на этапе 2
+const STAGE2 = {fiscal:1}; // подключение интеграции на этапе 2
 
 const PLANS = [
   {k:'start', n:'Старт',  p:29000, staff:3,  incl:0, d:'Ядро, до 3 сотрудников'},
@@ -2840,7 +2846,7 @@ function icsFile(ev, t){ const p=n=>String(n).padStart(2,'0'); const [h,m]=ev.ti
     'SUMMARY:'+x(ev.title+(t?' · '+t.name:'')),'LOCATION:'+x([t&&t.city,t&&t.address].filter(Boolean).join(', ')),'DESCRIPTION:'+x(t&&t.phone?'Телефон: '+t.phone:''),
     'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+x(ev.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'); }
 const has = k=>{ const t=tenant(); return !!(t&&t.modules&&t.modules[k]); };
-const ROLEPAGES = {admin:['dash','calendar','clients','services','cash','stock','online','whatsapp','mailing','loyalty','certs','subs','reviews','deals','aibot','medcard','kaspi','shop'], master:['dash','calendar','clients','medcard','reviews']};
+const ROLEPAGES = {admin:['dash','calendar','clients','services','cash','stock','online','whatsapp','mailing','loyalty','certs','subs','reviews','deals','aibot','medcard','kaspi','shop','telegram'], master:['dash','calendar','clients','medcard','reviews','telegram']};
 const allowed = k=>S.role==='owner'||(ROLEPAGES[S.role.startsWith('m:')?'master':S.role]||[]).includes(k);
 const myStaff = ()=>S.role.startsWith('m:')?S.role.slice(2):null;
 const ro = ()=>!!myStaff(); // мастер: смотрит и отмечает свои записи, но не создаёт клиентов, записи и отзывы
@@ -3131,7 +3137,7 @@ function bizPage(){
   const p=S.page;
   if(!allowed(p)) return `<div class="card empty"><h2>Нет доступа</h2><p>Этот раздел видит только владелец. Права настраиваются для каждой роли.</p><button data-act="nav" data-h="b-${esc(S.tid)}-dash">На сводку</button></div>`;
   if(p!=='settings' && !has(p)) return `<div class="card empty"><h2>Модуль не подключён</h2><p>Этот раздел выключен для бизнеса. Его включает AiBastau в конструкторе.</p><button data-act="nav" data-h="b-${esc(S.tid)}-dash">На сводку</button></div>`;
-  const F={dash:bDash,calendar:bCalendar,clients:bClients,staff:bStaff,services:bServices,cash:bCash,stock:bStock,analytics:bAnalytics,online:bOnline,whatsapp:bWhatsapp,mailing:bMailing,loyalty:bLoyalty,certs:bCerts,subs:bSubs,reviews:bReviews,deals:bDeals,ai:bAi,payroll:bPayroll,medcard:bMedcard,kaspi:bKaspi,branches:bBranches,fiscal:bStage2,telegram:bStage2,shop:bShop,settings:bSettings,aibot:bAibot};
+  const F={dash:bDash,calendar:bCalendar,clients:bClients,staff:bStaff,services:bServices,cash:bCash,stock:bStock,analytics:bAnalytics,online:bOnline,whatsapp:bWhatsapp,mailing:bMailing,loyalty:bLoyalty,certs:bCerts,subs:bSubs,reviews:bReviews,deals:bDeals,ai:bAi,payroll:bPayroll,medcard:bMedcard,kaspi:bKaspi,branches:bBranches,fiscal:bStage2,telegram:bTelegram,shop:bShop,settings:bSettings,aibot:bAibot};
   return (F[p]||bDash)();
 }
 function head(title,sub,btns=''){ return `<div class="ph"><div class="grow"><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${btns}</div>`; }
@@ -3390,6 +3396,35 @@ function bStage2(){
   const m=MODMAP[S.page]; const need={fiscal:['Договор с Webkassa или ReKassa','Регистрация ККМ в КГД','API-ключ кассы'], telegram:['Бот через @BotFather','Токен бота','Текст приветствия']}[S.page]||[];
   return head(esc(m.n),esc(m.d))+`<div class="card"><h2>Подключается на этапе 2</h2><p>Модуль включён в тарифе, интеграция настраивается командой AiBastau. Что понадобится от бизнеса:</p><ul>${need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
+/* ---- Telegram-бот AiBastau: уведомления команде, итоги дня, напоминания клиентам ---- */
+const TG_OPTS=[['new','Новые онлайн-записи','владельцу и администратору'],['cancel','Отмены клиентами','владельцу и администратору'],
+  ['report','Итоги дня в 21:00','выручка, визиты, записи на завтра'],['staff','Мастерам: их новые записи','и расписание на завтра в 20:00'],
+  ['remind','Клиентам: подтверждение и напоминание','за день до визита, бесплатно вместо SMS']];
+const tgOn = k=>{ const f=(tenant()||{}).tg||{}; return f[k]!==false; };
+const tgState = ()=>PROD?(S.tg&&S.tg.tid===S.tid?S.tg:null):{tid:S.tid,bot:'AiBastauBot',links:[],link:S.tgDemoLink||''};
+function tgPreview(){ const sv=S.d.services[0]||{name:'Классический массаж',price:12000}, st=S.d.staff[0]||{name:'Айгуль'}; const tm=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  const b=(who,html,btn)=>`<div class="tgm ${who}">${html}${btn?`<div class="tgb">${btn}</div>`:''}</div>`;
+  return `<div class="card"><h2>Как это выглядит в Telegram</h2><div class="tgchat">
+    ${b('o',`<div class="tgw">Вам, когда клиент записался сам</div><b>🆕 Новая онлайн-запись</b><br>${esc(cdt(tm))}, 15:30 · ${esc(st.name)}<br>${esc(sv.name)} · ${money(sv.price||0)}<br>Гульнара, +7 705 123 45 67`)}
+    ${b('o',`<div class="tgw">Вам каждый вечер</div><b>📊 Итоги дня</b><br>Выручка: <b>186 000 ₸</b> (Kaspi 120 000 ₸, наличные 66 000 ₸)<br>Визитов: 14 из 15 · Не пришли: 1<br>На завтра записано: <b>11</b>`,'Открыть CRM')}
+    ${b('c',`<div class="tgw">Клиенту накануне визита</div><b>⏰ Напоминаем о записи завтра</b><br>${esc(cdt(tm))}, 15:30<br>${esc(sv.name)} · мастер ${esc(st.name)}<br><i>${esc(tenant().name)}</i>`,'Перенести или отменить')}
+  </div></div>`; }
+function bTelegram(){
+  const t=tenant(); const boss=S.role==='owner'||S.role==='admin'; const G=tgState(); const bot=G&&G.bot;
+  let me;
+  if(!G||G.loading) me='<p class="mut">Загружаю…</p>';
+  else if(!bot) me='<p>Бот AiBastau подключается. Как только он заработает, здесь появится кнопка «Подключить мой Telegram».</p>';
+  else { const mine=(G.links||[]).filter(l=>l.kind==='team'&&S.me&&l.user_id===S.me.uid);
+    me=(mine.length?'<p><span class="pill ok">Подключено</span> Уведомления приходят в ваш Telegram.</p>':'<p>Нажмите кнопку, откройте ссылку на телефоне и нажмите «Старт» в Telegram. Это займёт 10 секунд.</p>')+
+      (G.link?`<div class="row" style="align-items:center;gap:18px;flex-wrap:wrap"><div id="tgqr" data-url="${esc(G.link)}" style="background:#fff;padding:10px;border-radius:12px;width:max-content"></div><div style="flex:1;min-width:200px"><a class="btn tg" href="${esc(G.link)}" target="_blank" rel="noopener">Открыть Telegram</a><p class="mut sm">Или наведите камеру телефона на код. Ссылка одноразовая и действует сутки.</p><button class="sm ghost" data-act="tgLinkHide">Готово</button></div></div>`
+      :`<div class="row"><button class="pri" data-act="tgLink">${mine.length?'Подключить ещё одно устройство':'Подключить мой Telegram'}</button>${mine.length?'<button data-act="tgTest">Проверить связь</button>':''}</div>`); }
+  const cfg = boss?`<div class="card"><h2>Что присылать</h2><form data-form="tgCfg">${TG_OPTS.map(([k,n,d])=>`<label class="row" style="gap:10px;align-items:flex-start;margin:0 0 10px;flex-wrap:nowrap"><input type="checkbox" name="${k}" ${tgOn(k)?'checked':''} style="width:auto;margin-top:3px"><span><b>${esc(n)}</b><div class="mut sm">${esc(d)}</div></span></label>`).join('')}<button class="pri">Сохранить</button></form></div>`:'';
+  const team=(G&&G.links||[]).filter(l=>l.kind==='team'), ncl=(G&&G.links||[]).filter(l=>l.kind==='client').length;
+  const who = boss&&bot?`<div class="card"><h2>Кто подключён</h2>${team.length?team.map(l=>`<div class="row sb" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>✈️ <b>${esc(l.name||'Сотрудник')}</b></span><button class="sm ghost danger" data-act="tgUnlink" data-chat="${esc(l.chat_id)}">Отключить</button></div>`).join(''):'<p class="mut">Пока никто. Попросите администратора и мастеров открыть этот раздел у себя и нажать «Подключить мой Telegram».</p>'}<p class="mut sm" style="margin-bottom:0">Клиентов подключено: <b>${ncl}</b>. Они подключаются сами после онлайн-записи.</p></div>`:'';
+  const cl = boss&&bot?`<div class="card"><h2>Ссылка для клиентов</h2><p class="mut sm">Поставьте в шапку Instagram, на стойку и в WhatsApp: клиент открывает бота и записывается в пару нажатий прямо в Telegram.</p><div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><div id="tgbq" data-url="https://t.me/${esc(bot)}?start=b_${esc(S.tid)}" style="background:#fff;padding:10px;border-radius:12px;width:max-content"></div><div style="flex:1;min-width:220px"><div class="row"><input id="tgBizLink" readonly value="https://t.me/${esc(bot)}?start=b_${esc(S.tid)}" style="flex:1;width:auto"><button data-act="copyField" data-f="tgBizLink">Копировать</button></div></div></div></div>`:'';
+  return head('Telegram-бот','Новые записи и итоги дня приходят вам и мастерам в Telegram, клиентам приходят напоминания. Бесплатно, без SMS.')+
+    `<div class="grid g2" style="align-items:start"><div style="display:grid;gap:14px"><div class="card"><h2>Ваш Telegram</h2>${me}</div>${cfg}${who}${cl}</div>${tgPreview()}</div>`;
+}
 function bShop(){
   return head('Интернет-витрина','Товары и услуги, которые можно заказать онлайн',`<button data-act="nav" data-h="c-${esc(S.tid)}">Открыть витрину как клиент</button>`)+
   `<div class="grid g4">${S.d.services.map(s=>`<div class="card"><div class="mut sm">${esc(s.cat||'')}</div><h3>${esc(s.name)}</h3><b>${money(s.price)}</b></div>`).join('')}</div>
@@ -3478,7 +3513,7 @@ const agreeLink = ()=>`<p class="mut sm" style="margin:0"><a href="${LEGAL}conse
 const CL={
  ru:{book:'Записаться онлайн',anyStaff:'Любой свободный специалист',anyStaffS:'Покажем всё свободное время',mine:'Мои записи',mineB:'Мои записи и бонусы',certChk:'Проверить сертификат',contacts:'Контакты',daily:'Ежедневно',reviews:n=>n+' отзывов',chooseSvc:'Выберите услугу',min:'мин',staffT:null,noSlots:'Нет свободного времени, выберите другой день',
   dep:m=>`Предоплата ${m} через Kaspi, остальное после визита. При неявке предоплата не возвращается.`,name:'Ваше имя',phone:'Телефон',payBook:m=>`Оплатить ${m} и записаться`,bookAt:(d,t)=>`Записаться на ${d}, ${t}`,done:'Готово!',
-  booked:(d,t,sv,st)=>`Вы записаны на ${d} в ${t}: ${sv}, ${st}.`,depOk:m=>` Предоплата ${m} получена (демо).`,inJournal:' Запись уже в журнале бизнеса.',ank1:'Заполнить анкету до визита',cal:'Добавить в календарь',wa:'Написать в WhatsApp',waMsg:(d,t,sv,st,n)=>`Здравствуйте! Онлайн-запись: ${d} в ${t}, ${sv}${st?', мастер '+st:''}. Меня зовут ${n}.`,ank1s:'Мастер подготовится заранее',agree:'Записываясь, вы соглашаетесь на обработку персональных данных',cancel:'Отменить',resched:'Перенести',cancelQ:'Отменить запись?',yesCancel:'Да, отменить',keep:'Оставить',cancelled:'Запись отменена',reschedNote:'Выберите новое время. Старая запись отменится сама',reschedDone:'Запись перенесена',reschedFail:m=>`Новая запись создана, а старую отменить онлайн не получилось: ${m}`,cancelRule:h=>`Отменить или перенести онлайн можно не позже чем за ${h} ч до визита. Позже, пожалуйста, позвоните.`,tooLate:'Позвоните, чтобы перенести',payKaspi:m=>`Оплатить ${m} в Kaspi`,kaspiTo:p=>`или переводом Kaspi на номер ${p}`,home:'На главную',back:'← Назад',
+  booked:(d,t,sv,st)=>`Вы записаны на ${d} в ${t}: ${sv}, ${st}.`,depOk:m=>` Предоплата ${m} получена (демо).`,inJournal:' Запись уже в журнале бизнеса.',ank1:'Заполнить анкету до визита',cal:'Добавить в календарь',tgRem:'Напоминание в Telegram',wa:'Написать в WhatsApp',waMsg:(d,t,sv,st,n)=>`Здравствуйте! Онлайн-запись: ${d} в ${t}, ${sv}${st?', мастер '+st:''}. Меня зовут ${n}.`,ank1s:'Мастер подготовится заранее',agree:'Записываясь, вы соглашаетесь на обработку персональных данных',cancel:'Отменить',resched:'Перенести',cancelQ:'Отменить запись?',yesCancel:'Да, отменить',keep:'Оставить',cancelled:'Запись отменена',reschedNote:'Выберите новое время. Старая запись отменится сама',reschedDone:'Запись перенесена',reschedFail:m=>`Новая запись создана, а старую отменить онлайн не получилось: ${m}`,cancelRule:h=>`Отменить или перенести онлайн можно не позже чем за ${h} ч до визита. Позже, пожалуйста, позвоните.`,tooLate:'Позвоните, чтобы перенести',payKaspi:m=>`Оплатить ${m} в Kaspi`,kaspiTo:p=>`или переводом Kaspi на номер ${p}`,home:'На главную',back:'← Назад',
   find:'Найти',yourPhone:'Ваш телефон',hello:n=>`Здравствуйте, ${n}!`,noFuture:'Будущих записей нет',notFound:'Клиент с таким номером не найден',ank2:'Заполнить анкету здоровья',ank2s:'1 минута, один раз',
   card:'Карта клиента',bonus:'Бонусы',left:n=>`осталось ${n}`,qrHint:'Покажите QR на кассе: бонусы начислятся и спишутся автоматически.',check:'Проверить',validTo:d=>`действует до ${d}`,certNo:'Сертификат не найден',
   ankH:'Анкета перед визитом',ankSub:n=>`${n}, ответы увидит только ваш мастер.`,haveQ:'Есть ли у вас',allergy:'Аллергия на препараты, масла',no:'Нет',wish:'Пожелания к процедуре',wishPh:'Например: мягкое давление',
@@ -3489,7 +3524,7 @@ const CL={
   contra:['Беременность','Гипертония','Варикоз','Онкология','Кожные заболевания','Эпилепсия','Недавние операции','Ничего из этого'],mon:null,wd:null},
  kk:{book:'Онлайн жазылу',anyStaff:'Кез келген бос маман',anyStaffS:'Барлық бос уақытты көрсетеміз',mine:'Менің жазылуларым',mineB:'Жазылуларым және бонустарым',certChk:'Сертификатты тексеру',contacts:'Байланыс',daily:'Күн сайын',reviews:n=>n+' пікір',chooseSvc:'Қызметті таңдаңыз',min:'мин',staffT:'Маманды таңдаңыз',noSlots:'Бос уақыт жоқ, басқа күнді таңдаңыз',
   dep:m=>`Kaspi арқылы ${m} алдын ала төлем, қалғанын келгеннен кейін төлейсіз. Келмеген жағдайда алдын ала төлем қайтарылмайды.`,name:'Атыңыз',phone:'Телефон',payBook:m=>`${m} төлеп, жазылу`,bookAt:(d,t)=>`${d}, ${t} уақытына жазылу`,done:'Дайын!',
-  booked:(d,t,sv,st)=>`Сіз ${d}, ${t} уақытына жазылдыңыз: ${sv}, ${st}.`,depOk:m=>` ${m} алдын ала төлем қабылданды (демо).`,inJournal:' Жазылу бизнес журналында тұр.',ank1:'Келгенге дейін сауалнаманы толтыру',cal:'Күнтізбеге қосу',wa:'WhatsApp-қа жазу',waMsg:(d,t,sv,st,n)=>`Сәлеметсіз бе! Онлайн жазылу: ${d}, ${t}, ${sv}${st?', шебер '+st:''}. Менің атым ${n}.`,ank1s:'Маман алдын ала дайындалады',agree:'Жазылу арқылы дербес деректерді өңдеуге келісім бересіз',cancel:'Болдырмау',resched:'Ауыстыру',cancelQ:'Жазылуды болдырмау керек пе?',yesCancel:'Иә, болдырмау',keep:'Қалдыру',cancelled:'Жазылу болдырылмады',reschedNote:'Жаңа уақытты таңдаңыз. Ескі жазылу өзі болдырылмайды',reschedDone:'Жазылу ауыстырылды',reschedFail:m=>`Жаңа жазылу жасалды, бірақ ескісін онлайн болдырмау мүмкін болмады: ${m}`,cancelRule:h=>`Онлайн болдырмау немесе ауыстыру келуден ${h} сағат бұрын ғана мүмкін. Кешірек болса, қоңырау шалыңыз.`,tooLate:'Ауыстыру үшін қоңырау шалыңыз',payKaspi:m=>`Kaspi арқылы ${m} төлеу`,kaspiTo:p=>`немесе Kaspi аударымымен ${p} нөміріне`,home:'Басты бетке',back:'← Артқа',
+  booked:(d,t,sv,st)=>`Сіз ${d}, ${t} уақытына жазылдыңыз: ${sv}, ${st}.`,depOk:m=>` ${m} алдын ала төлем қабылданды (демо).`,inJournal:' Жазылу бизнес журналында тұр.',ank1:'Келгенге дейін сауалнаманы толтыру',cal:'Күнтізбеге қосу',tgRem:'Telegram-да еске салу',wa:'WhatsApp-қа жазу',waMsg:(d,t,sv,st,n)=>`Сәлеметсіз бе! Онлайн жазылу: ${d}, ${t}, ${sv}${st?', шебер '+st:''}. Менің атым ${n}.`,ank1s:'Маман алдын ала дайындалады',agree:'Жазылу арқылы дербес деректерді өңдеуге келісім бересіз',cancel:'Болдырмау',resched:'Ауыстыру',cancelQ:'Жазылуды болдырмау керек пе?',yesCancel:'Иә, болдырмау',keep:'Қалдыру',cancelled:'Жазылу болдырылмады',reschedNote:'Жаңа уақытты таңдаңыз. Ескі жазылу өзі болдырылмайды',reschedDone:'Жазылу ауыстырылды',reschedFail:m=>`Жаңа жазылу жасалды, бірақ ескісін онлайн болдырмау мүмкін болмады: ${m}`,cancelRule:h=>`Онлайн болдырмау немесе ауыстыру келуден ${h} сағат бұрын ғана мүмкін. Кешірек болса, қоңырау шалыңыз.`,tooLate:'Ауыстыру үшін қоңырау шалыңыз',payKaspi:m=>`Kaspi арқылы ${m} төлеу`,kaspiTo:p=>`немесе Kaspi аударымымен ${p} нөміріне`,home:'Басты бетке',back:'← Артқа',
   find:'Іздеу',yourPhone:'Телефоныңыз',hello:n=>`Сәлеметсіз бе, ${n}!`,noFuture:'Алдағы жазылулар жоқ',notFound:'Бұл нөмірмен клиент табылмады',ank2:'Денсаулық сауалнамасын толтыру',ank2s:'1 минут, бір рет',
   card:'Клиент картасы',bonus:'Бонустар',left:n=>`${n} қалды`,qrHint:'Кассада QR көрсетіңіз: бонустар автоматты түрде есептеліп, шегеріледі.',check:'Тексеру',validTo:d=>`${d} дейін жарамды`,certNo:'Сертификат табылмады',
   ankH:'Келу алдындағы сауалнама',ankSub:n=>`${n}, жауаптарды тек сіздің маманыңыз көреді.`,haveQ:'Сізде бар ма',allergy:'Дәрілерге, майларға аллергия',no:'Жоқ',wish:'Процедураға тілектер',wishPh:'Мысалы: жұмсақ қысым',
@@ -3501,7 +3536,7 @@ const CL={
   mon:['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'],wd:['Жс','Дс','Сс','Ср','Бс','Жм','Сб']},
  en:{book:'Book online',anyStaff:'Any available specialist',anyStaffS:'We will show all free times',mine:'My bookings',mineB:'My bookings and bonuses',certChk:'Check a gift card',contacts:'Contacts',daily:'Daily',reviews:n=>n+' reviews',chooseSvc:'Choose a service',min:'min',staffT:'Choose a specialist',noSlots:'No free time, please pick another day',
   dep:m=>`Prepay ${m} via Kaspi, the rest after your visit. The prepayment is not refunded if you miss the visit.`,name:'Your name',phone:'Phone',payBook:m=>`Pay ${m} and book`,bookAt:(d,t)=>`Book for ${d}, ${t}`,done:'Done!',
-  booked:(d,t,sv,st)=>`You are booked for ${d} at ${t}: ${sv}, ${st}.`,depOk:m=>` Prepayment of ${m} received (demo).`,inJournal:' The booking is already in the business calendar.',ank1:'Fill in the form before your visit',cal:'Add to calendar',wa:'Message on WhatsApp',waMsg:(d,t,sv,st,n)=>`Hello! Online booking: ${d} at ${t}, ${sv}${st?', with '+st:''}. My name is ${n}.`,ank1s:'Your specialist will prepare in advance',agree:'By booking you agree to the processing of your personal data',cancel:'Cancel',resched:'Reschedule',cancelQ:'Cancel this booking?',yesCancel:'Yes, cancel',keep:'Keep it',cancelled:'Booking cancelled',reschedNote:'Pick a new time. The old booking will be cancelled automatically',reschedDone:'Booking moved',reschedFail:m=>`New booking created, but the old one could not be cancelled online: ${m}`,cancelRule:h=>`You can cancel or reschedule online up to ${h} h before the visit. Later than that, please call.`,tooLate:'Please call to reschedule',payKaspi:m=>`Pay ${m} with Kaspi`,kaspiTo:p=>`or Kaspi transfer to ${p}`,home:'Home',back:'← Back',
+  booked:(d,t,sv,st)=>`You are booked for ${d} at ${t}: ${sv}, ${st}.`,depOk:m=>` Prepayment of ${m} received (demo).`,inJournal:' The booking is already in the business calendar.',ank1:'Fill in the form before your visit',cal:'Add to calendar',tgRem:'Reminder in Telegram',wa:'Message on WhatsApp',waMsg:(d,t,sv,st,n)=>`Hello! Online booking: ${d} at ${t}, ${sv}${st?', with '+st:''}. My name is ${n}.`,ank1s:'Your specialist will prepare in advance',agree:'By booking you agree to the processing of your personal data',cancel:'Cancel',resched:'Reschedule',cancelQ:'Cancel this booking?',yesCancel:'Yes, cancel',keep:'Keep it',cancelled:'Booking cancelled',reschedNote:'Pick a new time. The old booking will be cancelled automatically',reschedDone:'Booking moved',reschedFail:m=>`New booking created, but the old one could not be cancelled online: ${m}`,cancelRule:h=>`You can cancel or reschedule online up to ${h} h before the visit. Later than that, please call.`,tooLate:'Please call to reschedule',payKaspi:m=>`Pay ${m} with Kaspi`,kaspiTo:p=>`or Kaspi transfer to ${p}`,home:'Home',back:'← Back',
   find:'Find',yourPhone:'Your phone',hello:n=>`Hello, ${n}!`,noFuture:'No upcoming bookings',notFound:'No client with this number',ank2:'Fill in the health form',ank2s:'1 minute, only once',
   card:'Client card',bonus:'Bonuses',left:n=>`${n} left`,qrHint:'Show the QR at checkout: bonuses are added and spent automatically.',check:'Check',validTo:d=>`valid until ${d}`,certNo:'Gift card not found',
   ankH:'Pre-visit form',ankSub:n=>`${n}, only your specialist will see your answers.`,haveQ:'Do you have',allergy:'Allergy to medicines or oils',no:'None',wish:'Wishes for the procedure',wishPh:'For example: gentle pressure',
@@ -3575,7 +3610,7 @@ function clientView(){
   const t=tenant(); const n=niche(); const A=S.app; const bookable=has('calendar')&&S.d.services.some(s=>num(s.dur)>0);
   let body='';
   if(rentState(t).k==='blocked') body=`<h3>${ct('blockedH')}</h3><p>${ct('blockedP')}</p><div class="card sm"><b>${ct('contacts')}</b><div>${esc(t.city||'')}</div><div>${esc(t.phone||'')}</div></div>`;
-  else if(A.step==='done'){ const dc=A.cid&&byId(S.d.clients,A.cid); body=`<h2>${ct('done')}</h2><p>${esc(A.msg||'')}</p>${A.payUrl?`<a class="opt" href="${esc(A.payUrl)}" target="_blank" rel="noopener" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${esc(A.payLabel||'Kaspi')}</span><span style="color:#fff">→</span></a>`:''}${A.payNote?`<p class="mut sm" style="margin-top:-4px">${esc(A.payNote)}</p>`:''}${has('medcard')&&dc&&!(dc.med&&dc.med.signedAt)?`<button class="opt" data-act="appAnketa" data-cid="${esc(dc.id)}" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${ct('ank1')}<div class="sm" style="font-weight:500;opacity:.85">${ct('ank1s')}</div></span><span>→</span></button>`:''}${A.ev?`<button class="opt" data-act="appIcs"><span>${ct('cal')}</span><span>📅</span></button>`:''}${A.ev&&waNum(tenant())?`<a class="opt" href="https://wa.me/${waNum(tenant())}?text=${encodeURIComponent(A.ev.wa||'')}" target="_blank" rel="noopener"><span>${ct('wa')}</span><span>→</span></a>`:''}<button class="opt" data-act="appStep" data-s="home">${ct('home')}</button>`; }
+  else if(A.step==='done'){ const dc=A.cid&&byId(S.d.clients,A.cid); body=`<h2>${ct('done')}</h2><p>${esc(A.msg||'')}</p>${A.payUrl?`<a class="opt" href="${esc(A.payUrl)}" target="_blank" rel="noopener" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${esc(A.payLabel||'Kaspi')}</span><span style="color:#fff">→</span></a>`:''}${A.payNote?`<p class="mut sm" style="margin-top:-4px">${esc(A.payNote)}</p>`:''}${has('medcard')&&dc&&!(dc.med&&dc.med.signedAt)?`<button class="opt" data-act="appAnketa" data-cid="${esc(dc.id)}" style="background:var(--tc);color:#fff;border-color:var(--tc)"><span>${ct('ank1')}<div class="sm" style="font-weight:500;opacity:.85">${ct('ank1s')}</div></span><span>→</span></button>`:''}${A.tgUrl?`<a class="opt" href="${esc(A.tgUrl)}" target="_blank" rel="noopener"><span>${ct('tgRem')}</span><span>✈️</span></a>`:''}${A.ev?`<button class="opt" data-act="appIcs"><span>${ct('cal')}</span><span>📅</span></button>`:''}${A.ev&&waNum(tenant())?`<a class="opt" href="https://wa.me/${waNum(tenant())}?text=${encodeURIComponent(A.ev.wa||'')}" target="_blank" rel="noopener"><span>${ct('wa')}</span><span>→</span></a>`:''}<button class="opt" data-act="appStep" data-s="home">${ct('home')}</button>`; }
   else if(A.step==='anketa'){ const ac=byId(S.d.clients,A.cid); const done=ac&&ac.med&&ac.med.signedAt;
     body= !ac? `<p class="mut">${esc(ct('ankOld'))}</p>` : done? `<h3>${ct('ankAlready')}</h3><p class="mut">${cdt(ac.med.signedAt)}. ${esc(ct('thanks',String(ac.name).split(' ')[0]))}</p>` :
     `<h3>${ct('ankH')}</h3><p class="mut sm" style="margin-top:-6px">${esc(ct('ankSub',String(ac.name).split(' ')[0]))}</p><form class="fm" data-form="appAnketa">
@@ -3752,6 +3787,10 @@ const ACT = {
   kp:d=>{ const t=S.tenants.find(x=>x.id===d.id); const pr=tenantPrice(t); const n=NICHES[t.niche]||{}; const mods=MODULES.filter(m=>t.modules&&t.modules[m.k]);
     const txt=`Коммерческое предложение AiBastau\nдля: ${t.name} (${n.n||''})\n\nCRM-система для вашего бизнеса: онлайн-кабинет, приложение для клиентов, всё в одном месте.\n\nЧто входит:\n${mods.map(m=>'• '+m.n+': '+m.d).join('\n')}\n\nСтоимость:\n• Подключение и настройка: ${money(pr.setup)} (разово)\n• Аренда: ${money(pr.total)} в месяц (тариф «${pr.planName}»${pr.disc&&!pr.custom?', скидка '+pr.disc+'%':''})\n\nПервый месяц: ${money(pr.setup+pr.total)}.\nЗапуск за 1–3 дня. Обучение персонала включено.\nГарантия: если в первые 14 дней система вам не подойдёт, вернём оплату аренды.\n\nТОО «AiBastau», aibastau.kz`;
     modal(mh('Коммерческое предложение')+`<textarea id="kpText" style="min-height:360px;font-size:14px">${esc(txt)}</textarea><div class="row" style="margin-top:10px"><button class="pri" data-act="copyKp">Скопировать</button>${t.phone?`<a href="${esc(wa(t.phone,txt))}" target="_blank" rel="noopener">Отправить в WhatsApp</a>`:''}</div>`,true); },
+  tgLink:()=>{ S.tgDemoLink='https://t.me/AiBastauBot?start=t_demo'; render(); toast('В демо Telegram не подключается: это пример экрана'); },
+  tgLinkHide:()=>{ S.tgDemoLink=''; if(S.tg) S.tg.link=''; render(); },
+  tgTest:()=>toast('В демо сообщение не отправляется'),
+  tgUnlink:()=>toast('В демо отключать некого'),
   copyKp:async()=>{ try{ await navigator.clipboard.writeText($('#kpText').value); toast('Скопировано'); }catch(e){ $('#kpText').select(); toast('Выделите текст и скопируйте'); } },
   tMod:async(d,el)=>{ const id=S.page.slice(4); const t=S.tenants.find(x=>x.id===id); const mods={...(t.modules||{})}; mods[d.k]=el.checked; await Store.update('tenants/'+id,{modules:mods}); toast((el.checked?'Включён: ':'Выключен: ')+MODMAP[d.k].n); },
   applyNiche:d=>confirmBox('Сбросить модули к шаблону ниши?',async()=>{ const t=S.tenants.find(x=>x.id===d.id); await Store.update('tenants/'+d.id,{modules:Object.fromEntries(NICHES[t.niche].mods.map(k=>[k,true]))}); }),
@@ -3823,6 +3862,7 @@ const FORMS = {
   bot:(f,el)=>{ el.reset(); botAsk(f.q||''); },
   kaspi:f=>{ const a=f.ap?byId(S.d.appts,f.ap):null; const amt=a?num(a.price)-num(a.deposit):num(f.amount); if(!(amt>0)){ toast('Укажите сумму'); return; }
     S.kaspiInv={tid:S.tid,apptId:a?a.id:'',clientId:a?a.clientId:'',amount:amt,what:a?vName(a.serviceId)+' '+dt(a.date)+' в '+a.time:''}; render(); },
+  tgCfg:async f=>{ const tg={}; for(const [k] of TG_OPTS) tg[k]=!!f[k]; await Store.update('tenants/'+S.tid,{tg}); toast('Сохранено'); },
   kaspiCfg:async f=>{ const link=String(f.kaspiLink||'').trim(), ph=String(f.kaspiPhone||'').trim();
     if(link&&!kaspiOk(link)){ toast('Ссылка должна начинаться с https://pay.kaspi.kz/ или https://kaspi.kz/'); return; }
     if(ph&&phoneDigits(ph).length<10){ toast('Проверьте номер'); return; }
@@ -3885,6 +3925,7 @@ document.addEventListener('drop',async e=>{ const id=S.dragId; const sl=e.target
   await Store.update(P('appts')+'/'+id,{staffId:st,time:tm}); toast(`Перенесено на ${tm}, ${sName(st)}`); });
 function afterRender(){
   const kq=$('#kqr'); if(kq&&!kq.dataset.on){ kq.dataset.on=1; if(window.QRCode&&tenant()&&tenant().kaspiLink) new QRCode(kq,{text:tenant().kaspiLink,width:170,height:170}); else kq.remove(); }
+  for(const id of ['tgqr','tgbq']){ const el=$('#'+id); if(el&&!el.dataset.on){ el.dataset.on=1; if(window.QRCode) new QRCode(el,{text:el.dataset.url,width:150,height:150}); else el.remove(); } }
   const oq=$('#olqr'); if(oq&&!oq.dataset.on){ oq.dataset.on=1; if(window.QRCode) new QRCode(oq,{text:bookLink(S.tid),width:140,height:140}); else oq.remove(); }
   const q=$('#wqr'); if(q&&!window.QRCode) q.remove(); if(q&&window.QRCode){ try{ new QRCode(q,{text:q.dataset.code,width:84,height:84,colorDark:'#101418',colorLight:'#ffffff'}); }catch(e){} }
   const cv=$('#sig'); if(cv&&!cv.dataset.on){ cv.dataset.on=1; const x=cv.getContext('2d'); x.lineWidth=3.2; x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#101418';
@@ -4294,6 +4335,7 @@ FORMS.appBook = async f=>{ const A=S.app; const sv=byId(S.d.services,A.svc); con
   const dep=data.deposit?(t.kaspiLink||t.kaspiPhone?` Предоплата ${money(data.deposit)} через Kaspi.`:` Предоплата ${money(data.deposit)}: салон пришлёт счёт Kaspi.`):'';
   S.app={step:'done',tid:S.tid,cid:data.client_id,token:data.token,ev:{date:A.date,time:A.time,dur:num(sv&&sv.dur)||30,title:sv?sv.name:'',wa:ct('waMsg',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id),f.name)},msg:ct('booked',cdt(A.date),A.time,sv?sv.name:'',sName(data.staff_id))+dep+extra,
     payUrl:data.deposit&&t.kaspiLink?t.kaspiLink:'', payLabel:ct('payKaspi',money(data.deposit)), payNote:data.deposit&&t.kaspiPhone?ct('kaspiTo',t.kaspiPhone):''};
+  const bot=has('telegram')?await tgBotName():null; if(bot) S.app.tgUrl='https://t.me/'+bot+'?start=c_'+data.token;
   await loadBusy(); render(); };
 
 /* ---- «Мои записи»: ключ клиента хранится только на его телефоне ---- */
@@ -4303,7 +4345,8 @@ const addTok = (tid,tok)=>{ if(!tid||!tok) return; try{ const all=JSON.parse(loc
 const canChange = (a,h)=>{ const [y,m,d]=a.date.split('-').map(Number); const [hh,mm]=String(a.time).split(':').map(Number); return new Date(y,m-1,d,hh,mm).getTime()-h*3600e3>Date.now(); };
 async function loadMy(){ const out=[];
   for(const tok of getToks(S.tid)){ const {data}=await sb.rpc('client_appts',{token:tok}); if(data&&data.tenant_id===S.tid) out.push({...data,token:tok}); }
-  if(S.app.step==='my'){ S.app.loading=false; S.app.my=out; render(); } }
+  const bot=has('telegram')&&out.length?await tgBotName():null;
+  if(S.app.step==='my'){ S.app.loading=false; S.app.my=out; S.app.tgBot=bot; render(); } }
 ACT.appMy = async ()=>{ S.app={step:'my',tid:S.tid,loading:true}; render(); await loadMy(); };
 myView = ()=>{ const A=S.app; const head=`<h3>${has('loyalty')?ct('mineB'):ct('mine')}</h3>`;
   if(A.loading) return head+'<p class="mut">…</p>';
@@ -4311,6 +4354,7 @@ myView = ()=>{ const A=S.app; const head=`<h3>${has('loyalty')?ct('mineB'):ct('m
   return head+my.map(c=>`<p style="margin:0 0 8px">${esc(ct('hello',String(c.name).split(' ')[0]))}</p>
     ${has('loyalty')?`<div class="card sm" style="margin-bottom:10px"><b>${ct('bonus')}</b>: ${money(c.bonus)}</div>`:''}
     ${has('medcard')&&!c.signed?`<a class="opt" href="#f-${esc(c.token)}"><span>${ct('ank2')}<div class="mut sm" style="font-weight:500">${ct('ank2s')}</div></span><span>→</span></a>`:''}
+    ${A.tgBot?`<a class="opt" href="https://t.me/${esc(A.tgBot)}?start=c_${esc(c.token)}" target="_blank" rel="noopener"><span>${ct('tgRem')}</span><span>✈️</span></a>`:''}
     ${c.appts.map(a=>{ const ok=a.status==='booked'&&canChange(a,c.cancelHours); return `<div class="card" style="margin-bottom:10px"><div class="row sb"><b>${cdt(a.date)}, ${esc(a.time)}</b>${cpill(a.status)}</div><div class="mut sm">${esc(a.service||'')}${a.staff?' · '+esc(a.staff):''}</div>
       ${ok?`<div class="row" style="margin-top:8px"><button class="sm" data-act="myResched" data-tok="${esc(c.token)}" data-id="${esc(a.id)}" data-svc="${esc(a.serviceId||'')}" data-staff="${esc(a.staffId||'')}">${ct('resched')}</button><button class="sm ghost danger" data-act="myCancel" data-tok="${esc(c.token)}" data-id="${esc(a.id)}">${ct('cancel')}</button></div>`:a.status==='booked'?`<div class="mut sm" style="margin-top:6px">${ct('tooLate')}${tenant().phone?': '+esc(tenant().phone):''}</div>`:''}</div>`; }).join('')||`<p class="mut">${ct('noFuture')}</p>`}`).join('')+`<p class="mut sm">${esc(ct('cancelRule',my[0].cancelHours))}</p>`; };
 ACT.myCancel = d=>{ modal(mh(esc(ct('cancelQ')))+`<div class="row"><button class="pri" id="myCx" style="background:var(--bad);border-color:var(--bad);color:#fff">${esc(ct('yesCancel'))}</button><button data-act="close">${esc(ct('keep'))}</button></div>`);
@@ -4327,6 +4371,40 @@ FORMS.appBuy = async f=>{ const {error}=await sb.rpc('public_order',{t:S.tid,p_s
 
 /* ---- ИИ: через функцию ai. Ключ Anthropic хранится в Supabase, в браузер не попадает ---- */
 AI_OFF_MSG='ИИ-помощник ещё не подключён. Как только AiBastau добавит ключ, он заработает здесь же, без обновления.';
+/* ---- Telegram-бот: имя бота, кто подключён, одноразовая ссылка ---- */
+const tgCall = async body=>{
+  const {data:{session}} = await sb.auth.getSession();
+  const r = await fetch(CFG.url+'/functions/v1/tg', {method:'POST', headers:{'Content-Type':'application/json', apikey:CFG.key, Authorization:'Bearer '+(session?session.access_token:CFG.key)}, body:JSON.stringify(body)});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok||j.error){ const e=new Error(j.message||('Ошибка '+r.status)); e.code=j.error; throw e; }
+  return j; };
+let TGBOT;
+const tgBotName = async()=>{ if(TGBOT===undefined){ const {data,error}=await sb.rpc('tg_bot'); TGBOT=error?null:(data||null); } return TGBOT; };
+async function loadTg(){ const tid=S.tid; S.tg={tid,loading:true};
+  const [bot,links]=await Promise.all([tgBotName(), sb.from('tg_links').select('chat_id,kind,user_id,name,created_at').eq('tenant_id',tid).order('created_at')]);
+  if(!S.tg||S.tg.tid!==tid) return; S.tg={tid,bot,links:links.data||[],link:''}; schedule(); }
+const _bTelegram = bTelegram;
+bTelegram = ()=>{ if(!S.tg||S.tg.tid!==S.tid) setTimeout(loadTg,0); return _bTelegram(); };
+ACT.tgLink = async()=>{ const {data,error}=await sb.rpc('tg_link_code',{p_tenant:S.tid}); if(error){ toast(error.message); return; }
+  if(!data||!data.bot){ toast('Бот AiBastau ещё не подключён'); return; } if(S.tg) S.tg.link=data.url; render(); };
+ACT.tgTest = async()=>{ try{ await tgCall({action:'test',tenant_id:S.tid}); toast('Отправили проверочное сообщение в Telegram'); }catch(e){ toast(e.message); } };
+ACT.tgUnlink = async d=>{ const {error}=await sb.from('tg_links').delete().eq('chat_id',d.chat).eq('tenant_id',S.tid).eq('kind','team'); if(error){ toast(error.message); return; } toast('Отключено'); await loadTg(); };
+// AiBastau: подключение общего бота (токен от @BotFather лежит в секретах Supabase, в браузер не попадает)
+function tgAdminCard(){ const A=S.tgAdm;
+  const body = !A? '<button data-act="tgAdmLoad">Проверить состояние</button>' : A.loading? '<p class="mut">Проверяю…</p>' :
+    A.bot? `<p><span class="pill ok">Работает</span> Бот <a href="https://t.me/${esc(A.bot)}" target="_blank" rel="noopener">@${esc(A.bot)}</a>. Бизнесы с модулем «Telegram-бот» подключают его в своём разделе.</p><button class="sm" data-act="tgSetup">Переподключить</button>`
+    : `<p>${A.configured?'Токен добавлен. Осталось включить бота:':'Бот ещё не подключён. Как подключить:'}</p><ol class="sm" style="margin:0 0 10px;padding-left:18px">
+      <li>В Telegram откройте @BotFather, отправьте /newbot, задайте имя «AiBastau» и адрес, например AiBastauBot.</li>
+      <li>BotFather пришлёт токен. Добавьте его в Supabase: Edge Functions → Secrets, имя TELEGRAM_BOT_TOKEN.</li>
+      <li>Нажмите «Включить бота».</li></ol><button class="pri" data-act="tgSetup">Включить бота</button>${A.err?`<p class="mut sm">${esc(A.err)}</p>`:''}`;
+  return `<div class="card" style="margin-top:14px"><h2>Telegram-бот AiBastau</h2>${body}</div>`; }
+ACT.tgAdmLoad = async()=>{ S.tgAdm={loading:true}; render(); try{ const j=await tgCall({action:'info'}); S.tgAdm={bot:j.bot,configured:j.configured}; }catch(e){ S.tgAdm={err:e.message}; } render(); };
+ACT.tgSetup = async()=>{ S.tgAdm={...(S.tgAdm||{}),loading:true}; render();
+  try{ const j=await tgCall({action:'setup'}); S.tgAdm={bot:j.bot,configured:true}; TGBOT=j.bot; toast('Бот @'+j.bot+' включён'); }
+  catch(e){ S.tgAdm={configured:e.code!=='not_configured',err:e.message}; } render(); };
+const _pOverview = pOverview;
+pOverview = ()=>_pOverview()+tgAdminCard();
+
 const aiCall = async body=>{
   const {data:{session}} = await sb.auth.getSession();
   const r = await fetch(CFG.url+'/functions/v1/ai', {method:'POST', headers:{'Content-Type':'application/json', apikey:CFG.key, Authorization:'Bearer '+(session?session.access_token:CFG.key)}, body:JSON.stringify(body)});
