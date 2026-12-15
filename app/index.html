@@ -258,6 +258,10 @@ a.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;bord
 .tgm .tgw{font-size:11px;color:#2b7a3d;font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
 .tgm .tgb{margin-top:8px;text-align:center;background:rgba(36,129,204,.1);color:#2481cc;border-radius:8px;padding:6px;font-weight:600;font-size:13px}
 a.btn.tg{background:#2aabee;border-color:#2aabee;color:#fff}
+
+.slugIn{display:flex;align-items:stretch;border:1px solid var(--line,#d9dde3);border-radius:10px;overflow:hidden;background:var(--card,#fff)}
+.slugIn span{display:flex;align-items:center;padding:0 10px;background:light-dark(#f2f3f5,#1d232b);color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.slugIn input{border:0!important;border-radius:0!important;flex:1;min-width:0;margin:0!important;box-shadow:none!important}
 </style></head><body><div id="app"></div><div id="modal"></div>
 <script>window.AIB_CFG={url:"https://zhnrrucozrvyyuvlreol.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpobnJydWNvenJ2eXl1dmxyZW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQ4NjEsImV4cCI6MjExMjg2MDg2MX0.lSi3eMQxCA8SRIQdgzTAh1xkyUgrskfywVXlGSSgbmc",supportWa:""};</script>
 <script>
@@ -2877,7 +2881,21 @@ async function extendPaid(id,amount,note,months=1,date){ const t=S.tenants.find(
   await Store.add('billing',{tid:id,amount:num(amount),date:date||today(),note}); await Store.update('tenants/'+id,{paidUntil:nx,status:t.status==='paused'?'active':(t.status||'active')==='trial'?'active':t.status}); return nx; }
 const brandOk = u=>typeof u==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(u);
 function brandMark(t,cls='bm'){ return brandOk(t.logo)?`<img class="${cls}" src="${esc(t.logo)}" alt="">`:`<i class="${cls}" style="background:${esc(t.color||'#1f6feb')}">${esc(String(t.name||'?').replace(/[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі0-9]/g,'').slice(0,1).toUpperCase())}</i>`; }
-const bookLink = id=>window.AIB_CFG?location.origin+location.pathname+'#c-'+id:'https://aibastau.kz/r/'+id;
+/* короткий адрес страницы записи: aibastau.kz/<slug> */
+const TRANSLIT={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',ә:'a',ғ:'g',қ:'q',ң:'n',ө:'o',ұ:'u',ү:'u',һ:'h',і:'i'};
+const SLUG_RESERVED=['app','privacy','offer','consent','r','k','c','admin','api','www','index','assets','static','login','help','support','blog','demo'];
+function slugify(name){ let s=String(name||''); const q=[...s.matchAll(/[«"„“]([^«»"„“”]+)[»"”“]/g)]; if(q.length) s=q[q.length-1][1];
+  return s.toLowerCase().split('').map(ch=>ch in TRANSLIT?TRANSLIT[ch]:ch).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'').slice(0,40).replace(/-+$/,''); }
+function slugErr(s,id){ if(!s) return '';
+  if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(s)) return 'Адрес страницы: только латинские буквы, цифры и дефис, от 3 до 40 знаков';
+  if(SLUG_RESERVED.includes(s)) return 'Этот адрес занят системой, выберите другой';
+  if((S.tenants||[]).some(t=>t.id!==id&&(t.slug===s||t.id===s))) return 'Такой адрес уже у другого бизнеса';
+  return ''; }
+function slugFree(base,id){ if(!base) return ''; if(!slugErr(base,id)) return base;
+  for(let i=2;i<100;i++){ const s=base.slice(0,37).replace(/-+$/,'')+'-'+i; if(!slugErr(s,id)) return s; } return ''; }
+const bookLink = id=>{ const t=(S.tenants||[]).find(x=>x.id===id), sl=(t&&t.slug)||'';
+  if(!window.AIB_CFG) return 'https://aibastau.kz/'+(sl||'app/#c-'+id);
+  return sl&&S.shortOk?location.origin+'/'+sl:location.origin+location.pathname+'#c-'+(sl||id); };
 const anketaHash = c=>!c?'':window.AIB_CFG?(c.anketaToken?'f-'+c.anketaToken:''):'a-'+S.tid+'-'+c.id;
 const poweredBy = ()=>`<div class="poweredBy">работает на <b>AiBastau</b></div>`;
 let installHtml = ()=>'';
@@ -3070,10 +3088,11 @@ function pWizard(){
   if(w.step===1) return head+`<div class="card"><h2>Выберите нишу: шаблон сам включит нужные модули, услуги и роли</h2>${nicheCards(w.niche,'wizNiche')}</div>`;
   if(w.step===2) return head+`<form class="card fm" data-form="wiz2" style="max-width:640px"><div class="two"><label>Название бизнеса<input name="name" required value="${esc(w.name)}" placeholder="Салон «Аружан»"></label><label>Город<input name="city" value="${esc(w.city)}"></label></div>
     <div class="two"><label>Владелец<input name="owner" value="${esc(w.owner)}"></label><label>Телефон / WhatsApp<input name="phone" value="${esc(w.phone)}" placeholder="+7 7__ ___ __ __"></label></div>
+    <label>Адрес страницы записи<div class="slugIn"><span>aibastau.kz/</span><input name="slug" value="${esc(w.slug||'')}" placeholder="подберу из названия" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="40"></div></label>
     <label class="row" style="color:var(--ink)"><input type="checkbox" name="demo" ${w.demo?'checked':''} style="width:20px;height:20px"> Заполнить демо-клиентами и записями (для показа клиенту)</label>
     <div class="row"><button class="pri">Дальше: модули →</button></div></form>`;
   const fake={plan:w.plan,setup:w.setup,modules:w.modules,discount:w.discount||0};
-  return head+`<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:start">
+  return head+`${w.slug?`<p class="mut sm" id="wizSlug" style="margin:-6px 0 12px">Страница записи: <b style="color:var(--ink)">aibastau.kz/${esc(w.slug)}</b></p>`:''}<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:start">
   <div><div class="card"><h2>Тариф</h2><div class="mods">${PLANS.map(p=>`<label class="mod ${w.plan===p.k?'on':''}"><input type="radio" name="plan" data-act="wizPlan" data-k="${p.k}" ${w.plan===p.k?'checked':''}><div><b>${p.n}</b><span>${p.d}</span></div><em>${money(p.p)}</em></label>`).join('')}</div>
   <h3 style="margin-top:14px">Подключение</h3><div class="mods">${SETUP.map(p=>`<label class="mod ${w.setup===p.k?'on':''}"><input type="radio" name="setup" data-act="wizSetup" data-k="${p.k}" ${w.setup===p.k?'checked':''}><div><b>${p.n}</b><span>${p.d}</span></div><em>${money(p.p)}</em></label>`).join('')}</div></div>
   <div class="card" style="margin-top:14px"><div class="row sb"><h2 style="margin:0">Модули для «${esc(NICHES[w.niche].n)}»</h2><button class="sm" data-act="wizAll">Отметить шаблон ниши</button></div>${modToggles(w.modules,'wizMod')}</div></div>
@@ -3087,6 +3106,7 @@ function pEditTenant(id){
   <form class="card fm" data-form="tenantInfo" data-id="${esc(t.id)}"><h2>Данные бизнеса</h2>
    <div class="two"><label>Название<input name="name" value="${esc(t.name)}"></label><label>Город<input name="city" value="${esc(t.city||'')}"></label></div>
    <div class="two"><label>Владелец<input name="owner" value="${esc(t.owner||'')}"></label><label>Телефон<input name="phone" value="${esc(t.phone||'')}"></label></div>
+   <label>Адрес страницы записи<div class="slugIn"><span>aibastau.kz/</span><input name="slug" value="${esc(t.slug||'')}" placeholder="${esc(slugFree(slugify(t.name),t.id)||'например, relax')}" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="40"></div><span class="mut sm" style="font-weight:400">Латиницей, его клиенты увидят в ссылке на запись. Пусто = ссылка по коду.</span></label>
    <div class="two"><label>Ниша<select name="niche">${Object.entries(NICHES).map(([k,x])=>`<option value="${k}" ${k===t.niche?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>Статус<select name="status">${[['trial','Пилот / показ'],['active','Активен'],['paused','Пауза (не оплачен)']].map(([k,x])=>`<option value="${k}" ${k===t.status?'selected':''}>${x}</option>`).join('')}</select></label></div>
    <div class="two"><label>Тариф<select name="plan">${PLANS.map(p=>`<option value="${p.k}" ${p.k===t.plan?'selected':''}>${p.n} · ${money(p.p)}</option>`).join('')}</select></label><label>Подключение<select name="setup">${SETUP.map(p=>`<option value="${p.k}" ${p.k===t.setup?'selected':''}>${p.n} · ${money(p.p)}</option>`).join('')}</select></label></div>
    <div class="two"><label>Скидка, %<input type="number" name="discount" min="0" max="90" value="${esc(t.discount||0)}"></label><label>Индивидуальная цена в месяц, ₸ (пусто = по прайсу)<input type="number" name="customPrice" value="${esc(t.customPrice||'')}"></label></div>
@@ -3788,7 +3808,7 @@ const ACT = {
   wizAll:()=>{ S.wiz.modules=Object.fromEntries(NICHES[S.wiz.niche].mods.map(k=>[k,true])); render(); },
   wizCreate:async()=>{ if(S.busy) return; const w=S.wiz; const id=newId().replace(/[^a-z0-9]/g,'');
     S.busy='Создаю кабинет…'; render();
-    try{ await Store.set('tenants/'+id,{name:w.name,niche:w.niche,plan:w.plan,setup:w.setup,discount:num(w.discount),modules:w.modules,city:w.city,phone:w.phone,owner:w.owner,status:'trial',color:NICHES[w.niche].color,createdAt:today(),hours:{from:9,to:21},loyaltyPct:5});
+    try{ await Store.set('tenants/'+id,{name:w.name,niche:w.niche,plan:w.plan,setup:w.setup,discount:num(w.discount),modules:w.modules,city:w.city,phone:w.phone,owner:w.owner,status:'trial',color:NICHES[w.niche].color,createdAt:today(),hours:{from:9,to:21},loyaltyPct:5,...(w.slug&&!slugErr(w.slug,id)?{slug:w.slug}:{})});
       await seedRun(id,w.niche,w.demo); if(w.leadId) await Store.update('leads/'+w.leadId,{stage:'won',tid:id}); S.wiz=null; S.busy=null; toast('Бизнес подключён'); go('p-edit'+id);
     }catch(e){ S.busy=null; render(); } },
   billPay:d=>{ const t=S.tenants.find(x=>x.id===d.id); const pr=tenantPrice(t); const first=!(S.billing||[]).some(b=>b.tid===t.id);
@@ -3824,8 +3844,11 @@ function confirmBox(text,fn){ modal(mh('Подтвердите')+`<p>${esc(text)
 
 const FORMS = {
   billPay:async(f,el)=>{ const nx=await extendPaid(el.dataset.id,f.amount,f.note,f.months,f.date); closeModal(); toast('Оплата отмечена, доступ до '+dt(nx)); },
-  wiz2:f=>{ Object.assign(S.wiz,{name:f.name,city:f.city,owner:f.owner,phone:f.phone,demo:!!f.demo,step:3}); render(); },
+  wiz2:f=>{ const typed=String(f.slug||'').trim().toLowerCase(); const sl=typed||slugFree(slugify(f.name));
+    const e=typed?slugErr(typed):''; if(e){ toast(e); return; }
+    Object.assign(S.wiz,{name:f.name,city:f.city,owner:f.owner,phone:f.phone,demo:!!f.demo,slug:sl,step:3}); render(); },
   tenantInfo:async(f,el)=>{ const id=el.dataset.id; const t=S.tenants.find(x=>x.id===id); const up={name:f.name,city:f.city,phone:f.phone,color:f.color,hours:{from:num(f.from)||9,to:num(f.to)||21}};
+    if('slug' in f){ const sl=String(f.slug||'').trim().toLowerCase(); const e=slugErr(sl,id); if(e){ toast(e); return; } up.slug=sl; }
     if('owner' in f) Object.assign(up,{owner:f.owner,niche:f.niche,status:f.status,plan:f.plan,setup:f.setup,discount:num(f.discount),customPrice:num(f.customPrice),setupCustom:num(f.setupCustom),paidUntil:f.paidUntil||''}); await Store.update('tenants/'+id,up); toast('Сохранено'); },
   appt:async(f,el)=>{ let cid=f.clientId;
     { const st=f.status||'booked'; if(f.staffId&&(st==='booked'||st==='came')){ const s0=toMin(f.time), s1=s0+(num(f.dur)||30);
@@ -4119,7 +4142,8 @@ async function routePublic(h){
 }
 async function openPublic(tid){
   S.tid=tid; TCOLL.forEach(c=>S.d[c]=[]);
-  const {data,error}=await sb.rpc('public_tenant',{t:tid});
+  let {data,error}=await sb.rpc('public_tenant',{t:tid});
+  if(!error&&!data){ const r=await sb.rpc('tenant_by_slug',{s:tid}); if(r.data){ S.tid=tid=r.data; ({data,error}=await sb.rpc('public_tenant',{t:tid})); } }
   if(error||!data){ S.tenants=[]; S.pubErr=error?'Нет связи с сервером. Обновите страницу.':'Онлайн-запись для этого бизнеса сейчас недоступна.'; return; }
   S.tenants=[data.tenant]; S.tenantsLoaded=true; S.d.services=data.services||[]; S.d.staff=data.staff||[]; S.d.reviews=data.reviews||[];
   await loadBusy();
@@ -4461,6 +4485,8 @@ async function aiSample(msgs, opt={}){
 window.claude={use:async n=>{ if(n!=='sample') return null; if(!aiOn) await aiPing((tenant()||{}).id); return aiOn?aiSample:null; }};
 
 /* ---- старт ---- */
+/* короткие ссылки aibastau.kz/<адрес> работают, когда в корне сайта лежит 404.html с переходом на /app/#c-<адрес> */
+fetch('/404.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{ if(t.includes('/app/#c-')){ S.shortOk=true; render(); } }).catch(()=>{});
 (async()=>{
   render();
   await Store.init();
