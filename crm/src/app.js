@@ -3,6 +3,9 @@
 const $ = s=>document.querySelector(s);
 const PROD = !!window.AIB_CFG; // боевая версия на aibastau.kz (иначе демо-артефакт)
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// WhatsApp поддержки AiBastau: номер задаётся при боевой сборке (4-й аргумент build-prod.sh), в демо кнопки нет.
+const supportWa = ()=>String((window.AIB_CFG&&window.AIB_CFG.supportWa)||'').replace(/\D/g,'');
+const waSupport = (msg,label='Написать в WhatsApp')=>{ const n=supportWa(); return n?`<a class="btn" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${esc(label)}</a>`:''; };
 const money = n=>(Math.round(Number(n)||0)).toLocaleString('ru-RU')+' ₸';
 const num = v=>{ const n=Number(String(v??'').replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; };
 // Настройки бизнеса попадают в разметку только через эти проверки (часы числом 0–24, цвет только #RRGGBB, ссылка только Kaspi).
@@ -119,6 +122,7 @@ function lockScreen(){ const t=tenant(); const r=rentState(t); const pr=tenantPr
   return `<div class="lockWrap"><div class="card lock"><div class="lockIc" aria-hidden="true"></div><h1>Доступ к панели приостановлен</h1>
   <p>${r.why==='pause'?`Бизнес «${esc(t.name)}» поставлен на паузу. Чтобы вернуть доступ, напишите в AiBastau.`:`Аренда «${esc(t.name)}» была оплачена до ${dt(t.paidUntil)}. Все данные сохранены: клиенты, записи, касса. Оплатите счёт, и панель откроется сразу.`}</p>
   ${r.why==='pause'?'':`<div class="kpi hi" style="text-align:left"><span>К оплате за месяц</span><b>${money(pr.total)}</b></div><button class="pri" data-act="rentPay">Оплатить через Kaspi</button>`}
+  ${supportWa()?`<div class="row" style="justify-content:center">${waSupport(r.why==='pause'?`Здравствуйте! Хочу вернуть доступ к CRM AiBastau для «${t.name}».`:`Здравствуйте! Вопрос по оплате аренды CRM AiBastau для «${t.name}».`)}</div>`:''}
   <p class="mut sm">Онлайн-запись для клиентов на это время тоже приостановлена.</p></div></div>`; }
 async function extendPaid(id,amount,note,months=1,date){ const t=S.tenants.find(x=>x.id===id); const base=t.paidUntil&&t.paidUntil>today()?t.paidUntil:today(); const [y,m,d]=base.split('-').map(Number); const nx=ymd(new Date(y,m-1+Math.max(1,num(months)),d));
   await Store.add('billing',{tid:id,amount:num(amount),date:date||today(),note}); await Store.update('tenants/'+id,{paidUntil:nx,status:t.status==='paused'?'active':(t.status||'active')==='trial'?'active':t.status}); return nx; }

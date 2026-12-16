@@ -222,7 +222,7 @@ loginView = function(){
   if(S.ready===undefined){ S.ready=null; sb.rpc('system_ready').then(r=>{ S.ready=r.data!==false; if(r.data===false&&(!S.login||S.login.step==='phone')){ S.login={step:'boot'}; render(); } }); }
   const L=S.login||{step:'phone'};
   const shell=inner=>`<div class="card loginCard">${inner}</div>`;
-  if(L.step==='nomember') return shell(`<h1>Нет доступа к бизнесу</h1><p class="mut">Вы вошли, но этот номер ещё не добавлен ни в один бизнес. Попросите владельца добавить вас в разделе «Настройки», или напишите в AiBastau.</p><button class="pri" data-act="logout">Выйти</button>`);
+  if(L.step==='nomember') return shell(`<h1>Нет доступа к бизнесу</h1><p class="mut">Вы вошли, но этот номер ещё не добавлен ни в один бизнес. Попросите владельца добавить вас в разделе «Настройки», или напишите в AiBastau.</p><div class="row">${waSupport('Здравствуйте! Не могу войти в CRM AiBastau: мой номер не добавлен в бизнес.')}<button class="pri" data-act="logout">Выйти</button></div>`);
   if(L.step==='boot') return shell(`<h1>Первый запуск</h1><p class="mut" style="margin-top:-4px">${S.ready===false?'Система ещё пустая. ':''}Создайте главный вход AiBastau: ваше имя, номер, новый пароль и код первого запуска, который прислал Claude.</p>
     <form class="fm" data-form="boot1"><label>Ваше имя<input name="name" required autocomplete="name"></label><label>Номер телефона<input name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
     <label>Пароль, от 8 символов<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Код первого запуска<input name="code" inputmode="numeric" required></label><button class="pri">Создать вход</button></form>
@@ -230,7 +230,7 @@ loginView = function(){
   return shell(`<h1>Вход для бизнеса</h1><p class="mut" style="margin-top:-4px">Владелец, администратор и мастера входят по своему номеру и паролю. Роль и доступы подставятся сами.</p>
     <form class="fm" data-form="login1"><label>Номер телефона<input name="phone" id="lphone" inputmode="tel" autocomplete="username" placeholder="+7 7__ ___ __ __" required value="${esc(L.phone||'')}"></label>
     <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label><button class="pri">Войти</button></form>
-    <p class="mut sm">Забыли пароль? Сотрудникам пароль меняет владелец в «Настройках», владельцам пишет AiBastau. Вход по SMS-коду появится после подключения SMS-провайдера.</p>
+    <p class="mut sm">Забыли пароль? Сотрудникам пароль меняет владелец в «Настройках», владельцам поможет AiBastau${supportWa()?`: <a href="https://wa.me/${supportWa()}?text=${encodeURIComponent('Здравствуйте! Забыл пароль от CRM AiBastau.')}" target="_blank" rel="noopener">написать в WhatsApp</a>`:''}. Вход по SMS-коду появится после подключения SMS-провайдера.</p>
     <button class="ghost sm" data-act="bootForm" style="padding:0;min-height:0;text-decoration:underline">Первый запуск системы</button>
     <p class="mut sm" style="margin-top:18px"><a href="offer.html" target="_blank" rel="noopener">Договор-оферта</a> · <a href="/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>`);
 };
@@ -393,11 +393,18 @@ const helpItems = ()=>{
     ['Приложение на телефоне','Кнопка «Установить» вверху. На iPhone: Safari → «Поделиться» → «На экран „Домой“».'],
     ['Оплата аренды','Счёт Kaspi приходит раз в месяц. Без оплаты панель 3 дня работает только на просмотр, потом закрывается до оплаты. Данные сохраняются.']];
 };
-ACT.help = ()=>{ const wa=(CFG.supportWa||'').replace(/\D/g,'');
+ACT.help = ()=>{ const wa=supportWa();
   modal(mh('Помощь')+`<div style="display:grid;gap:10px">${helpItems().map(([h,t])=>`<div><b>${esc(h)}</b><div class="mut sm">${esc(t)}</div></div>`).join('')}</div>
   <div class="note" style="margin-top:14px"><b>Поддержка AiBastau</b><div class="sm">Напишите, если что-то непонятно или не работает. Поможем настроить и перенесём базу.</div>
   <div class="row" style="margin-top:8px">${wa?`<a class="btn pri" href="https://wa.me/${wa}?text=${encodeURIComponent('Здравствуйте! Вопрос по CRM AiBastau'+(tenant()?' ('+tenant().name+')':'')+': ')}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:''}<a href="mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent('CRM AiBastau'+(tenant()?': '+tenant().name:''))}">${SUPPORT_MAIL}</a></div></div>
   <p class="mut sm" style="margin-bottom:0"><a href="offer.html" target="_blank" rel="noopener">Договор-оферта</a> · <a href="/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>`); };
+
+/* ---- оплата аренды: счёт Kaspi выставляет AiBastau, доступ продлевает AiBastau после оплаты ---- */
+ACT.rentPay = ()=>{ const t=tenant(); if(!t) return; const pr=tenantPrice(t); const inv='AB-'+t.id+'-'+today().slice(0,7).replace('-','');
+  modal(mh('Оплата аренды AiBastau')+`<p style="margin-top:0">«${esc(t.name)}», тариф «${esc(pr.planName)}»: <b>${money(pr.total)}</b> за месяц.<br><span class="mut sm">Счёт № ${esc(inv)}</span></p>
+  <p>Счёт Kaspi приходит от AiBastau раз в месяц. Оплатите его в приложении Kaspi.kz: как только оплата поступит, мы продлим доступ на месяц.${t.paidUntil?` Сейчас оплачено до ${dt(t.paidUntil)}.`:''}</p>
+  <p class="mut sm">Счёта нет или уже оплатили, а доступ не продлился? Напишите нам.</p>
+  <div class="row">${waSupport(`Здравствуйте! Оплата аренды CRM AiBastau: «${t.name}», счёт № ${inv}, ${money(pr.total)}.`)}<a href="mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent('Оплата аренды: '+t.name+', счёт '+inv)}">${SUPPORT_MAIL}</a></div>`); };
 
 /* ---- страница клиента: запись, анкета, сертификат, заказ ---- */
 FORMS.appBook = async f=>{ const A=S.app; const sv=byId(S.d.services,A.svc); const t=tenant()||{};
