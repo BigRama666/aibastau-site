@@ -1,0 +1,3 @@
+comment = 'local stub of http for tests (no functions)'
+default_version = '1.0'
+relocatable = true
