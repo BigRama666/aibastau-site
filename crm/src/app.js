@@ -213,7 +213,7 @@ function topBar(){
 }
 function navLink(h,label,on,extra=''){ return `<a href="#${h}" class="${on?'on':''}">${label}${extra}</a>`; }
 
-/* ================= каркас «Ай»: меню из 5 разделов ================= */
+/* ================= каркас: меню из 5 разделов ================= */
 const ICO={
   today:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   journal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -256,10 +256,9 @@ const ICO={
 };
 const ic=(k,cls='')=>`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
 const MODICO={dash:'today',calendar:'journal',clients:'clients',staff:'team',services:'tag',cash:'money',stock:'box',medcard:'med',analytics:'chart',online:'link',whatsapp:'chat',mailing:'send',loyalty:'heart',certs:'present',subs:'ticket',reviews:'star',deals:'sell',aibot:'bot',ai:'spark',payroll:'receipt',kaspi:'card',branches:'branch',fiscal:'receipt',telegram:'send',shop:'store',settings:'gear',more:'more'};
-// знак: растущая луна; f — освещённая доля диска (0…1), наклон −28°, как в логотипе
-const moonPath=f=>{ f=Math.max(0,Math.min(1,f)); const rx=(46*Math.abs(1-2*f)).toFixed(2); return `M50,4A46,46 0 0 1 50,96A${rx},46 0 0 ${f>.5?1:0} 50,4Z`; };
-const moonSvg=(f,cls='',label='')=>`<svg class="${cls}" viewBox="0 0 100 100" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}><circle cx="50" cy="50" r="46" class="m-ash"/>${f>.004?`<path class="m-lit" d="${moonPath(f)}" transform="rotate(-28 50 50)"/>`:''}</svg>`;
-const LOGO=()=>`<span class="wm">${moonSvg(.72)}aibastau</span>`;
+// кольцо прогресса цели месяца; логотип пока просто надпись (бренд ещё выбирается)
+const ring=(p,txt,label)=>{ const r=42, c=2*Math.PI*r, v=Math.max(0,Math.min(1,p)); return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${esc(label)}"><circle cx="50" cy="50" r="${r}" class="r-bg"/>${v>.004?`<circle cx="50" cy="50" r="${r}" class="r-fg" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="50" class="r-t" text-anchor="middle" dominant-baseline="central">${esc(txt)}</text></svg>`; };
+const LOGO=()=>`<span class="wm">AiBastau</span>`;
 const inits=s=>String(s||'').trim().split(/\s+/).filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'•';
 const first=s=>String(s||'').trim().split(/\s+/)[0]||'';
 const plural=(n,a,b,c)=>{ n=Math.abs(n)%100; const m=n%10; return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c; };
@@ -324,7 +323,7 @@ function adminSide(){ return `<aside class="side"><a class="sb-logo" href="#p-ov
 function adminTabs(){ return `<nav class="tabs adm" aria-label="Кабинет">${ADMIN_P.map(([k,n])=>`<a href="#p-${k}" class="${admOn(k)?'on':''}">${n}</a>`).join('')}</nav>`; }
 function adminBar(){ return `<header class="bar"><a class="bar-t" href="#p-overview">${LOGO()}</a><span class="ttl">Кабинет AiBastau</span><span class="grow"></span>${barStatus()}${barTools()}${avatarBtn()}${S.menu?menuHtml():''}</header>`; }
 const shellHtml=(side,bar,tabs,main,extra='')=>`<div class="shell">${side}<div class="col">${bar}${tabs}<main id="main">${main}</main></div></div>${extra}`;
-function loginSky(){ return `<section class="loginSky"><div class="row sb"><a href="${PROD?'#login':'#p-overview'}" style="color:inherit;text-decoration:none">${LOGO()}</a><div class="lsw" role="group" aria-label="Язык">${[['ru','RU'],['kk','ҚАЗ'],['en','EN']].map(([l,x])=>`<button class="${S.lang===l?'on':''}" data-act="setLang" data-l="${l}" style="--tc:#0F1226">${x}</button>`).join('')}</div></div>${moonSvg(.72,'bigMoon')}<div><h2>Каждый месяц — полнее.</h2><p>Запись, клиенты и касса вашего салона в одном месте. Клиенты записываются сами, даже ночью, а мы подскажем, кого пора пригласить снова.</p></div></section>`; }
+function loginSky(){ return `<section class="loginSky"><div class="row sb"><a href="${PROD?'#login':'#p-overview'}" style="color:inherit;text-decoration:none">${LOGO()}</a><div class="lsw" role="group" aria-label="Язык">${[['ru','RU'],['kk','ҚАЗ'],['en','EN']].map(([l,x])=>`<button class="${S.lang===l?'on':''}" data-act="setLang" data-l="${l}" style="--tc:#0F1226">${x}</button>`).join('')}</div></div><div class="lsPrev" aria-hidden="true"><div class="lsCard"><div class="lsH"><b>Сегодня</b><span>4 записи · 38 000 ₸</span></div>${[['10:00','Ольга П.','Стрижка · Айгерим','Оплачен','ok'],['11:30','Светлана С.','Массаж спины · Дана','Пришла',''],['14:00','Алия К.','Маникюр · Мадина','Онлайн','new']].map(([t,n,d,st,k])=>`<div class="lsR"><i>${t}</i><span><b>${n}</b><small>${d}</small></span><em class="${k}">${st}</em></div>`).join('')}</div><div class="lsNote">${ic('bell')}<span><b>Новая онлайн-запись</b><small>ночью в 02:14 · Маникюр на 14:00</small></span></div></div><div><h2>Запись, клиенты и касса в одном месте.</h2><ul class="lsList"><li>${ic('link')}<span>Клиенты записываются сами по ссылке, даже ночью</span></li><li>${ic('journal')}<span>Журнал записей, касса и история каждого клиента</span></li><li>${ic('heart')}<span>Подскажем, кого из клиентов пора пригласить снова</span></li></ul></div></section>`; }
 /* поиск клиента в верхней панели */
 function gqHtml(q){ const ql=q.toLowerCase(), dg=phoneDigits(q); const L=S.d.clients.filter(c=>String(c.name||'').toLowerCase().includes(ql)||(dg.length>=3&&phoneDigits(c.phone).includes(dg))).slice(0,7);
   return L.length?L.map(c=>`<button data-act="gqOpen" data-id="${esc(c.id)}"><span class="av">${esc(inits(c.name))}</span><span><b>${esc(c.name)}</b><div class="mut sm">${esc(c.phone||'')}</div></span></button>`).join(''):`<div class="mut sm">Никого не нашли</div>`; }
@@ -544,11 +543,10 @@ function goalOf(ms){ const g=Math.round(num((tenant()||{}).goal)); if(g>0) retur
   return {g:0,auto:'none'}; }
 function heroGoal(){ const ms=monthStats(), {g,auto}=goalOf(ms); const pct=g?Math.round(ms.mtd/g*100):0, full=g>0&&ms.mtd>=g;
   const need=Math.max(0,g-ms.mtd), perDay=ms.left>0?Math.ceil(need/ms.left/500)*500:0; const diff=ms.prevSame?Math.round((ms.mtd-ms.prevSame)/ms.prevSame*100):null;
-  return `<section class="hero${full?' full':''}">${moonSvg(g?Math.min(1,ms.mtd/g):0,'moon',g?`Цель месяца выполнена на ${pct}%`:'Цель месяца не задана')}<div>
-  <div class="lbl"><span>Айлық мақсат</span><i>·</i><span>выручка за месяц</span></div><div class="big">${money(ms.mtd)}</div>
-  <div class="sub">${g?`из ${money(g)} · ${pct}%${auto?' · цель предложена по '+(auto==='pace'?'темпу этого месяца':'прошлому месяцу'):''}`:'Задайте цель на месяц: луна будет наполняться с каждой оплатой'}</div>
-  ${g?`<div class="meter"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}
-  <div class="hrow">${full?'<b>Ай толды! Цель месяца выполнена</b>':g?`<span>Осталось <b>${money(need)}</b> за ${ms.left} ${plural(ms.left,'день','дня','дней')}</span><span>Нужно <b>${money(perDay)}</b> в день</span>`:''}
+  return `<section class="hero${full?' full':''}">${ring(g?ms.mtd/g:0,g?pct+'%':'—',g?`Цель месяца выполнена на ${pct}%`:'Цель месяца не задана')}<div>
+  <div class="lbl"><span>Цель месяца</span><i>·</i><span>выручка за месяц</span></div><div class="big">${money(ms.mtd)}</div>
+  <div class="sub">${g?`из ${money(g)}${auto?' · цель предложена по '+(auto==='pace'?'темпу этого месяца':'прошлому месяцу'):''}`:'Задайте цель на месяц, и круг будет заполняться с каждой оплатой'}</div>
+  <div class="hrow">${full?'<b>Цель месяца выполнена</b>':g?`<span>Осталось <b>${money(need)}</b> за ${ms.left} ${plural(ms.left,'день','дня','дней')}</span><span>Нужно <b>${money(perDay)}</b> в день</span>`:''}
   ${diff!==null?`<span class="${diff>=0?'up':''}">${diff>=0?'↑':'↓'} ${Math.abs(diff)}% к тому же дню прошлого месяца</span>`:''}
   ${S.role==='owner'?`<button class="sm" data-act="goalEdit">${!g?'Задать цель':auto?'Задать свою цель':'Изменить цель'}</button>`:''}</div></div></section>`; }
 function staleAppts(){ const t0=today(); return S.d.appts.filter(a=>a.date<t0&&a.date>=addDays(t0,-14)&&(a.status==='booked'||a.status==='came')&&(!myStaff()||a.staffId===myStaff())); }
@@ -598,7 +596,7 @@ function bMasterDash(){
     <div class="meta">${esc(vName(next.serviceId))}${c.note?' · '+esc(c.note):''}${next.note?' · '+esc(next.note):''}${c.phone?` · <a href="tel:${esc(phoneDigits(c.phone))}">${esc(c.phone)}</a>`:''}</div>
     ${warn?`<div class="note bad" style="color:var(--ink)"><b>Медкарта.</b> Аллергия: ${esc(med.allergy)}. Противопоказания: ${esc(med.contra)}</div>`:''}
     <div class="bigbtns"><button class="acc" data-act="apStatus" data-id="${esc(next.id)}" data-s="came">${ic('check')}Клиент пришёл</button>${st<=15?`<button class="soft" data-act="apStatus" data-id="${esc(next.id)}" data-s="noshow">Не пришёл</button>`:`<button class="soft" data-act="openAppt" data-id="${esc(next.id)}">Подробнее</button>`}</div></section>`; }
-  else card=`<div class="card empty"><span class="okm calm">${moonSvg(.72)}</span><h2 style="margin:10px 0 4px">${mine.length?'На сегодня всё':'Сегодня записей нет'}</h2><p class="mut" style="margin:0">${tmr.length?`Завтра ${tmr.length} ${plural(tmr.length,'запись','записи','записей')}, первая в ${esc(tmr[0].time)}`:'Новые записи появятся здесь сами'}</p></div>`;
+  else card=`<div class="card empty"><span class="okm calm">${ic(mine.length?'check':'today')}</span><h2 style="margin:10px 0 4px">${mine.length?'На сегодня всё':'Сегодня записей нет'}</h2><p class="mut" style="margin:0">${tmr.length?`Завтра ${tmr.length} ${plural(tmr.length,'запись','записи','записей')}, первая в ${esc(tmr[0].time)}`:'Новые записи появятся здесь сами'}</p></div>`;
   return head('Мой день',`${esc(s.name||'')} · ${wdLong(t)}, ${dtLong(t)}`)+
   (here?`<div class="note" style="margin-bottom:12px">Сейчас у вас: <b>${esc(cName(here.clientId))}</b>, ${esc(vName(here.serviceId))}. Оплату примет администратор.</div>`:'')+card+
   `<div class="mstats" style="margin:14px 0"><div><span>Записей сегодня</span><b>${mine.length}</b></div><div><span>Заработано сегодня</span><b>${money(earnT)}</b></div><div><span>За месяц (${esc(pc)}%)</span><b>${money(earnM)}</b></div></div>
@@ -1269,7 +1267,7 @@ const ACT = {
   menu:()=>{ S.menu=!S.menu; render(); },
   setTheme:d=>{ S.theme=d.t; try{ localStorage.setItem('aib-theme',d.t); }catch(e){} applyTheme(); render(); },
   gqOpen:d=>{ const c=byId(S.d.clients,d.id); S.gq=''; const g=$('#gq'); if(g){ g.value=''; g.blur(); } const b=$('#gqr'); if(b) b.hidden=true; if(c) clientModal(c); },
-  goalEdit:()=>{ const ms=monthStats(), {g,auto}=goalOf(ms); modal(mh('Цель месяца')+`<form class="fm" data-form="goal"><p class="mut sm" style="margin:0">Луна на главном экране наполняется с каждой оплатой. В прошлом месяце выручка была ${money(ms.prevFull)}.</p><label>Цель выручки на месяц, ₸<input type="number" name="goal" min="0" step="10000" inputmode="numeric" value="${esc(auto?'':g)}" placeholder="${esc(g||'')}" required></label><div class="row"><button class="pri">Сохранить</button>${!auto?'<button type="button" class="ghost" data-act="goalOff">Убрать цель</button>':''}</div></form>`); },
+  goalEdit:()=>{ const ms=monthStats(), {g,auto}=goalOf(ms); modal(mh('Цель месяца')+`<form class="fm" data-form="goal"><p class="mut sm" style="margin:0">Круг на главном экране заполняется с каждой оплатой. В прошлом месяце выручка была ${money(ms.prevFull)}.</p><label>Цель выручки на месяц, ₸<input type="number" name="goal" min="0" step="10000" inputmode="numeric" value="${esc(auto?'':g)}" placeholder="${esc(g||'')}" required></label><div class="row"><button class="pri">Сохранить</button>${!auto?'<button type="button" class="ghost" data-act="goalOff">Убрать цель</button>':''}</div></form>`); },
   goalOff:async()=>{ await Store.update('tenants/'+S.tid,{goal:0}); closeModal(); toast('Цель убрана'); },
   qsList:d=>qsModal(d.k),
   qs:async d=>{ await Store.update(P('appts')+'/'+d.id,{status:d.s}); qsModal(d.k); },
