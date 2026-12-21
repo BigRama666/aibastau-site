@@ -223,6 +223,57 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;background:var(--bone);color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);display:grid;place-items:center;clip-path:var(--cut)}
 
+/* интерактивный журнал */
+.kpi strong{transition:color .3s}
+.slot{width:100%;background:none;border:0;border-top:1px solid var(--line-b);text-align:left;font:inherit;cursor:pointer}
+.slot:hover{background:rgba(14,30,74,.05)}
+.slot.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:rgba(14,30,74,.14)}100%{background:none}}
+.card-c{padding:6px 0 2px;color:var(--black)}
+.card-c h4{font:800 24px/1.1 var(--h);text-transform:uppercase;color:var(--navy);margin:6px 0 12px}
+.card-c dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 16px;font-size:15px}
+.card-c dt{font:500 11.5px/1.8 var(--m);letter-spacing:1.5px;text-transform:uppercase;color:var(--cap-b)}
+.card-c dd{margin:0}
+.card-c .row{display:flex;gap:10px;flex-wrap:wrap}
+.card-c .btn{min-height:42px;padding:10px 16px;font-size:14.5px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qs button{background:none;border:1px solid var(--bone);color:var(--bone);font:500 13px var(--t);padding:8px 10px;min-height:36px;cursor:pointer}
+.qs button:hover{background:rgba(241,234,218,.1)}
+.qs button:disabled{opacity:.4;cursor:default}
+.chat .typing{opacity:.6}
+.demo-note{margin:14px 0 0;font:500 12px var(--m);letter-spacing:1px;color:var(--cap-n)}
+@media (prefers-reduced-motion:reduce){.slot.flash{animation:none}}
+
+/* кейсы */
+.cases{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.clist{display:grid;gap:8px}
+.clist button{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line-n);color:var(--bone);padding:16px 18px;cursor:pointer;font:inherit}
+.clist button:hover{border-color:var(--bone)}
+.clist button[aria-selected=true]{background:var(--bone);color:var(--navy);border-color:var(--bone)}
+.clist button[aria-selected=true] .lbl{color:var(--cap-b)}
+.clist b{display:block;font:800 21px/1.1 var(--h);text-transform:uppercase;margin:6px 0 6px}
+.clist small{display:block;font-size:14px;opacity:.85}
+.clist .st{display:inline-block;margin-top:10px;font:500 11px/1 var(--m);letter-spacing:1px;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor}
+.viewer{background:var(--black);border:1px solid var(--line-n)}
+.vbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.vbar i{width:9px;height:9px;background:rgba(255,255,255,.25);display:block}
+.vbar span{margin-left:10px;font:500 12.5px var(--m);color:#bbb;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar a{font:500 12px var(--m);letter-spacing:1px;color:var(--bone);white-space:nowrap}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1211/908;background:#111}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.slides img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.slides .soon{flex:0 0 100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--bone)}
+.slides .soon b{display:block;font:800 30px/1.1 var(--h);text-transform:uppercase;margin-bottom:8px}
+.vfoot{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.vfoot p{flex:1;margin:0;font-size:15px;color:var(--bone)}
+.vfoot .lbl{white-space:nowrap}
+.nb{width:44px;height:44px;background:none;border:1px solid var(--bone);color:var(--bone);font:600 18px var(--t);cursor:pointer;flex:none}
+.nb:hover{background:rgba(241,234,218,.1)}
+.nb:disabled{opacity:.3;cursor:default}
+@media (max-width:860px){.cases{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(3,minmax(0,1fr))}.clist small{display:none}}
+@media (max-width:520px){.clist{grid-template-columns:minmax(0,1fr)}.clist button{padding:12px 14px}.clist b{font-size:18px}}
+
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -270,7 +321,6 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
     <a class="bas" href="#top" aria-label="AI BASTAU"><i></i><span>BAS</span></a>
     <nav class="menu" id="menu">
       <a href="#platform" data-i="nav1">Платформа</a>
-      <a href="#pricing" data-i="nav2">Тарифы</a>
       <a href="#services" data-i="nav3">Разработка</a>
       <a href="#work" data-i="nav4">Кейсы</a>
       <a href="#faq" data-i="nav5">Вопросы</a>
@@ -304,30 +354,23 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
       </div>
       <div class="trust">
         <div><b>24/7</b><span data-i="tr1">ИИ отвечает клиентам</span></div>
-        <div><b data-i="tr2b">14 дней</b><span data-i="tr2">гарантия возврата</span></div>
+        <div><b data-i="tr2b">Под вас</b><span data-i="tr2">свой дизайн для каждого клиента</span></div>
         <div><b>RU · KZ · EN</b><span data-i="tr3">языки интерфейса</span></div>
       </div>
     </div>
 
-    <div class="mock reveal" aria-hidden="true">
+    <div class="mock reveal" id="demo">
       <div class="panel">
-        <div class="top"><span class="lbl" data-i="m_t">Сегодня · Массажный салон</span><span class="lbl">21.12</span></div>
-        <div class="kpis">
-          <div class="kpi"><small class="lbl" data-i="m_k1">Записей</small><strong>18</strong><em>+4</em></div>
-          <div class="kpi"><small class="lbl" data-i="m_k2">Выручка</small><strong>146k ₸</strong></div>
-          <div class="kpi"><small class="lbl" data-i="m_k3">Загрузка</small><strong>87%</strong></div>
-        </div>
-        <div class="slot"><time>10:00</time><div><b>Айгерим К.</b><span data-i="m_s1">Классический массаж · 60 мин</span></div><span class="tag f" data-i="m_pre">Предоплата</span></div>
-        <div class="slot"><time>11:30</time><div><b>Дмитрий С.</b><span data-i="m_s2">Спортивный массаж · 90 мин</span></div><span class="tag" data-i="m_ai">Записал ИИ</span></div>
-        <div class="slot"><time>13:00</time><div><b>Мадина Т.</b><span data-i="m_s3">Антицеллюлитный · 45 мин</span></div><span class="tag" data-i="m_new">Новый клиент</span></div>
-        <div class="slot"><time>15:00</time><div><b>Ерлан Б.</b><span data-i="m_s4">Массаж спины · 30 мин</span></div><span class="tag f" data-i="m_pre2">Предоплата</span></div>
+        <div class="top"><span class="lbl" data-i="m_t">Сегодня · Массажный салон</span><span class="lbl" data-i="m_try">Нажмите на запись</span></div>
+        <div class="kpis" id="kpis"></div>
+        <div id="jr" aria-live="polite"></div>
       </div>
       <div class="chat">
         <span class="lbl" data-i="c_t">ИИ-администратор · WhatsApp</span>
-        <p data-i="c1">Здравствуйте! Есть время на массаж завтра вечером?</p>
-        <p class="me" data-i="c2">Да, свободно 18:00 и 19:30. Записать вас?</p>
-        <p data-i="c3">18:00 подойдёт.</p>
+        <div id="msgs" aria-live="polite"></div>
+        <div class="qs" id="qs"></div>
       </div>
+      <p class="demo-note" data-i="m_note">Демо: данные условные, можно нажимать.</p>
     </div>
   </div>
 </div>
@@ -338,6 +381,26 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
     <div class="niches">
       <span data-i="n1">Массажные салоны</span><span data-i="n2">Салоны красоты</span><span data-i="n3">Лазерная эпиляция</span><span data-i="n4">Клиники и стоматологии</span><span data-i="n5">Фитнес и студии</span><span data-i="n6">Автосервисы</span><span data-i="n7">Учебные центры</span><span data-i="n8">Подарочные сертификаты</span><span data-i="n9">Рестораны</span><span data-i="n10">Магазины</span>
     </div>
+  </div>
+</section>
+
+<section id="work" class="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl" data-i="w_l">Кейсы</span>
+      <h2 class="tt" data-i="w_t">Делаем под каждого</h2>
+      <p class="sub" data-i="w_s">У каждого клиента свой дизайн и свои функции.</p>
+      <p class="lead" data-i="w_lead">Выберите проект и листайте экраны: так выглядят работы, которые мы сделали для бизнеса.</p>
+    </div>
+    <div class="cases reveal">
+      <div class="clist" id="clist" role="tablist"></div>
+      <div class="viewer">
+        <div class="vbar"><i></i><i></i><i></i><span id="vurl"></span><a id="vlink" target="_blank" rel="noopener"></a></div>
+        <div class="slides" id="slides" tabindex="0"></div>
+        <div class="vfoot"><button type="button" class="nb" id="prev" aria-label="Назад">←</button><p id="vcap"></p><span id="vcount" class="lbl"></span><button type="button" class="nb" id="next" aria-label="Вперёд">→</button></div>
+      </div>
+    </div>
+    <p class="lead reveal" style="margin-top:22px" data-i="w_pilot">Ещё в работе: пилот на платформе AI BASTAU в массажном салоне — онлайн-запись, предоплата 30% и ИИ-администратор.</p>
   </div>
 </section>
 
@@ -429,51 +492,6 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
   </div>
 </section>
 
-<section id="pricing" class="paper" style="border-top:1px solid var(--line-b)">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="pr_l">Тарифы</span>
-      <h2 class="tt" data-i="pr_t">Аренда без скрытых платежей</h2>
-      <p class="lead" data-i="pr_lead">Ежемесячная оплата счётом Kaspi. Подключение и перенос базы делаем сами.</p>
-    </div>
-    <div class="pricing">
-      <div class="plan reveal">
-        <span class="lbl" data-i="pl1l">Для старта</span>
-        <h3 data-i="pl1">Старт</h3>
-        <div class="price">29 000 ₸ <small data-i="pm">/ мес</small></div>
-        <p class="desc" data-i="pl1d">Для небольшой студии или частного мастера</p>
-        <ul><li data-i="pl1a">Онлайн-запись и журнал</li><li data-i="pl1b">Клиентская база</li><li data-i="pl1c">SMS и WhatsApp-напоминания</li><li data-i="pl1e">Отчёт владельцу</li></ul>
-        <a class="btn btn-o" href="#contact" data-i="pick">Выбрать</a>
-      </div>
-      <div class="plan top reveal">
-        <span class="lbl" data-i="pl2l">Популярный</span>
-        <h3 data-i="pl2">Бизнес</h3>
-        <div class="price">49 000 ₸ <small data-i="pm2">/ мес</small></div>
-        <p class="desc" data-i="pl2d">Для салона или клиники с командой</p>
-        <ul><li data-i="pl2a">Всё из тарифа «Старт»</li><li data-i="pl2b">Предоплата при записи</li><li data-i="pl2c">ИИ-администратор 24/7</li><li data-i="pl2e">3 модуля на выбор</li><li data-i="pl2f">Роли сотрудников</li></ul>
-        <a class="btn btn-a" href="#contact" data-i="pick2">Выбрать</a>
-      </div>
-      <div class="plan reveal">
-        <span class="lbl" data-i="pl3l">Для сетей</span>
-        <h3 data-i="pl3">Про</h3>
-        <div class="price">79 000 ₸ <small data-i="pm3">/ мес</small></div>
-        <p class="desc" data-i="pl3d">Для сетей и требовательного бизнеса</p>
-        <ul><li data-i="pl3a">Всё из тарифа «Бизнес»</li><li data-i="pl3b">Все модули</li><li data-i="pl3c">Карты в Apple и Google Wallet</li><li data-i="pl3e">Брендированное приложение клиента</li><li data-i="pl3f">Приоритетная поддержка</li></ul>
-        <a class="btn btn-o" href="#contact" data-i="pick3">Выбрать</a>
-      </div>
-    </div>
-    <div class="note reveal">
-      <span data-i="nt1">Подключение — от 100 000 ₸. С переносом базы и обучением — 200 000 ₸</span>
-      <span data-i="nt2">Дополнительные модули — от 3 000 ₸ / мес</span>
-    </div>
-    <div class="guar reveal">
-      <div class="n">14</div>
-      <div><h3 data-i="g_t">Дней гарантии возврата</h3><p data-i="g_p">Если в первые 14 дней платформа вам не подойдёт, вернём оплату за месяц. Без лишних вопросов.</p></div>
-      <a class="btn btn-a" href="#contact" data-i="g_b">Попробовать</a>
-    </div>
-  </div>
-</section>
-
 <section id="services">
   <div class="wrap">
     <div class="head reveal">
@@ -487,21 +505,6 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20"/><path d="M11 18h2"/></svg></div><h3 data-i="sv2">Мобильные приложения</h3><p data-i="sv2p">iOS и Android: каталог, запись, бонусы, push-уведомления.</p></div>
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12"/><path d="M12 7V4M9 13h.01M15 13h.01"/></svg></div><h3 data-i="sv3">Чат-боты</h3><p data-i="sv3p">Боты для WhatsApp, Telegram и Instagram с ИИ и записью.</p></div>
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><h3 data-i="sv4">Интеграции</h3><p data-i="sv4p">Kaspi, 1С, WhatsApp Business API, Google и Яндекс.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work" class="work">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="w_l">Кейсы</span>
-      <h2 class="tt" data-i="w_t">Уже работают</h2>
-      <p class="sub" data-i="w_s">Проекты, которые уже в работе.</p>
-    </div>
-    <div class="g3">
-      <div class="card reveal"><span class="lbl" data-i="w1l">Сервисная компания</span><h3>ServicePRO</h3><p data-i="w1p">Система для сервисной компании в Атырау: учёт объектов, сметы, планировки и 3D-проекты помещений.</p></div>
-      <div class="card reveal"><span class="lbl" data-i="w2l">Салон красоты</span><h3>Deva Laser Studio</h3><p data-i="w2p">Сайт студии лазерной эпиляции: услуги, цены и запись клиентов.</p><a href="https://devalaserstudio.kz" target="_blank" rel="noopener">DEVALASERSTUDIO.KZ →</a></div>
-      <div class="card reveal"><span class="lbl" data-i="w3l">Пилот</span><h3 data-i="w3">Массажный салон</h3><p data-i="w3p">Первый бизнес на платформе AI BASTAU: онлайн-запись, предоплата 30% и ИИ-администратор.</p></div>
     </div>
   </div>
 </section>
@@ -531,10 +534,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
     <div class="faq reveal">
       <details><summary data-i="q1">Сколько времени занимает подключение?</summary><p data-i="q1a">Обычно от 2 до 5 рабочих дней: настройка услуг и сотрудников, перенос базы, обучение команды.</p></details>
       <details><summary data-i="q2">Можно перенести базу из другой CRM?</summary><p data-i="q2a">Да. Переносим клиентов, историю визитов и абонементы из Excel, YCLIENTS, Altegio и других систем. Это входит в подключение.</p></details>
-      <details><summary data-i="q3">Как оплачивается аренда?</summary><p data-i="q3a">Раз в месяц счётом на Kaspi для ТОО и ИП. Работаем по договору с закрывающими документами.</p></details>
-      <details><summary data-i="q4">Что будет, если вовремя не оплатить?</summary><p data-i="q4a">3 дня доступ сохраняется в режиме просмотра, затем аккаунт приостанавливается. Данные не удаляются.</p></details>
       <details><summary data-i="q5">Где хранятся данные клиентов?</summary><p data-i="q5a">На защищённых облачных серверах с резервным копированием. Доступ разграничен по ролям, каждый сотрудник видит только своё.</p></details>
-      <details><summary data-i="q6">Есть ли пробный период?</summary><p data-i="q6a">Вместо триала мы даём гарантию: если в первые 14 дней платформа не подойдёт, вернём оплату за месяц.</p></details>
     </div>
   </div>
 </section>
@@ -596,7 +596,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
       <span class="mark" aria-label="AI BASTAU"><span class="bar"></span><span class="ai">AI</span><span class="word">BASTAU</span><span class="scale"></span><span class="foot"><span>0</span><span>№ 000 · 2027</span></span></span>
       <div class="copy" data-i="ft_c">© 2026 ТОО «AiBastau» · Атырау, Казахстан</div>
     </div>
-    <nav><a href="#platform" data-i="ft1">Платформа</a><a href="#pricing" data-i="ft2">Тарифы</a><a href="#services" data-i="ft3">Разработка</a><a href="#company" data-i="ft4">Реквизиты</a><a href="/privacy.html" data-i="ft5">Политика конфиденциальности</a></nav>
+    <nav><a href="#platform" data-i="ft1">Платформа</a><a href="#services" data-i="ft3">Разработка</a><a href="#company" data-i="ft4">Реквизиты</a><a href="/privacy.html" data-i="ft5">Политика конфиденциальности</a></nav>
   </div>
 </footer>
 
@@ -627,10 +627,92 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
     window.__lang=l;
+    window.__rerender&&window.__rerender();
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}
   if(start!=='ru')set(start);
+
+
+  /* Демо: журнал записей и чат с ИИ-администратором */
+  const UI=window.UI||{ru:{}},U=k=>{const d=UI[window.__lang||'ru']||UI.ru;return d[k]??UI.ru[k]??k};
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₸';
+  const slots=[
+    {id:1,t:'10:00',n:'Айгерим К.',svc:'s1',min:60,price:12000,st:'pre',vis:5},
+    {id:2,t:'11:30',n:'Дмитрий С.',svc:'s2',min:90,price:18000,st:'ai',vis:1},
+    {id:3,t:'13:00',n:'Мадина Т.',svc:'s3',min:45,price:10000,st:'new',vis:0},
+    {id:4,t:'15:00',n:'Ерлан Б.',svc:'s4',min:30,price:8000,st:'pre',vis:3}
+  ];
+  let openId=null,flashId=null,booked=false,busy=false;
+  const msgs=[];
+  const jr=document.getElementById('jr'),kp=document.getElementById('kpis'),mb=document.getElementById('msgs'),qs=document.getElementById('qs');
+  const renderJr=()=>{
+    const rev=slots.reduce((a,x)=>a+(x.st==='paid'?x.price:x.st==='pre'?x.price*.3:0),0);
+    kp.innerHTML=`<div class="kpi"><small class="lbl">${U('k1')}</small><strong>${slots.length}</strong></div><div class="kpi"><small class="lbl">${U('k2')}</small><strong>${money(rev)}</strong></div><div class="kpi"><small class="lbl">${U('k3')}</small><strong>${Math.min(100,46+slots.length*9)}%</strong></div>`;
+    const o=slots.find(x=>x.id===openId);
+    if(o){
+      jr.innerHTML=`<div class="card-c"><span class="lbl">${U('card')} · ${o.t}</span><h4>${esc(o.n)}</h4><dl>
+        <dt>${U('svc')}</dt><dd>${U(o.svc)} · ${o.min} ${U('min')}</dd>
+        <dt>${U('price')}</dt><dd>${money(o.price)}</dd>
+        <dt>${U('visits')}</dt><dd>${o.vis?o.vis:U('first')}</dd>
+        <dt>${U('status')}</dt><dd>${U('st_'+o.st)}</dd></dl>
+        <div class="row">${o.st!=='paid'?`<button type="button" class="btn btn-a" style="background:var(--navy);color:var(--bone)" data-pay="${o.id}">${U('pay')}</button>`:''}<button type="button" class="btn btn-o" style="color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)" data-back="1">${U('back')}</button></div></div>`;
+    }else{
+      jr.innerHTML=slots.map(x=>`<button type="button" class="slot${x.id===flashId?' flash':''}" data-open="${x.id}"><time>${x.t}</time><div><b>${esc(x.n)}</b><span>${U(x.svc)} · ${x.min} ${U('min')}</span></div><span class="tag${x.st==='pre'||x.st==='paid'?' f':''}">${U('tg_'+x.st)}</span></button>`).join('');
+    }
+  };
+  jr.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.open){openId=+b.dataset.open;flashId=null}
+    else if(b.dataset.pay){const o=slots.find(x=>x.id===+b.dataset.pay);if(o)o.st='paid'}
+    else if(b.dataset.back){openId=null}
+    renderJr();
+  });
+  const QS=['q_time','q_price','q_where'];
+  const renderChat=()=>{
+    mb.innerHTML=msgs.slice(-4).map(m=>`<p class="${m.b?'me':''}${m.ty?' typing':''}">${m.ty?'…':U(m.k)}</p>`).join('');
+    qs.innerHTML=QS.map(k=>`<button type="button" data-q="${k}"${busy?' disabled':''}>${U(k)}</button>`).join('');
+  };
+  qs.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-q]');if(!b||busy)return;
+    const q=b.dataset.q;busy=true;msgs.push({k:q},{b:1,ty:1});renderChat();
+    setTimeout(()=>{
+      msgs.pop();
+      let a=q==='q_price'?'a_price':q==='q_where'?'a_where':booked?'a_time2':'a_time';
+      if(q==='q_time'&&!booked){booked=true;slots.push({id:5,t:'17:00',n:'Алия Н.',svc:'s4',min:30,price:8000,st:'ai',vis:0});slots.sort((x,y)=>x.t.localeCompare(y.t));flashId=5;openId=null;renderJr()}
+      msgs.push({b:1,k:a});busy=false;renderChat();
+    },900);
+  });
+
+  /* Кейсы: список проектов и листаемые экраны */
+  const CASES=[
+    {name:'DÈVA Laser Studio',l:'cs_deva_l',d:'cs_deva_d',st:'',url:'devalaserstudio.kz',href:'https://devalaserstudio.kz',sl:[['img/cases/deva-1.webp','cs_deva_1'],['img/cases/deva-2.webp','cs_deva_2'],['img/cases/deva-3.webp','cs_deva_3']]},
+    {name:'ServicePRO',l:'cs_sp_l',d:'cs_sp_d',st:'',url:'ServicePRO · Атырау',href:'',sl:[['img/cases/sp-1.webp','cs_sp_1'],['img/cases/sp-2.webp','cs_sp_2']]},
+    {name:'Gemini Corporation',l:'cs_gem_l',d:'cs_gem_d',st:'',url:'geminicorp.kz',href:'https://geminicorp.kz',sl:[['img/cases/gem-1.webp','cs_gem_1'],['img/cases/gem-2.webp','cs_gem_2'],['img/cases/gem-3.webp','cs_gem_3']]}
+  ];
+  let ci=0,si=0;
+  const cl=document.getElementById('clist'),sl=document.getElementById('slides'),cap=document.getElementById('vcap'),cnt=document.getElementById('vcount'),
+        pv=document.getElementById('prev'),nx=document.getElementById('next'),vu=document.getElementById('vurl'),vl=document.getElementById('vlink');
+  const foot=()=>{const c=CASES[ci],n=c.sl.length;cap.textContent=n?U(c.sl[si][1]):U('cs_soon_cap');cnt.textContent=n?(si+1)+' / '+n:'';pv.disabled=si<=0;nx.disabled=si>=n-1};
+  const renderCases=(keepScroll)=>{
+    cl.innerHTML=CASES.map((c,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span class="lbl">${U(c.l)}</span><b>${esc(c.name)}</b><small>${U(c.d)}</small>${c.st?`<span class="st">${U(c.st)}</span>`:''}</button>`).join('');
+    const c=CASES[ci];
+    vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.href=c.href||'#';vl.hidden=!c.href;
+    if(!keepScroll){
+      sl.innerHTML=c.sl.length?c.sl.map(x=>`<figure><img src="${x[0]}" alt="${esc(c.name)}: ${esc(U(x[1]))}" loading="lazy" width="1211" height="908"></figure>`).join(''):`<div class="soon"><div><b>${U('cs_soon')}</b>${U('cs_soon_p')}</div></div>`;
+      sl.scrollLeft=0;si=0;
+    }
+    foot();
+  };
+  cl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;ci=+b.dataset.c;renderCases()});
+  const go=i=>{const n=CASES[ci].sl.length;if(!n)return;si=Math.max(0,Math.min(n-1,i));sl.scrollTo({left:si*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});foot()};
+  pv.addEventListener('click',()=>go(si-1));nx.addEventListener('click',()=>go(si+1));
+  sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(si-1);if(e.key==='ArrowRight')go(si+1)});
+  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));if(i!==si){si=i;foot()}},{passive:true});
+
+  window.__rerender=()=>{renderJr();renderChat();renderCases(true)};
+  window.__rerender();
 
   document.getElementById('leadForm').addEventListener('submit',e=>{
     e.preventDefault();
