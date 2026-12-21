@@ -431,10 +431,91 @@ form.lf small a,.req a{color:var(--teal)}
 .dev button{border-color:var(--line-b);color:var(--cap-n);border-radius:6px}
 .dev button[aria-pressed=true]{background:var(--bone);color:#fff;border-color:var(--bone)}
 .vbar a{color:var(--teal)}
+
+/* ===== Движение (22.12.2026, по образцу wearebeyond) ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+/* загрузка */
+#pre{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease,transform .8s var(--ease);animation:preSafe .01s 5s forwards}
+#pre.done{opacity:0;visibility:hidden;transform:translateY(-3%)}
+@keyframes preSafe{to{opacity:0;visibility:hidden}}
+.pre-in{width:min(620px,80vw);color:var(--bone)}
+.pre-word{display:flex;align-items:flex-start;gap:10px;border-left:8px solid var(--cyan);padding-left:14px;overflow:hidden}
+.pre-ai{display:flex;font:500 clamp(14px,2vw,20px)/1 var(--m);letter-spacing:.12em;padding-top:8px}
+.pre-big{display:flex;font:700 clamp(64px,13vw,140px)/.9 var(--h);letter-spacing:-.03em;padding-bottom:12px}
+.pre-word i{font-style:normal;display:inline-block;opacity:0;transform:translateX(120px);animation:preIn .7s var(--ease) forwards,preFade .3s linear forwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes preIn{to{transform:none}}@keyframes preFade{to{opacity:1}}
+.pre-scale{position:relative;height:14px;border-top:2px solid rgba(19,35,43,.18);background:repeating-linear-gradient(90deg,rgba(19,35,43,.18) 0 2px,transparent 2px 10%)}
+.pre-scale i{position:absolute;left:0;top:-2px;height:14px;width:0;border-top:2px solid var(--cyan);background:repeating-linear-gradient(90deg,var(--cyan) 0 2px,transparent 2px calc(62px));transition:width .35s ease}
+.pre-foot{display:flex;justify-content:space-between;margin-top:10px;font:500 14px/1 var(--m);letter-spacing:.12em;color:var(--cap-n)}
+#pre.wait .pre-word{animation:preBreath 1.4s ease-in-out infinite}
+@keyframes preBreath{50%{opacity:.7}}
+html.loading body{overflow:hidden}
+/* заголовок первого экрана */
+.hero-h{display:block}
+.hero-h .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero-h .li{display:inline-block}
+.rot-w{color:var(--cyan);position:relative}
+.rot{display:inline-block;will-change:transform}
+.js-motion .hero-h .li,.js-motion .hero .lbl,.js-motion .hero .mark,.js-motion .hero .sub,.js-motion .hero .actions,.js-motion .facts>div{visibility:hidden}
+/* шапка прячется при прокрутке вниз */
+header{transition:transform .45s var(--ease),border-color .2s,background .2s}
+header.hide{transform:translateY(-100%)}
+/* манифест */
+#manifest{padding:140px 0}
+.mf{font:600 clamp(30px,4.6vw,64px)/1.12 var(--h);letter-spacing:-.03em;margin:18px 0 0;max-width:1150px}
+.mf .w{opacity:.14;transition:opacity .2s linear}
+.mf .w.on{opacity:1}
+.mf .w.c{color:var(--cyan)}
+/* избранные проекты */
+#show{padding:40px 0 100px;overflow:hidden}
+.show-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.show-head .lead{max-width:420px}
+.show-track{display:flex;gap:28px;padding:0 max(24px,calc((100vw - 1200px)/2));width:max-content;will-change:transform}
+.sc{position:relative;flex:none;width:min(760px,78vw);border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line-n);box-shadow:0 24px 60px rgba(19,35,43,.10);display:block;text-decoration:none;color:inherit;transform-origin:50% 60%}
+.sc-media{position:relative;aspect-ratio:880/606;background:#13232B;overflow:hidden}
+.sc-media video,.sc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+.sc:hover .sc-media video{transform:scale(1.035)}
+.sc-body{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px}
+.sc-body .lbl{display:block;margin-bottom:6px}
+.sc-body h3{font:700 clamp(22px,2.4vw,30px)/1.05 var(--h);letter-spacing:-.03em;margin:0}
+.sc-num{position:absolute;top:18px;left:20px;z-index:2;font:500 13px var(--m);letter-spacing:.12em;color:#fff;background:rgba(19,35,43,.55);backdrop-filter:blur(6px);padding:7px 11px;border-radius:999px}
+.sc-go{flex:none;white-space:nowrap}
+/* свечение за курсором */
+.svc>div{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.svc>div::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(14,159,154,.16),transparent 62%)}
+.svc>div:hover::before{opacity:1}
+.svc>div>*{position:relative}
+/* этапы: шкала рисуется */
+.steps::before{transform-origin:0 50%}
+.js-motion .steps::before{transform:scaleX(var(--draw,0))}
+/* кнопки-магниты */
+.btn{transition:background .2s,color .2s,box-shadow .2s,transform .35s var(--ease)}
+/* появление блоков мягче */
+.reveal{transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.tt .lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.tt .lm>span{display:inline-block}
+@media (max-width:760px){
+  #manifest{padding:90px 0}
+  .show-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .show-track::-webkit-scrollbar{display:none}
+  .sc{width:86vw;scroll-snap-align:center;border-radius:20px}
+  .show-head .lead{display:none}
+  .sc-body{flex-direction:column;align-items:flex-start;padding:18px}
+}
+@media (min-width:901px){.js-motion #manifest{min-height:100vh;display:flex;align-items:center;padding:0}.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
+@media (prefers-reduced-motion:reduce){#pre{display:none}.mf .w{opacity:1}.rot{transform:none!important}}
 </style>
+<script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
 <body>
 
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <div class="pre-word"><span class="pre-ai"><i style="--i:0">A</i><i style="--i:1">I</i></span><span class="pre-big"><i style="--i:2">B</i><i style="--i:3">A</i><i style="--i:4">S</i><i style="--i:5">T</i><i style="--i:6">A</i><i style="--i:7">U</i></span></div>
+    <div class="pre-scale"><i id="preBar"></i></div>
+    <div class="pre-foot"><span>0</span><span id="preN">000</span></div>
+  </div>
+</div>
 <header id="hdr">
   <div class="wrap nav">
     <a class="bas" href="#top" aria-label="AI BASTAU"><i></i><span>BAS</span></a>
@@ -463,7 +544,7 @@ form.lf small a,.req a{color:var(--teal)}
     <div class="reveal">
       <span class="lbl" data-i="h_lbl">Студия разработки · Атырау, Казахстан</span>
       <div><span class="mark" aria-label="AI BASTAU, № 000 · 2027"><span class="bar"></span><span class="ai">AI</span><span class="word">BASTAU</span><span class="scale"></span><span class="foot"><span>0</span><span>№ 000 · 2027</span></span></span></div>
-      <h1 class="tt" data-i="h_t">Сайты, учёт, приложения</h1>
+      <h1 class="tt hero-h"><span class="ln"><span class="li" data-i="h_t1">Сайты, которые</span></span><span class="ln"><span class="li rot-w"><span class="rot" id="rot">продают</span></span></span></h1>
       <p class="sub" data-i="h_sub">Делаем для бизнеса сайты, системы учёта и приложения. Каждому — свой дизайн и свои функции.</p>
       <div class="actions">
         <button type="button" class="btn btn-a" data-open-form data-i="h_b1">Обсудить проект</button>
@@ -480,6 +561,23 @@ form.lf small a,.req a{color:var(--teal)}
     <div class="reel-track" id="reel"></div>
   </div>
 </div>
+
+<section id="manifest">
+  <div class="wrap">
+    <span class="lbl" data-i="mf_l">Как мы думаем</span>
+    <p class="mf" id="mf" data-i="mf_t">Каждому бизнесу — свой дизайн и свои функции. Мы не продаём шаблоны: делаем сайт, учёт и приложение под то, как работаете именно вы.</p>
+  </div>
+</section>
+
+<section id="show">
+  <div class="show-pin">
+    <div class="wrap show-head">
+      <div><span class="lbl" data-i="sc_l">Избранные проекты</span><h2 class="tt" data-i="sc_t">Наши работы</h2></div>
+      <p class="lead" data-i="sc_hint">Листайте вниз — проекты сменяют друг друга. Нажмите, чтобы попробовать.</p>
+    </div>
+    <div class="show-track" id="showTrack"></div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
@@ -606,11 +704,15 @@ form.lf small a,.req a{color:var(--teal)}
 
 <a class="wa" href="https://wa.me/77788257551" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="i18n.js"></script>
 <script src="cases.js"></script>
 <script>
 {
   const UI=window.UI||{ru:{}},U=k=>{const d=UI[window.__lang||'ru']||UI.ru;return d[k]??UI.ru[k]??k};
+  window.__U=U;
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
   /* формы: одна в разделе «Заявка», одна во всплывающем окне */
@@ -621,8 +723,8 @@ form.lf small a,.req a{color:var(--teal)}
   homeF.querySelector('.mt').remove();modF.querySelector('.mt').id='mTitle';
   homeF.querySelectorAll('input,select,textarea').forEach(e=>e.id='h-'+e.name);modF.querySelectorAll('input,select,textarea').forEach(e=>e.id='m-'+e.name);
   let lastFocus=null;
-  const openM=()=>{lastFocus=document.activeElement;modal.classList.add('on');document.body.style.overflow='hidden';modF.querySelector('input').focus()};
-  const closeM=()=>{modal.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+  const openM=()=>{lastFocus=document.activeElement;modal.classList.add('on');document.dispatchEvent(new CustomEvent('aib:modal',{detail:true}));document.body.style.overflow='hidden';modF.querySelector('input').focus()};
+  const closeM=()=>{modal.classList.remove('on');document.dispatchEvent(new CustomEvent('aib:modal',{detail:false}));document.body.style.overflow='';lastFocus&&lastFocus.focus()};
   document.addEventListener('click',e=>{if(e.target.closest('[data-open-form]')){e.preventDefault();openM()}});
   modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))closeM()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeM()});
@@ -659,7 +761,15 @@ form.lf small a,.req a{color:var(--teal)}
     info.innerHTML=`<span class="lbl">${U('cs_'+k+'_l')}</span><h3>${esc(c.name)}</h3><p>${U('cs_'+k+'_d')}</p><ul>${U('cs_'+k+'_t').split('|').map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.href?`<a class="btn btn-o" href="${c.href}" target="_blank" rel="noopener">${U('open')} →</a>`:''}`;
     vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.hidden=!c.href;vl.href=c.href||'#';
   };
-  const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();if(CASES[ci])CASES[ci].init(scr)};
+  let caseReady=false;
+  const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();if(CASES[ci])CASES[ci].init(scr);if(caseReady)document.dispatchEvent(new Event('aib:case'));caseReady=true};
+  /* избранные проекты: большие карточки с видео демо */
+  const VID=['deva','servicepro','gemini'],showT=document.getElementById('showTrack');
+  showT.innerHTML=CASES.map((c,i)=>`<a class="sc" href="#work" data-go="${i}"><span class="sc-num">${pad(i+1)} / ${pad(CASES.length)}</span><div class="sc-media"><video muted loop playsinline preload="none" poster="media/${VID[i]}.webp"><source src="media/${VID[i]}.mp4" type="video/mp4"></video></div><div class="sc-body"><div><span class="lbl" data-sl="${KEY[i]}"></span><h3>${esc(c.name)}</h3></div><span class="btn btn-a sc-go"></span></div></a>`).join('');
+  const showText=()=>{showT.querySelectorAll('[data-sl]').forEach(e=>e.textContent=U('cs_'+e.dataset.sl+'_l'));showT.querySelectorAll('.sc-go').forEach(e=>e.textContent=U('sc_try')+' →')};
+  showText();
+  showT.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)openCase(+a.dataset.go)});
+  if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch&&p.catch(()=>{})}else v.pause()}),{threshold:.35});showT.querySelectorAll('video').forEach(v=>vo.observe(v))}
   tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]');if(x)openCase(+x.dataset.c)});
   document.getElementById('cprev').addEventListener('click',()=>openCase(ci-1));
   document.getElementById('cnext').addEventListener('click',()=>openCase(ci+1));
@@ -680,12 +790,13 @@ form.lf small a,.req a{color:var(--teal)}
     document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;renderInfo();
+    window.__lang=l;renderInfo();showText();document.dispatchEvent(new Event('aib:lang'));
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}
   if(start!=='ru')set(start);
 }
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
