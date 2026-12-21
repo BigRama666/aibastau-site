@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI BASTAU — CRM, онлайн-запись и приложения для бизнеса</title>
-<meta name="claude:search" content="Главная страница сайта AI BASTAU: CRM-платформа с онлайн-записью, тарифами, кейсами, формой заявки и реквизитами компании. Тёмно-синий фон, буквы цвета слоновой кости, технический шрифт со срезанными углами и шкала с делениями. Переключатель языков: русский, казахский, английский.">
-<meta name="description" content="AI BASTAU — CRM-платформа для салонов, клиник и сервисного бизнеса: онлайн-запись, ИИ-администратор 24/7, предоплата, карты лояльности в Wallet. Плюс сайты и мобильные приложения. Атырау, Казахстан.">
-<meta property="og:title" content="AI BASTAU — CRM и приложения для бизнеса">
-<meta property="og:description" content="Онлайн-запись, ИИ-администратор 24/7, предоплата, Wallet-карты, сайты и приложения.">
+<title>AI BASTAU — сайты, системы учёта и приложения для бизнеса</title>
+<meta name="claude:search" content="Сайт студии разработки AI BASTAU: сайты, системы учёта, CRM, приложения и чат-боты для бизнеса. Тёмно-синий фон, буквы цвета слоновой кости, технический шрифт и шкала с делениями; лента экранов проектов, живые демо работ, услуги, этапы и заявка во всплывающем окне. Переключатель языков: русский, казахский, английский.">
+<meta name="description" content="AI BASTAU — студия разработки в Атырау: сайты, системы учёта и CRM, мобильные приложения и чат-боты с ИИ. Каждому бизнесу — свой дизайн и свои функции.">
+<meta property="og:title" content="AI BASTAU — разработка для бизнеса">
+<meta property="og:description" content="Сайты, системы учёта, приложения и чат-боты. Смотрите наши работы и пробуйте их сами.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aibastau.kz/">
 <meta name="theme-color" content="#0E1E4A">
@@ -32,40 +32,33 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76p
 body{margin:0;background:var(--navy);color:var(--bone);font:17px/1.5 var(--t);overflow-x:clip}
 a{color:inherit}
 b,strong{font-weight:600}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-
-/* типографика */
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .lbl{font:500 12.5px/1.4 var(--m);letter-spacing:2px;text-transform:uppercase;color:var(--cap-n)}
 .paper .lbl{color:var(--cap-b)}
 h1,h2,h3{margin:0;font-weight:600}
 .tt{font-family:var(--h);font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
-h2.tt{font-size:clamp(32px,4.6vw,52px);margin-top:14px}
-.sub{font-size:clamp(19px,2vw,23px);font-weight:500;margin:12px 0 0;max-width:720px}
+h2.tt{font-size:clamp(34px,5vw,60px);margin-top:14px}
+.sub{font-size:clamp(19px,2vw,23px);font-weight:500;margin:14px 0 0;max-width:720px}
 .lead{color:var(--cap-n);margin:12px 0 0;max-width:680px}
 .paper .lead{color:var(--cap-b)}
 .head{margin-bottom:44px}
-section{padding:96px 0;border-top:1px solid var(--line-n)}
+section{padding:104px 0;border-top:1px solid var(--line-n)}
 .paper{background:var(--bone);color:var(--navy);border-top:0}
-.paper p,.paper li,.paper dd{color:var(--black)}
+.paper p,.paper dd{color:var(--black)}
 
-/* кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;font:600 16px/1 var(--t);text-decoration:none;border:0;cursor:pointer;clip-path:var(--cut);transition:background .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;font:600 16px/1 var(--t);text-decoration:none;border:0;cursor:pointer;clip-path:var(--cut);transition:background .15s,color .15s}
 .btn-a{background:var(--bone);color:var(--navy)}
 .btn-a:hover{background:var(--white)}
 .btn-o{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone);clip-path:none}
 .btn-o:hover{background:rgba(241,234,218,.08)}
 .paper .btn-a{background:var(--navy);color:var(--bone)}
-.paper .btn-a:hover{background:var(--black)}
-.paper .btn-o{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
 :focus-visible{outline:2px solid var(--white);outline-offset:3px}
 .paper :focus-visible{outline-color:var(--navy)}
 
-/* малый знак BAS */
 .bas{display:inline-flex;align-items:center;gap:6px;background:var(--bone);color:var(--navy);height:38px;padding:0 10px 0 8px;clip-path:var(--cut);text-decoration:none}
 .bas i{display:block;width:3px;height:22px;background:var(--navy)}
 .bas span{font:800 19px/1 var(--h);letter-spacing:.02em}
 
-/* полный знак */
 .mark{display:inline-grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;color:var(--bone);text-decoration:none;--s:1}
 .mark .bar{grid-row:1/3;width:calc(8px*var(--s));background:var(--white);margin-right:calc(14px*var(--s))}
 .mark .ai{font:500 calc(15px*var(--s))/1 var(--m);letter-spacing:.3em;padding-top:calc(4px*var(--s))}
@@ -73,11 +66,10 @@ section{padding:96px 0;border-top:1px solid var(--line-n)}
 .mark .scale{grid-column:1/3;height:calc(12px*var(--s));border-top:2px solid var(--white);background:repeating-linear-gradient(90deg,var(--white) 0 2px,transparent 2px calc(100%/9.02))}
 .mark .foot{grid-column:1/3;display:flex;justify-content:space-between;font:500 calc(14px*var(--s))/1 var(--m);letter-spacing:.12em;margin-top:calc(10px*var(--s))}
 
-/* шапка */
 header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid transparent;transition:border-color .2s}
 header.scrolled{border-color:var(--line-n)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.menu{display:flex;align-items:center;gap:26px}
+.menu{display:flex;align-items:center;gap:28px}
 .menu a{text-decoration:none;font-size:15px;font-weight:500}
 .menu a:hover{color:var(--white);text-decoration:underline;text-underline-offset:6px}
 .menu .btn{min-height:42px;padding:10px 18px;font-size:15px}
@@ -90,121 +82,93 @@ header.scrolled{border-color:var(--line-n)}
 .burger span{display:block;width:22px;height:2px;background:var(--bone);margin:5px 0}
 
 /* первый экран */
-.hero{padding:56px 0 80px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
-.hero .mark{--s:.85;margin:22px 0 34px}
-.hero h1{font-size:clamp(40px,5.4vw,66px)}
-.hero .sub{margin-top:14px}
+.hero{padding:48px 0 0;min-height:calc(100vh - 72px);display:flex;flex-direction:column}
+.hero .wrap{width:100%}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.hero .mark{--s:1.15;margin:20px 0 30px}
+.hero h1{font-size:clamp(42px,6.2vw,84px)}
+.hero .sub{margin-top:18px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line-n)}
-.trust b{display:block;font:800 26px/1.1 var(--h);text-transform:uppercase;margin-bottom:6px}
-.trust span{color:var(--cap-n);font-size:14.5px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line-n)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-n)}
+.facts span{color:var(--cap-n)}
+.facts b{font:800 20px/1.2 var(--h);text-transform:uppercase;text-align:right}
+.reel{margin-top:auto;padding:56px 0 40px;overflow:hidden;position:relative}
+.reel-track{display:flex;gap:22px;width:max-content;animation:reel 60s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+.shot{flex:none;width:380px;background:var(--black);border:1px solid var(--line-n);text-decoration:none;display:block;transition:transform .2s}
+.shot:nth-child(odd){transform:translateY(14px)}
+.shot:hover{transform:translateY(-6px)}
+.shot .sb{display:flex;align-items:center;gap:5px;padding:7px 10px;font:500 11px var(--m);color:#aaa}
+.shot .sb i{width:7px;height:7px;background:rgba(255,255,255,.25);display:block}
+.shot .sb span{margin-left:8px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1211/760;object-fit:cover;object-position:top}
+@media (prefers-reduced-motion:reduce){.reel-track{animation:none}.reel{overflow-x:auto}}
 
-/* макет журнала */
-.mock{position:relative}
-.panel{background:var(--bone);color:var(--navy);padding:22px;clip-path:var(--cut)}
-.panel .top{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1.5px solid var(--navy)}
-.panel .lbl{color:var(--cap-b)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.kpi small{display:block}
-.kpi strong{font:800 26px/1.1 var(--h)}
-.kpi em{font:500 12.5px var(--m);font-style:normal;margin-left:4px}
-.slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line-b);font-size:14.5px;color:var(--black)}
-.slot time{font:500 13px var(--m);color:var(--navy)}
-.slot b{display:block;color:var(--navy)}
-.slot span{color:var(--cap-b);font-size:13px}
-.tag{font:500 11px/1 var(--m);letter-spacing:1px;text-transform:uppercase;padding:6px 8px;border:1px solid var(--navy);color:var(--navy);white-space:nowrap}
-.tag.f{background:var(--navy);color:var(--bone)}
-.chat{position:relative;margin:-16px 0 0 -48px;width:280px;background:var(--navy);border:1.5px solid var(--bone);padding:14px;font-size:13.5px}
-.chat p{margin:8px 0 0;padding:8px 10px;background:rgba(241,234,218,.1)}
-.chat p.me{background:var(--white);color:var(--navy);margin-left:30px}
+/* работы */
+.work-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.ctr{display:flex;align-items:center;gap:12px}
+.ctr .n{font:800 40px/1 var(--h)}
+.ctr .n small{font-size:20px;color:var(--cap-n)}
+.nb{width:48px;height:48px;background:none;border:1px solid var(--bone);color:var(--bone);font:600 18px var(--t);cursor:pointer;flex:none}
+.nb:hover{background:rgba(241,234,218,.1)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line-n);margin-bottom:28px;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;color:var(--cap-n);font:800 18px/1 var(--h);text-transform:uppercase;padding:14px 20px 14px 0;margin-right:20px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
+.tabs button span{font:500 12px var(--m);margin-right:8px;letter-spacing:1px}
+.tabs button[aria-selected=true]{color:var(--bone);box-shadow:inset 0 -3px 0 var(--white)}
+.case{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:start}
+.case-info h3{font:800 clamp(30px,3.4vw,44px)/1 var(--h);text-transform:uppercase;margin:12px 0 14px}
+.case-info p{color:var(--cap-n);margin:0 0 18px}
+.case-info ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.case-info li{border:1px solid var(--line-n);padding:7px 11px;font-size:14px}
+.case-info .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.viewer{background:var(--black);border:1px solid var(--line-n)}
+.vbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.vbar i{width:9px;height:9px;background:rgba(255,255,255,.25);display:block}
+.vbar span#vurl{margin-left:10px;font:500 12.5px var(--m);color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar a{font:500 12px var(--m);letter-spacing:1px;color:var(--bone);white-space:nowrap}
 
-/* отрасли */
-.niches{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.niches span{border:1px solid var(--line-n);padding:10px 16px;font-size:15px}
+/* услуги */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-b);border:1px solid var(--line-b)}
+.svc>div{background:var(--bone);padding:34px}
+.svc .n{font:500 12.5px var(--m);letter-spacing:2px;color:var(--cap-b)}
+.svc h3{font:800 clamp(24px,2.6vw,32px)/1.05 var(--h);text-transform:uppercase;margin:12px 0 10px}
+.svc p{margin:0 0 14px}
+.svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{border:1px solid var(--line-b);padding:6px 10px;font-size:14px;color:var(--navy)}
+.svc .btn{margin-top:20px;min-height:42px;padding:10px 18px;font-size:15px}
 
-/* сетки и карточки */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-n);border:1px solid var(--line-n)}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-n);border:1px solid var(--line-n)}
-.card{background:var(--navy);padding:30px}
-.card h3{font-size:20px;margin:16px 0 8px}
-.card p{margin:0;color:var(--cap-n);font-size:15.5px}
-.ico{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--bone)}
-.ico svg{width:22px;height:22px;stroke:var(--bone);fill:none;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
-.big{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--bone);color:var(--navy)}
-.big h3{font:800 28px/1.05 var(--h);text-transform:uppercase}
-.big p{color:var(--black)}
-.big .ico{border-color:var(--navy)}.big .ico svg{stroke:var(--navy)}
-.bubble{background:var(--navy);color:var(--bone);padding:18px;font-size:14.5px;clip-path:var(--cut)}
-.bubble p{color:var(--bone);margin:0 0 10px}
-.bubble p:last-child{margin:0}
-.bubble .b{color:var(--white);font-weight:600}
-
-/* три приложения */
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.app{border-top:3px solid var(--navy);padding-top:20px}
-.app h3{font:800 24px/1.05 var(--h);text-transform:uppercase}
-.app p{margin:8px 0 0;color:var(--cap-b)!important}
-.app ul,.plan ul{list-style:none;margin:16px 0 0;padding:0}
-.app li,.plan li{padding:9px 0 9px 22px;position:relative;border-top:1px solid var(--line-b);font-size:15.5px}
-.app li::before,.plan li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:2px;background:currentColor}
-
-/* тарифы */
-.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.plan{display:flex;flex-direction:column;background:var(--white);padding:30px;clip-path:var(--cut)}
-.plan.top{background:var(--navy);color:var(--bone)}
-.plan.top li,.plan.top p{color:var(--bone)}
-.plan.top li{border-color:var(--line-n)}
-.plan.top .lbl{color:var(--cap-n)}
-.plan h3{font:800 26px/1 var(--h);text-transform:uppercase;margin-top:10px}
-.price{font:800 40px/1 var(--h);margin:18px 0 6px}
-.price small{font:500 14px var(--m);letter-spacing:1px}
-.plan .desc{margin:0;font-size:15px}
-.plan ul{flex:1;margin-bottom:26px}
-.plan .btn{width:100%}
-.plan.top .btn-a{background:var(--bone);color:var(--navy)}
-.note{display:flex;gap:10px 32px;flex-wrap:wrap;margin-top:24px;font:500 13.5px/1.5 var(--m);letter-spacing:.5px;color:var(--cap-b)}
-
-/* гарантия */
-.guar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:56px;padding-top:32px;border-top:1.5px solid var(--navy)}
-.guar .n{font:800 96px/.85 var(--h)}
-.guar h3{font-size:22px}
-.guar p{margin:6px 0 0}
-
-/* кейсы */
-.work .card{display:flex;flex-direction:column}
-.work .card h3{font:800 26px/1.05 var(--h);text-transform:uppercase;margin:14px 0 10px}
-.work .card a{margin-top:auto;padding-top:18px;font:500 14px var(--m);letter-spacing:1px}
-
-/* шаги на шкале */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;padding-top:34px}
-.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-top:2px solid var(--white);background:repeating-linear-gradient(90deg,var(--white) 0 2px,transparent 2px 25%)}
+/* этапы на шкале */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;padding-top:34px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-top:2px solid var(--white);background:repeating-linear-gradient(90deg,var(--white) 0 2px,transparent 2px 20%)}
 .step h3{font:800 22px/1.05 var(--h);text-transform:uppercase;margin:10px 0 8px}
 .step p{margin:0;color:var(--cap-n);font-size:15.5px}
 
-/* вопросы */
-.faq{max-width:880px}
-details{border-top:1px solid var(--line-n)}
-details:last-child{border-bottom:1px solid var(--line-n)}
-summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:800 24px/1 var(--h);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 22px;color:var(--cap-n);max-width:720px}
-
 /* заявка */
-.cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
-.cta .contacts{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.cta h2.tt{font-size:clamp(40px,6vw,76px)}
+.cta .contacts{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cta .contacts>span{font:500 14px var(--m);letter-spacing:.5px;color:var(--cap-n)}
 .cta .contacts>span a{color:var(--bone)}
 form.lf{background:var(--bone);color:var(--navy);padding:28px;display:grid;gap:14px;clip-path:var(--cut)}
 form.lf label{display:block}
 form.lf input,form.lf select,form.lf textarea{width:100%;font:16px var(--t);color:var(--black);padding:12px 14px;border:0;border-bottom:1.5px solid var(--navy);background:var(--white);margin-top:6px;border-radius:0}
 form.lf textarea{min-height:88px;resize:vertical}
+form.lf .btn-a{background:var(--navy);color:var(--bone)}
+form.lf .btn-a:hover{background:var(--black)}
 form.lf small{color:var(--cap-b);font-size:13px}
 form.lf small a{color:var(--navy)}
+.lf .ok{text-align:center;padding:24px 0}
+.lf .ok b{display:block;font:800 30px/1.1 var(--h);text-transform:uppercase;margin-bottom:8px}
 
-/* реквизиты */
+/* окно заявки */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,12,30,.72)}
+.modal.on{display:flex}
+.modal .box{width:100%;max-width:480px;max-height:100%;overflow:auto;position:relative}
+.modal .x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;background:none;border:0;font:600 24px var(--t);color:var(--navy);cursor:pointer}
+.modal h3{font:800 28px/1.05 var(--h);text-transform:uppercase;margin:0 40px 6px 0}
+
 .req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .req dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 16px;background:var(--white);padding:24px 28px}
 .req dt,.req dd{padding:10px 0;border-top:1px solid var(--line-b)}
@@ -220,51 +184,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 .foot nav{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:15px}
 .foot nav a{text-decoration:none}
 .foot nav a:hover{text-decoration:underline}
-
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;background:var(--bone);color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);display:grid;place-items:center;clip-path:var(--cut)}
-
-/* интерактивный журнал */
-.kpi strong{transition:color .3s}
-.slot{width:100%;background:none;border:0;border-top:1px solid var(--line-b);text-align:left;font:inherit;cursor:pointer}
-.slot:hover{background:rgba(14,30,74,.05)}
-.slot.flash{animation:fl 1.6s ease}
-@keyframes fl{0%,40%{background:rgba(14,30,74,.14)}100%{background:none}}
-.card-c{padding:6px 0 2px;color:var(--black)}
-.card-c h4{font:800 24px/1.1 var(--h);text-transform:uppercase;color:var(--navy);margin:6px 0 12px}
-.card-c dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 16px;font-size:15px}
-.card-c dt{font:500 11.5px/1.8 var(--m);letter-spacing:1.5px;text-transform:uppercase;color:var(--cap-b)}
-.card-c dd{margin:0}
-.card-c .row{display:flex;gap:10px;flex-wrap:wrap}
-.card-c .btn{min-height:42px;padding:10px 16px;font-size:14.5px}
-.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.qs button{background:none;border:1px solid var(--bone);color:var(--bone);font:500 13px var(--t);padding:8px 10px;min-height:36px;cursor:pointer}
-.qs button:hover{background:rgba(241,234,218,.1)}
-.qs button:disabled{opacity:.4;cursor:default}
-.chat .typing{opacity:.6}
-.demo-note{margin:14px 0 0;font:500 12px var(--m);letter-spacing:1px;color:var(--cap-n)}
-@media (prefers-reduced-motion:reduce){.slot.flash{animation:none}}
-
-/* кейсы */
-.cases{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
-.clist{display:grid;gap:8px}
-.clist button{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line-n);color:var(--bone);padding:16px 18px;cursor:pointer;font:inherit}
-.clist button:hover{border-color:var(--bone)}
-.clist button[aria-selected=true]{background:var(--bone);color:var(--navy);border-color:var(--bone)}
-.clist button[aria-selected=true] .lbl{color:var(--cap-b)}
-.clist b{display:block;font:800 21px/1.1 var(--h);text-transform:uppercase;margin:6px 0 6px}
-.clist small{display:block;font-size:14px;opacity:.85}
-.clist .st{display:inline-block;margin-top:10px;font:500 11px/1 var(--m);letter-spacing:1px;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor}
-.viewer{background:var(--black);border:1px solid var(--line-n)}
-.vbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
-.vbar i{width:9px;height:9px;background:rgba(255,255,255,.25);display:block}
-.vbar span{margin-left:10px;font:500 12.5px var(--m);color:#bbb;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vbar a{font:500 12px var(--m);letter-spacing:1px;color:var(--bone);white-space:nowrap}
-.nb{width:44px;height:44px;background:none;border:1px solid var(--bone);color:var(--bone);font:600 18px var(--t);cursor:pointer;flex:none}
-.nb:hover{background:rgba(241,234,218,.1)}
-.nb:disabled{opacity:.3;cursor:default}
-@media (max-width:860px){.screen{height:520px}.cases{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(3,minmax(0,1fr))}.clist small{display:none}}
-@media (max-width:680px){.dev{display:none}.vbar a{margin-left:auto}}
-@media (max-width:520px){.clist{grid-template-columns:minmax(0,1fr)}.clist button{padding:12px 14px}.clist b{font-size:18px}}
 
 .dev{display:flex;gap:2px;margin-left:auto}
 .dev button{background:none;border:1px solid rgba(255,255,255,.25);color:#bbb;font:500 11.5px var(--m);letter-spacing:1px;padding:6px 9px;min-height:32px;cursor:pointer}
@@ -417,18 +337,16 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 .gm-live a{color:#0f1726}
 @container (max-width:560px){.gm-g{grid-template-columns:minmax(0,1fr)}.gm-hero h3{font-size:26px}.gm-logo span{display:none}}
 
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media (max-width:1040px){
-  .hero-grid,.cta{grid-template-columns:minmax(0,1fr)}
-  .mock{max-width:560px}
-  .g3,.apps,.pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .g4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-top,.cta,.case{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps::before{display:none}
-  .chat{margin-left:auto;margin-right:-8px}
-  .menu{gap:18px}
 }
 @media (max-width:860px){
   .menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 22px;border-bottom:1px solid var(--line-n)}
@@ -436,24 +354,22 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
   .menu a{padding:14px 0;border-bottom:1px solid var(--line-n)}
   .menu .btn{margin-top:14px;border:0}
   .burger{display:block}
+  .screen{height:520px}
 }
 @media (max-width:680px){
   body{font-size:16px}
-  section{padding:68px 0}
+  section{padding:72px 0}
   .wrap{padding:0 18px}
-  .hero{padding:36px 0 64px}
+  .hero{padding-top:28px}
   .hero .mark{--s:.8}
-  .g3,.g4,.apps,.pricing,.steps,.req{grid-template-columns:minmax(0,1fr)}
-  .big{grid-column:auto;grid-template-columns:minmax(0,1fr)}
-  .trust{grid-template-columns:minmax(0,1fr);gap:14px}
-  .guar{grid-template-columns:minmax(0,1fr);gap:16px}
-  .chat{width:auto;margin:12px 0 0}
-  .slot{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
-  .tag{font-size:10px;padding:5px 6px;letter-spacing:.5px}
+  .svc,.steps,.req{grid-template-columns:minmax(0,1fr)}
+  .svc>div{padding:24px}
+  .shot{width:260px}
   .req dl{grid-template-columns:minmax(0,1fr);padding:18px 20px}
   .req dd{border-top:0;padding-top:0}
-  .card,.plan{padding:24px}
   .langs button{padding:10px 5px}
+  .dev{display:none}.vbar a{margin-left:auto}
+  .ctr .n{font-size:30px}
 }
 </style>
 </head>
@@ -463,12 +379,11 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
   <div class="wrap nav">
     <a class="bas" href="#top" aria-label="AI BASTAU"><i></i><span>BAS</span></a>
     <nav class="menu" id="menu">
-      <a href="#platform" data-i="nav1">Платформа</a>
-      <a href="#services" data-i="nav3">Разработка</a>
-      <a href="#work" data-i="nav4">Кейсы</a>
-      <a href="#faq" data-i="nav5">Вопросы</a>
-      <a href="/app/" data-i="nav6">Войти</a>
-      <a class="btn btn-a" href="#contact" data-i="nav7">Оставить заявку</a>
+      <a href="#work" data-i="nav1">Работы</a>
+      <a href="#services" data-i="nav2">Услуги</a>
+      <a href="#process" data-i="nav3">Как работаем</a>
+      <a href="#contact" data-i="nav4">Контакты</a>
+      <button type="button" class="btn btn-a" data-open-form data-i="nav5">Обсудить проект</button>
     </nav>
     <div class="right">
       <div class="langs" role="group" aria-label="Язык / Тіл / Language">
@@ -484,200 +399,78 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 <main id="top">
 
 <div class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-top">
     <div class="reveal">
-      <span class="lbl" data-i="h_lbl">CRM для бизнеса по записи · Атырау, Казахстан</span>
+      <span class="lbl" data-i="h_lbl">Студия разработки · Атырау, Казахстан</span>
       <div><span class="mark" aria-label="AI BASTAU, № 000 · 2027"><span class="bar"></span><span class="ai">AI</span><span class="word">BASTAU</span><span class="scale"></span><span class="foot"><span>0</span><span>№ 000 · 2027</span></span></span></div>
-      <h1 class="tt" data-i="h_t">Записи, клиенты, деньги</h1>
-      <p class="sub" data-i="h_sub">Всё о вашем бизнесе в одном приложении.</p>
-      <p class="lead" data-i="h_lead">AI BASTAU — CRM-платформа для салонов, клиник и сервисного бизнеса. Онлайн-запись, ИИ-администратор 24/7, предоплата, напоминания и карты лояльности в Apple и Google Wallet. Подключим и перенесём вашу базу сами.</p>
+      <h1 class="tt" data-i="h_t">Сайты, учёт, приложения</h1>
+      <p class="sub" data-i="h_sub">Делаем для бизнеса сайты, системы учёта и приложения. Каждому — свой дизайн и свои функции.</p>
       <div class="actions">
-        <a class="btn btn-a" href="#contact" data-i="h_b1">Получить демо</a>
-        <a class="btn btn-o" href="#platform" data-i="h_b2">Что умеет платформа</a>
-      </div>
-      <div class="trust">
-        <div><b>24/7</b><span data-i="tr1">ИИ отвечает клиентам</span></div>
-        <div><b data-i="tr2b">Под вас</b><span data-i="tr2">свой дизайн для каждого клиента</span></div>
-        <div><b>RU · KZ · EN</b><span data-i="tr3">языки интерфейса</span></div>
+        <button type="button" class="btn btn-a" data-open-form data-i="h_b1">Обсудить проект</button>
+        <a class="btn btn-o" href="#work" data-i="h_b2">Смотреть работы</a>
       </div>
     </div>
-
-    <div class="mock reveal" id="demo">
-      <div class="panel">
-        <div class="top"><span class="lbl" data-i="m_t">Сегодня · Массажный салон</span><span class="lbl" data-i="m_try">Нажмите на запись</span></div>
-        <div class="kpis" id="kpis"></div>
-        <div id="jr" aria-live="polite"></div>
-      </div>
-      <div class="chat">
-        <span class="lbl" data-i="c_t">ИИ-администратор · WhatsApp</span>
-        <div id="msgs" aria-live="polite"></div>
-        <div class="qs" id="qs"></div>
-      </div>
-      <p class="demo-note" data-i="m_note">Демо: данные условные, можно нажимать.</p>
+    <div class="facts reveal">
+      <div><span data-i="fc1">Проекты на сайте</span><b data-i="fc1b">3 живых демо</b></div>
+      <div><span data-i="fc2">Языки сайтов</span><b>RU · KZ · EN</b></div>
+      <div><span data-i="fc3">Где мы</span><b data-i="fc3b">Атырау</b></div>
     </div>
+  </div>
+  <div class="reel" aria-label="Экраны наших проектов">
+    <div class="reel-track" id="reel"></div>
   </div>
 </div>
 
-<section style="padding:56px 0">
-  <div class="wrap reveal">
-    <span class="lbl" data-i="n_t">Подходит любому бизнесу, который работает по записи</span>
-    <div class="niches">
-      <span data-i="n1">Массажные салоны</span><span data-i="n2">Салоны красоты</span><span data-i="n3">Лазерная эпиляция</span><span data-i="n4">Клиники и стоматологии</span><span data-i="n5">Фитнес и студии</span><span data-i="n6">Автосервисы</span><span data-i="n7">Учебные центры</span><span data-i="n8">Подарочные сертификаты</span><span data-i="n9">Рестораны</span><span data-i="n10">Магазины</span>
-    </div>
-  </div>
-</section>
-
-<section id="work" class="work">
+<section id="work">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="w_l">Кейсы</span>
-      <h2 class="tt" data-i="w_t">Делаем под каждого</h2>
-      <p class="sub" data-i="w_s">У каждого клиента свой дизайн и свои функции.</p>
-      <p class="lead" data-i="w_lead">Выберите проект и попробуйте его сами: это рабочие копии того, что мы сделали для бизнеса.</p>
+    <div class="work-top reveal">
+      <div class="head" style="margin:0">
+        <span class="lbl" data-i="w_l">Работы</span>
+        <h2 class="tt" data-i="w_t">Попробуйте сами</h2>
+        <p class="lead" data-i="w_lead">Это рабочие копии проектов, которые мы сделали. Нажимайте кнопки, как будто вы их клиент. Данные условные.</p>
+      </div>
+      <div class="ctr"><span class="n" id="cnum">01 <small>/ 03</small></span><button type="button" class="nb" id="cprev" aria-label="Предыдущий проект">←</button><button type="button" class="nb" id="cnext" aria-label="Следующий проект">→</button></div>
     </div>
-    <div class="cases reveal">
-      <div class="clist" id="clist" role="tablist"></div>
+    <div class="tabs reveal" id="ctabs" role="tablist"></div>
+    <div class="case reveal">
+      <div class="case-info" id="cinfo"></div>
       <div class="viewer">
         <div class="vbar"><i></i><i></i><i></i><span id="vurl"></span><span class="dev" role="group" aria-label="Устройство"><button type="button" data-dev="pc" aria-pressed="true" data-i="dev_pc">Компьютер</button><button type="button" data-dev="ph" aria-pressed="false" data-i="dev_ph">Телефон</button></span><a id="vlink" target="_blank" rel="noopener"></a></div>
         <div class="stage" id="stage"><div class="screen" id="screen"></div></div>
         <p class="vhint" data-i="w_hint">Это рабочая копия проекта: нажимайте кнопки. Данные условные.</p>
       </div>
     </div>
-    <p class="lead reveal" style="margin-top:22px" data-i="w_pilot">Ещё в работе: пилот на платформе AI BASTAU в массажном салоне — онлайн-запись, предоплата 30% и ИИ-администратор.</p>
   </div>
 </section>
 
-<section id="platform">
+<section id="services" class="paper">
   <div class="wrap">
     <div class="head reveal">
-      <span class="lbl" data-i="p_l">Платформа</span>
-      <h2 class="tt" data-i="p_t">Всё в одном месте</h2>
-      <p class="sub" data-i="p_s">Всё, что нужно владельцу, администратору и мастеру.</p>
-      <p class="lead" data-i="p_lead">Включайте только нужные модули. Платформа растёт вместе с вашим бизнесом.</p>
+      <span class="lbl" data-i="s_l">Услуги</span>
+      <h2 class="tt" data-i="s_t">Что мы делаем</h2>
+      <p class="lead" data-i="s_lead">Берёмся за задачу целиком: от первого разговора до запуска и поддержки. Цену называем после разбора задачи.</p>
     </div>
-    <div class="g3">
-      <div class="card big reveal">
-        <div>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7v3l2 3H3l2-3v-3a7 7 0 0 1 7-7z"/><path d="M9 19a3 3 0 0 0 6 0"/></svg></div>
-          <h3 data-i="f1">ИИ-администратор 24/7</h3>
-          <p data-i="f1p">Отвечает клиентам в WhatsApp, Instagram и Telegram, подбирает свободное время и сам записывает в журнал. Даже ночью и в выходные.</p>
-        </div>
-        <div class="bubble">
-          <p data-i="b1">«Сколько стоит массаж спины?»</p>
-          <p class="b" data-i="b2">— 8 000 ₸ за 30 минут. Ближайшее окно сегодня в 17:00, записать?</p>
-          <p data-i="b3">«Да, на 17:00»</p>
-          <p class="b" data-i="b4">— Готово. Ссылка на предоплату отправлена.</p>
-        </div>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3 data-i="f2">Онлайн-запись</h3>
-        <p data-i="f2p">Страница записи для клиентов, журнал по мастерам и кабинетам, перенос записи в один клик.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13"/><path d="M2 10h20M6 15h4"/></svg></div>
-        <h3 data-i="f3">Предоплата при записи</h3>
-        <p data-i="f3p">Клиент вносит предоплату через Kaspi или карту. Меньше неявок и пустых окон.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <h3 data-i="f4">Напоминания и «пора снова»</h3>
-        <p data-i="f4p">Автоматические напоминания о визите и приглашения вернуться, когда подходит срок следующей процедуры.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18"/><circle cx="16" cy="14.5" r="2"/></svg></div>
-        <h3 data-i="f5">Карта в Apple и Google Wallet</h3>
-        <p data-i="f5p">Бонусы, абонементы и сертификаты прямо в телефоне клиента, без установки отдельного приложения.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
-        <h3 data-i="f6">Анкеты и медкарта</h3>
-        <p data-i="f6p">Онлайн-анкета с подписью до визита, история процедур и противопоказания в карточке клиента.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div>
-        <h3 data-i="f7">Отчёт владельцу каждый день</h3>
-        <p data-i="f7p">Выручка, загрузка мастеров, новые и вернувшиеся клиенты. Короткая сводка приходит каждое утро.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/></svg></div>
-        <h3 data-i="f8">Роли и доступы</h3>
-        <p data-i="f8p">Владелец, администратор и мастер видят только своё. Вход по SMS, без паролей.</p>
-      </div>
+    <div class="svc reveal">
+      <div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
+      <div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
+      <div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
+      <div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="paper">
+<section id="process">
   <div class="wrap">
     <div class="head reveal">
-      <span class="lbl" data-i="a_l">Три интерфейса</span>
-      <h2 class="tt" data-i="a_t">Три приложения</h2>
-      <p class="sub" data-i="a_s">Один бизнес, три удобных интерфейса.</p>
-    </div>
-    <div class="apps">
-      <div class="app reveal">
-        <h3 data-i="a1">Веб-панель</h3>
-        <p data-i="a1p">Для администратора и владельца</p>
-        <ul><li data-i="a1a">Журнал записей и расписание</li><li data-i="a1b">Клиентская база и история</li><li data-i="a1c">Склад, кассы, отчёты</li><li data-i="a1d">Настройка модулей и цен</li></ul>
-      </div>
-      <div class="app reveal">
-        <h3 data-i="a2">Приложение владельца</h3>
-        <p data-i="a2p">Бизнес в кармане</p>
-        <ul><li data-i="a2a">Выручка и загрузка в реальном времени</li><li data-i="a2b">Уведомления о записях и оплатах</li><li data-i="a2c">Утренний отчёт</li><li data-i="a2d">Контроль сотрудников</li></ul>
-      </div>
-      <div class="app reveal">
-        <h3 data-i="a3">Приложение клиента</h3>
-        <p data-i="a3p">Запись в два касания</p>
-        <ul><li data-i="a3a">Выбор услуги, мастера и времени</li><li data-i="a3b">Предоплата и чеки</li><li data-i="a3c">Бонусы и абонементы</li><li data-i="a3d">Брендирование под ваш бизнес</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="s_l">Разработка</span>
-      <h2 class="tt" data-i="s_t">Своё решение</h2>
-      <p class="sub" data-i="s_s">Нужно своё решение? Сделаем.</p>
-      <p class="lead" data-i="s_lead">Кроме платформы, разрабатываем сайты, мобильные приложения и ботов под задачи конкретного бизнеса.</p>
-    </div>
-    <div class="g4">
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Лендинги и сайты компаний с формами заявок, аналитикой и SEO.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20"/><path d="M11 18h2"/></svg></div><h3 data-i="sv2">Мобильные приложения</h3><p data-i="sv2p">iOS и Android: каталог, запись, бонусы, push-уведомления.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12"/><path d="M12 7V4M9 13h.01M15 13h.01"/></svg></div><h3 data-i="sv3">Чат-боты</h3><p data-i="sv3p">Боты для WhatsApp, Telegram и Instagram с ИИ и записью.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><h3 data-i="sv4">Интеграции</h3><p data-i="sv4p">Kaspi, 1С, WhatsApp Business API, Google и Яндекс.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="st_l">Как подключиться</span>
-      <h2 class="tt" data-i="st_t">От заявки до записей</h2>
-      <p class="sub" data-i="st_s">Первые записи — через несколько дней после заявки.</p>
+      <span class="lbl" data-i="p_l">Как работаем</span>
+      <h2 class="tt" data-i="p_t">От заявки до запуска</h2>
     </div>
     <div class="steps reveal">
-      <div class="step"><span class="lbl" data-i="st1l">Шаг 1</span><h3 data-i="st1">Демо</h3><p data-i="st1p">Показываем платформу на примере вашей ниши, отвечаем на вопросы.</p></div>
-      <div class="step"><span class="lbl" data-i="st2l">Шаг 2</span><h3 data-i="st2">Настройка</h3><p data-i="st2p">Заводим услуги, мастеров, цены и график. Переносим вашу базу клиентов.</p></div>
-      <div class="step"><span class="lbl" data-i="st3l">Шаг 3</span><h3 data-i="st3">Обучение</h3><p data-i="st3p">Учим администратора и мастеров. Подключаем WhatsApp и оплату.</p></div>
-      <div class="step"><span class="lbl" data-i="st4l">Шаг 4</span><h3 data-i="st4">Поддержка</h3><p data-i="st4p">Остаёмся на связи, обновляем платформу и добавляем модули.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="q_l">Вопросы</span>
-      <h2 class="tt" data-i="q_t">Частые вопросы</h2>
-    </div>
-    <div class="faq reveal">
-      <details><summary data-i="q1">Сколько времени занимает подключение?</summary><p data-i="q1a">Обычно от 2 до 5 рабочих дней: настройка услуг и сотрудников, перенос базы, обучение команды.</p></details>
-      <details><summary data-i="q2">Можно перенести базу из другой CRM?</summary><p data-i="q2a">Да. Переносим клиентов, историю визитов и абонементы из Excel, YCLIENTS, Altegio и других систем. Это входит в подключение.</p></details>
-      <details><summary data-i="q5">Где хранятся данные клиентов?</summary><p data-i="q5a">На защищённых облачных серверах с резервным копированием. Доступ разграничен по ролям, каждый сотрудник видит только своё.</p></details>
+      <div class="step"><span class="lbl" data-i="p1l">Шаг 1</span><h3 data-i="p1">Заявка</h3><p data-i="p1p">Пишете нам в WhatsApp или оставляете заявку на сайте.</p></div>
+      <div class="step"><span class="lbl" data-i="p2l">Шаг 2</span><h3 data-i="p2">Разбор</h3><p data-i="p2p">Разбираем ваш бизнес и задачу, называем срок и цену.</p></div>
+      <div class="step"><span class="lbl" data-i="p3l">Шаг 3</span><h3 data-i="p3">Дизайн</h3><p data-i="p3p">Показываем макет в вашем стиле и правим до вашего «да».</p></div>
+      <div class="step"><span class="lbl" data-i="p4l">Шаг 4</span><h3 data-i="p4">Разработка</h3><p data-i="p4p">Делаем и показываем по ходу работы, а не только в конце.</p></div>
+      <div class="step"><span class="lbl" data-i="p5l">Шаг 5</span><h3 data-i="p5">Запуск</h3><p data-i="p5p">Запускаем, учим ваших людей и остаёмся на связи.</p></div>
     </div>
   </div>
 </section>
@@ -686,23 +479,14 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
   <div class="wrap cta">
     <div class="reveal">
       <span class="lbl" data-i="k_l">Заявка</span>
-      <h2 class="tt" data-i="k_t">Покажем платформу</h2>
-      <p class="sub" data-i="k_s">На примере вашего бизнеса.</p>
-      <p class="lead" data-i="k_lead">Оставьте заявку, мы свяжемся в течение рабочего дня и проведём демо онлайн или у вас в офисе.</p>
+      <h2 class="tt" data-i="k_t">Обсудим ваш проект</h2>
+      <p class="sub" data-i="k_s">Расскажите, что нужно вашему бизнесу. Ответим в течение рабочего дня.</p>
       <div class="contacts">
-        <a class="btn btn-a" href="https://wa.me/77788257551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE%20AI%20BASTAU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="k_wa">Написать в WhatsApp</span></a>
+        <a class="btn btn-a" href="https://wa.me/77788257551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="k_wa">Написать в WhatsApp</span></a>
         <span>+7 778 825 75 51 · <a href="mailto:info@aibastau.kz">info@aibastau.kz</a></span>
       </div>
     </div>
-    <form class="lf reveal" id="leadForm">
-      <label><span class="lbl" data-i="fm1">Имя</span><input id="f-name" name="name" required autocomplete="name"></label>
-      <label><span class="lbl" data-i="fm2">Телефон или WhatsApp</span><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
-      <label><span class="lbl" data-i="fm3">Сфера бизнеса</span>
-        <select id="f-biz" name="biz"><option data-i="o1">Массажный салон</option><option data-i="o2">Салон красоты</option><option data-i="o3">Клиника</option><option data-i="o4">Фитнес / студия</option><option data-i="o5">Автосервис</option><option data-i="o6">Другое</option></select></label>
-      <label><span class="lbl" data-i="fm4">Комментарий</span><textarea id="f-msg" name="msg" data-ip="fm4p" placeholder="Что хотите автоматизировать?"></textarea></label>
-      <button class="btn btn-a" type="submit" data-i="fm5">Получить демо</button>
-      <small data-i="fm6">Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html">политикой конфиденциальности</a>.</small>
-    </form>
+    <div class="reveal" id="formHome"></div>
   </div>
 </section>
 
@@ -739,9 +523,26 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
       <span class="mark" aria-label="AI BASTAU"><span class="bar"></span><span class="ai">AI</span><span class="word">BASTAU</span><span class="scale"></span><span class="foot"><span>0</span><span>№ 000 · 2027</span></span></span>
       <div class="copy" data-i="ft_c">© 2026 ТОО «AiBastau» · Атырау, Казахстан</div>
     </div>
-    <nav><a href="#platform" data-i="ft1">Платформа</a><a href="#services" data-i="ft3">Разработка</a><a href="#company" data-i="ft4">Реквизиты</a><a href="/privacy.html" data-i="ft5">Политика конфиденциальности</a></nav>
+    <nav><a href="#work" data-i="ft1">Работы</a><a href="#services" data-i="ft2">Услуги</a><a href="#company" data-i="ft3">Реквизиты</a><a href="/privacy.html" data-i="ft4">Политика конфиденциальности</a></nav>
   </div>
 </footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box" id="formModal"></div>
+</div>
+
+<template id="formTpl">
+  <form class="lf">
+    <h3 class="mt" data-i="fm0">Обсудим проект</h3>
+    <label><span class="lbl" data-i="fm1">Имя</span><input name="name" required autocomplete="name"></label>
+    <label><span class="lbl" data-i="fm2">Телефон или WhatsApp</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+    <label><span class="lbl" data-i="fm3">Что нужно</span>
+      <select name="what"><option data-i="o1">Сайт</option><option data-i="o2">Система учёта или CRM</option><option data-i="o3">Мобильное приложение</option><option data-i="o4">Чат-бот</option><option data-i="o5">Пока не знаю, нужен совет</option></select></label>
+    <label><span class="lbl" data-i="fm4">Коротко о задаче</span><textarea name="msg" data-ip="fm4p" placeholder="Чем занимается бизнес и что хотите получить"></textarea></label>
+    <button class="btn btn-a" type="submit" data-i="fm5">Отправить заявку</button>
+    <small data-i="fm6">Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html">политикой конфиденциальности</a>.</small>
+  </form>
+</template>
 
 <a class="wa" href="https://wa.me/77788257551" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
@@ -749,104 +550,81 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 <script src="cases.js"></script>
 <script>
 {
+  const UI=window.UI||{ru:{}},U=k=>{const d=UI[window.__lang||'ru']||UI.ru;return d[k]??UI.ru[k]??k};
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+  /* формы: одна в разделе «Заявка», одна во всплывающем окне */
+  const tpl=document.getElementById('formTpl');
+  const homeF=document.getElementById('formHome'),modF=document.getElementById('formModal'),modal=document.getElementById('modal');
+  homeF.appendChild(tpl.content.cloneNode(true));
+  modF.innerHTML='<button type="button" class="x" aria-label="Закрыть">×</button>';modF.appendChild(tpl.content.cloneNode(true));
+  homeF.querySelector('.mt').remove();modF.querySelector('.mt').id='mTitle';
+  homeF.querySelectorAll('input,select,textarea').forEach(e=>e.id='h-'+e.name);modF.querySelectorAll('input,select,textarea').forEach(e=>e.id='m-'+e.name);
+  let lastFocus=null;
+  const openM=()=>{lastFocus=document.activeElement;modal.classList.add('on');document.body.style.overflow='hidden';modF.querySelector('input').focus()};
+  const closeM=()=>{modal.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-open-form]')){e.preventDefault();openM()}});
+  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))closeM()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeM()});
+  document.querySelectorAll('form.lf').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const body='Имя: '+f.name.value+'\nТелефон: '+f.phone.value+'\nНужно: '+f.what.value+'\n\n'+f.msg.value;
+    window.open('https://wa.me/77788257551?text='+encodeURIComponent('Заявка с сайта AI BASTAU\n'+body),'_blank','noopener');
+    f.insertAdjacentHTML('beforeend','<div class="ok"><b>'+esc(U('sent'))+'</b>'+esc(U('sent_p'))+'</div>');f.reset();
+    setTimeout(()=>{const o=f.querySelector('.ok');o&&o.remove()},6000);
+  }));
+
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>8),{passive:true});
   const b=document.getElementById('burger'),m=document.getElementById('menu');
   b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}));
-  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+  m.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
   document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
-  /* Языки: русский в HTML, казахский и английский в i18n.js (черновик перевода) */
+  /* лента экранов на первом экране */
+  const SHOTS=[['deva-1','devalaserstudio.kz',0],['sp-1','ServicePRO',1],['gem-1','geminicorp.kz',2],['deva-3','devalaserstudio.kz',0],['sp-2','ServicePRO',1],['gem-2','geminicorp.kz',2],['deva-2','devalaserstudio.kz',0],['gem-3','geminicorp.kz',2]];
+  const one=SHOTS.map(s=>`<a class="shot" href="#work" data-go="${s[2]}"><span class="sb"><i></i><i></i><i></i><span>${s[1]}</span></span><img src="img/cases/${s[0]}.webp" alt="${s[1]}" loading="lazy" width="1211" height="908"></a>`).join('');
+  const reel=document.getElementById('reel');reel.innerHTML=one+one.replace(/<a class="shot"/g,'<a class="shot" aria-hidden="true" tabindex="-1"');
+
+  /* работы: вкладки, счётчик, живые демо из cases.js */
+  const CASES=window.CASE_DEMOS||[],KEY=['deva','sp','gem'];
+  let ci=0;
+  const tabs=document.getElementById('ctabs'),info=document.getElementById('cinfo'),scr=document.getElementById('screen'),vu=document.getElementById('vurl'),vl=document.getElementById('vlink'),stage=document.getElementById('stage'),num=document.getElementById('cnum');
+  const pad=n=>String(n).padStart(2,'0');
+  const renderInfo=()=>{
+    const c=CASES[ci],k=KEY[ci];if(!c)return;
+    tabs.innerHTML=CASES.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span>${pad(i+1)}</span>${esc(x.name)}</button>`).join('');
+    num.innerHTML=`${pad(ci+1)} <small>/ ${pad(CASES.length)}</small>`;
+    info.innerHTML=`<span class="lbl">${U('cs_'+k+'_l')}</span><h3>${esc(c.name)}</h3><p>${U('cs_'+k+'_d')}</p><ul>${U('cs_'+k+'_t').split('|').map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.href?`<a class="btn btn-o" href="${c.href}" target="_blank" rel="noopener">${U('open')} →</a>`:''}`;
+    vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.hidden=!c.href;vl.href=c.href||'#';
+  };
+  const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();if(CASES[ci])CASES[ci].init(scr)};
+  tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]');if(x)openCase(+x.dataset.c)});
+  document.getElementById('cprev').addEventListener('click',()=>openCase(ci-1));
+  document.getElementById('cnext').addEventListener('click',()=>openCase(ci+1));
+  reel.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)openCase(+a.dataset.go)});
+  document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
+  openCase(0);
+
+  /* языки: русский в HTML, казахский и английский в i18n.js (черновик перевода) */
   const T=window.I18N||{},ru={},rup={};
   document.querySelectorAll('[data-i]').forEach(el=>ru[el.dataset.i]=el.innerHTML);
   document.querySelectorAll('[data-ip]').forEach(el=>rup[el.dataset.ip]=el.placeholder);
-  const meta={ru:{title:document.title,lang:'ru'},kk:{title:'AI BASTAU — бизнеске арналған CRM, онлайн-жазылу және қосымшалар',lang:'kk'},en:{title:'AI BASTAU — CRM, online booking and apps for business',lang:'en'}};
+  const meta={ru:{title:document.title},kk:{title:'AI BASTAU — бизнеске арналған сайттар, есеп жүйелері және қосымшалар'},en:{title:'AI BASTAU — websites, business systems and apps'}};
   const set=l=>{
     if(l!=='ru'&&!T[l])l='ru';
     const d=l==='ru'?ru:T[l];
     document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v!=null)el.innerHTML=v});
-    document.querySelectorAll('[data-ip]').forEach(el=>{const k=el.dataset.ip,v=l==='ru'?rup[k]:T[l][k];if(v!=null)el.placeholder=v});
-    document.documentElement.lang=meta[l].lang;document.title=meta[l].title;
+    document.querySelectorAll('[data-ip]').forEach(el=>{const v=l==='ru'?rup[el.dataset.ip]:T[l][el.dataset.ip];if(v!=null)el.placeholder=v});
+    document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;
-    window.__rerender&&window.__rerender();
+    window.__lang=l;renderInfo();
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}
   if(start!=='ru')set(start);
-
-
-  /* Демо: журнал записей и чат с ИИ-администратором */
-  const UI=window.UI||{ru:{}},U=k=>{const d=UI[window.__lang||'ru']||UI.ru;return d[k]??UI.ru[k]??k};
-  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₸';
-  const slots=[
-    {id:1,t:'10:00',n:'Айгерим К.',svc:'s1',min:60,price:12000,st:'pre',vis:5},
-    {id:2,t:'11:30',n:'Дмитрий С.',svc:'s2',min:90,price:18000,st:'ai',vis:1},
-    {id:3,t:'13:00',n:'Мадина Т.',svc:'s3',min:45,price:10000,st:'new',vis:0},
-    {id:4,t:'15:00',n:'Ерлан Б.',svc:'s4',min:30,price:8000,st:'pre',vis:3}
-  ];
-  let openId=null,flashId=null,booked=false,busy=false;
-  const msgs=[];
-  const jr=document.getElementById('jr'),kp=document.getElementById('kpis'),mb=document.getElementById('msgs'),qs=document.getElementById('qs');
-  const renderJr=()=>{
-    const rev=slots.reduce((a,x)=>a+(x.st==='paid'?x.price:x.st==='pre'?x.price*.3:0),0);
-    kp.innerHTML=`<div class="kpi"><small class="lbl">${U('k1')}</small><strong>${slots.length}</strong></div><div class="kpi"><small class="lbl">${U('k2')}</small><strong>${money(rev)}</strong></div><div class="kpi"><small class="lbl">${U('k3')}</small><strong>${Math.min(100,46+slots.length*9)}%</strong></div>`;
-    const o=slots.find(x=>x.id===openId);
-    if(o){
-      jr.innerHTML=`<div class="card-c"><span class="lbl">${U('card')} · ${o.t}</span><h4>${esc(o.n)}</h4><dl>
-        <dt>${U('svc')}</dt><dd>${U(o.svc)} · ${o.min} ${U('min')}</dd>
-        <dt>${U('price')}</dt><dd>${money(o.price)}</dd>
-        <dt>${U('visits')}</dt><dd>${o.vis?o.vis:U('first')}</dd>
-        <dt>${U('status')}</dt><dd>${U('st_'+o.st)}</dd></dl>
-        <div class="row">${o.st!=='paid'?`<button type="button" class="btn btn-a" style="background:var(--navy);color:var(--bone)" data-pay="${o.id}">${U('pay')}</button>`:''}<button type="button" class="btn btn-o" style="color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)" data-back="1">${U('back')}</button></div></div>`;
-    }else{
-      jr.innerHTML=slots.map(x=>`<button type="button" class="slot${x.id===flashId?' flash':''}" data-open="${x.id}"><time>${x.t}</time><div><b>${esc(x.n)}</b><span>${U(x.svc)} · ${x.min} ${U('min')}</span></div><span class="tag${x.st==='pre'||x.st==='paid'?' f':''}">${U('tg_'+x.st)}</span></button>`).join('');
-    }
-  };
-  jr.addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.open){openId=+b.dataset.open;flashId=null}
-    else if(b.dataset.pay){const o=slots.find(x=>x.id===+b.dataset.pay);if(o)o.st='paid'}
-    else if(b.dataset.back){openId=null}
-    renderJr();
-  });
-  const QS=['q_time','q_price','q_where'];
-  const renderChat=()=>{
-    mb.innerHTML=msgs.slice(-4).map(m=>`<p class="${m.b?'me':''}${m.ty?' typing':''}">${m.ty?'…':U(m.k)}</p>`).join('');
-    qs.innerHTML=QS.map(k=>`<button type="button" data-q="${k}"${busy?' disabled':''}>${U(k)}</button>`).join('');
-  };
-  qs.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-q]');if(!b||busy)return;
-    const q=b.dataset.q;busy=true;msgs.push({k:q},{b:1,ty:1});renderChat();
-    setTimeout(()=>{
-      msgs.pop();
-      let a=q==='q_price'?'a_price':q==='q_where'?'a_where':booked?'a_time2':'a_time';
-      if(q==='q_time'&&!booked){booked=true;slots.push({id:5,t:'17:00',n:'Алия Н.',svc:'s4',min:30,price:8000,st:'ai',vis:0});slots.sort((x,y)=>x.t.localeCompare(y.t));flashId=5;openId=null;renderJr()}
-      msgs.push({b:1,k:a});busy=false;renderChat();
-    },900);
-  });
-
-  /* Кейсы: живые демо из cases.js */
-  const CASES=window.CASE_DEMOS||[],CL=[['cs_deva_l','cs_deva_d'],['cs_sp_l','cs_sp_d'],['cs_gem_l','cs_gem_d']];
-  let ci=0;
-  const cl=document.getElementById('clist'),scr=document.getElementById('screen'),vu=document.getElementById('vurl'),vl=document.getElementById('vlink'),stage=document.getElementById('stage');
-  const renderList=()=>{cl.innerHTML=CASES.map((c,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span class="lbl">${U(CL[i][0])}</span><b>${esc(c.name)}</b><small>${U(CL[i][1])}</small></button>`).join('');vl.textContent=CASES[ci]&&CASES[ci].href?U('open')+' →':'';vl.hidden=!(CASES[ci]&&CASES[ci].href);if(CASES[ci]){vl.href=CASES[ci].href||'#';vu.textContent=CASES[ci].url}};
-  const openCase=i=>{ci=i;renderList();if(CASES[i])CASES[i].init(scr)};
-  cl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)openCase(+b.dataset.c)});
-  document.querySelectorAll('[data-dev]').forEach(b=>b.addEventListener('click',()=>{stage.classList.toggle('phone',b.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-  openCase(0);
-  const renderCases=()=>renderList();
-  window.__rerender=()=>{renderJr();renderChat();renderCases(true)};
-  window.__rerender();
-
-  document.getElementById('leadForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const f=e.target,body='Имя: '+f.name.value+'\nТелефон: '+f.phone.value+'\nСфера: '+f.biz.value+'\n\n'+f.msg.value;
-    window.open('https://wa.me/77788257551?text='+encodeURIComponent('Заявка с сайта AI BASTAU\n'+body),'_blank','noopener');
-  });
 }
 </script>
 </body>
