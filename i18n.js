@@ -142,8 +142,11 @@ kk: {
   ft5:'Құпиялылық саясаты',
   m_try:'Жазылуды басыңыз',
   m_note:'Демо: деректер шартты, басуға болады.',
-  w_lead:'Жобаны таңдап, экрандарды парақтаңыз: біз бизнеске жасаған жұмыстар осылай көрінеді.',
-  w_pilot:'Тағы жұмыста: массаж салонындағы AI BASTAU платформасының пилоты — онлайн-жазылу, 30% алдын ала төлем және ЖИ-әкімші.'
+  w_lead:'Жобаны таңдап, өзіңіз байқап көріңіз: бұл біз бизнеске жасаған жұмыстардың жұмыс көшірмелері.',
+  w_pilot:'Тағы жұмыста: массаж салонындағы AI BASTAU платформасының пилоты — онлайн-жазылу, 30% алдын ала төлем және ЖИ-әкімші.',
+  dev_pc:'Компьютер',
+  dev_ph:'Телефон',
+  w_hint:'Бұл жобаның жұмыс көшірмесі: батырмаларды басыңыз. Деректер шартты.'
 },
 en: {
   nav1:'Platform',
@@ -285,8 +288,11 @@ en: {
   ft5:'Privacy policy',
   m_try:'Tap a booking',
   m_note:'Demo: sample data, feel free to click.',
-  w_lead:'Pick a project and flip through the screens: this is what we have built for businesses.',
-  w_pilot:'Also in progress: an AI BASTAU platform pilot in a massage salon — online booking, 30% prepayment and the AI administrator.'
+  w_lead:'Pick a project and try it yourself: these are working copies of what we have built for businesses.',
+  w_pilot:'Also in progress: an AI BASTAU platform pilot in a massage salon — online booking, 30% prepayment and the AI administrator.',
+  dev_pc:'Desktop',
+  dev_ph:'Phone',
+  w_hint:'This is a working copy of the project: press the buttons. Sample data.'
 }
 };
 
