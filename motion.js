@@ -213,6 +213,72 @@
     gsap.ticker.add(function () { var tgt = 1 + boost; rv += (tgt - rv) * 0.08; boost *= 0.92; try { ra.playbackRate = rv; } catch (e) {} });
   }
 
+  /* бегущие строки тоже ускоряются от прокрутки */
+  gsap.ticker.add(function () {
+    [].forEach.call(document.querySelectorAll('.mq-track'), function (t) {
+      var a = t.getAnimations ? t.getAnimations()[0] : null; if (a) try { a.playbackRate = rv; } catch (e) {}
+    });
+  });
+
+  /* ---------- живой фон первого экрана ---------- */
+  var cv = document.getElementById('blobs');
+  if (cv && cv.getContext) {
+    var cx = cv.getContext('2d'), heroEl = document.querySelector('.hero'), vis = true, W = 0, H = 0;
+    var mx = 0.7, my = 0.35, fx = 0.7, fy = 0.35;
+    var B = [
+      { c: '95,212,200', a: 0.55, r: 0.42, x: 0.78, y: 0.28, sx: 0.00021, sy: 0.00017, ax: 0.12, ay: 0.12 },
+      { c: '14,159,154', a: 0.30, r: 0.36, x: 0.62, y: 0.62, sx: 0.00015, sy: 0.00023, ax: 0.16, ay: 0.10 },
+      { c: '236,208,160', a: 0.65, r: 0.46, x: 0.25, y: 0.75, sx: 0.00012, sy: 0.00019, ax: 0.14, ay: 0.08 },
+      { c: '167,232,237', a: 0.50, r: 0.32, x: 0.95, y: 0.80, sx: 0.00025, sy: 0.00013, ax: 0.08, ay: 0.14 }
+    ];
+    var size = function () { var r = heroEl.getBoundingClientRect(); W = cv.width = Math.max(1, Math.round(r.width / 4)); H = cv.height = Math.max(1, Math.round(r.height / 4)); };
+    size(); addEventListener('resize', size);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(heroEl);
+    heroEl.addEventListener('pointermove', function (e) { var r = heroEl.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; });
+    var draw = function (t) {
+      if (!vis) return;
+      fx += (mx - fx) * 0.04; fy += (my - fy) * 0.04;
+      cx.clearRect(0, 0, W, H);
+      var m = Math.max(W, H);
+      B.forEach(function (b, i) {
+        var x = (b.x + Math.sin(t * b.sx * 1000 / 16 + i) * b.ax) * W, y = (b.y + Math.cos(t * b.sy * 1000 / 16 + i * 2) * b.ay) * H;
+        if (i === 0) { x = x * 0.5 + fx * W * 0.5; y = y * 0.5 + fy * H * 0.5; }
+        var g = cx.createRadialGradient(x, y, 0, x, y, b.r * m);
+        g.addColorStop(0, 'rgba(' + b.c + ',' + b.a + ')'); g.addColorStop(1, 'rgba(' + b.c + ',0)');
+        cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      });
+    };
+    gsap.ticker.add(function (time) { draw(time); });
+  }
+
+  /* ---------- свой курсор ---------- */
+  var cur = document.getElementById('cur'), curT = document.getElementById('curT');
+  if (cur && fine) {
+    html.classList.add('has-cur');
+    var qx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3.out' }), qy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3.out' });
+    addEventListener('pointermove', function (e) { qx(e.clientX); qy(e.clientY); }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target;
+      var off = t.closest('#screen, input, textarea, select, iframe, .modal');
+      var lab = !off && t.closest('.sc, .shot');
+      var big = !off && !lab && t.closest('a, button, .chip, [data-open-form]');
+      cur.classList.toggle('off', !!off);
+      cur.classList.toggle('lab', !!lab);
+      cur.classList.toggle('big', !!big);
+      if (lab) curT.textContent = U('cur');
+    });
+    document.addEventListener('pointerleave', function () { cur.classList.add('off'); });
+    document.addEventListener('pointerenter', function () { cur.classList.remove('off'); });
+    addEventListener('pointerdown', function () { gsap.to(cur, { scale: 0.8, duration: 0.15 }); });
+    addEventListener('pointerup', function () { gsap.to(cur, { scale: 1, duration: 0.4, ease: 'elastic.out(1,0.4)' }); });
+  }
+
+  /* ---------- конструктор: чипы выезжают по очереди ---------- */
+  var chips = document.getElementById('bChips');
+  if (chips) gsap.fromTo('#bChips .chip', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: chips, start: 'top 85%', once: true } });
+  var mapEl = document.getElementById('bMap');
+  if (mapEl) gsap.fromTo(mapEl, { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: mapEl, start: 'top 85%', once: true } });
+
   /* ---------- смена проекта в «Попробуйте сами» ---------- */
   document.addEventListener('aib:case', function () {
     gsap.fromTo('#screen', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' });

@@ -504,11 +504,61 @@ header.hide{transform:translateY(-100%)}
 }
 @media (min-width:901px){.js-motion #manifest{min-height:100vh;display:flex;align-items:center;padding:0}.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
 @media (prefers-reduced-motion:reduce){#pre{display:none}.mf .w{opacity:1}.rot{transform:none!important}}
+
+/* ===== Живой фон, конструктор, курсор, бегущие строки (22.12.2026) ===== */
+.hero{position:relative;isolation:isolate}
+.blobs{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:blur(60px) saturate(1.1);opacity:.9;pointer-events:none}
+/* бегущие строки */
+.mq{overflow:hidden;padding:34px 0;border-top:1px solid var(--line-n);border-bottom:1px solid var(--line-n);background:var(--navy)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq-t{flex:none;font:700 clamp(44px,7vw,104px)/1 var(--h);letter-spacing:-.04em;white-space:nowrap;padding-right:.35em;color:var(--bone)}
+.mq-t:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-r .mq-track{animation-direction:reverse}
+/* конструктор */
+#build{padding:120px 0}
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--t);color:var(--bone);background:#fff;border:1px solid var(--line-b);border-radius:999px;padding:11px 18px 11px 12px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.chip i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-b);display:grid;place-items:center;transition:.25s}
+.chip[aria-pressed=true]{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+.chip[aria-pressed=true] i{background:var(--mint);border-color:var(--mint)}
+.chip[aria-pressed=true] i::after{content:"";width:8px;height:4px;border:2px solid var(--teal-deep);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.chip:active{transform:scale(.96)}
+.map{position:relative;aspect-ratio:1/.86;background:#fff;border:1px solid var(--line-n);border-radius:26px;box-shadow:0 24px 60px rgba(19,35,43,.08);overflow:hidden;background-image:radial-gradient(rgba(19,35,43,.09) 1px,transparent 1px);background-size:22px 22px}
+.map-l{position:absolute;inset:0;width:100%;height:100%}
+.map-l line{stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;background:var(--teal-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;box-shadow:0 0 0 10px rgba(14,159,154,.12),0 0 0 22px rgba(14,159,154,.06);animation:corePulse 2.6s ease-in-out infinite}
+.core b{font:600 15px/1.2 var(--t);max-width:100px}
+.core span{font:500 30px/1.1 var(--m);color:var(--mint);margin-top:4px}
+@keyframes corePulse{50%{box-shadow:0 0 0 16px rgba(14,159,154,.10),0 0 0 34px rgba(14,159,154,.04)}}
+.node{position:absolute;transform:translate(-50%,-50%);z-index:3;background:#F7F3EC;border:1px solid var(--line-b);border-radius:999px;padding:8px 14px;font:500 13.5px/1.2 var(--t);white-space:nowrap;transition:left .7s var(--ease),top .7s var(--ease);animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+.bld-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;min-height:52px}
+.bld-foot .btn{margin-left:auto}
+.bld-foot .btn:disabled{opacity:.4;cursor:not-allowed}
+.bld-empty{margin:0;color:var(--cap-n);font-size:15px}
+/* свой курсор */
+.cur{position:fixed;left:0;top:0;z-index:10000;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--cyan);pointer-events:none;display:none;align-items:center;justify-content:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,opacity .3s;mix-blend-mode:multiply}
+.cur span{font:600 13px var(--t);color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.has-cur .cur{display:flex}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(14,159,154,.25)}
+.cur.lab{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--cyan);mix-blend-mode:normal}
+.cur.lab span{opacity:1}
+.cur.off{opacity:0}
+.has-cur,.has-cur a,.has-cur button,.has-cur .chip,.has-cur .sc{cursor:none}
+.has-cur #screen,.has-cur #screen *,.has-cur .modal,.has-cur .modal *,.has-cur input,.has-cur textarea,.has-cur select,.has-cur iframe{cursor:auto}
+.has-cur #screen button,.has-cur #screen a,.has-cur .modal button,.has-cur .modal a{cursor:pointer}
+@media (max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}#build{padding:80px 0}.node{font-size:12px;padding:6px 10px}.core{width:104px;height:104px}.core b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.blobs{display:none}.core{animation:none}}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
 <body>
 
+<div class="cur" id="cur" aria-hidden="true"><span id="curT"></span></div>
 <div id="pre" aria-hidden="true">
   <div class="pre-in">
     <div class="pre-word"><span class="pre-ai"><i style="--i:0">A</i><i style="--i:1">I</i></span><span class="pre-big"><i style="--i:2">B</i><i style="--i:3">A</i><i style="--i:4">S</i><i style="--i:5">T</i><i style="--i:6">A</i><i style="--i:7">U</i></span></div>
@@ -540,6 +590,7 @@ header.hide{transform:translateY(-100%)}
 <main id="top">
 
 <div class="hero">
+  <canvas class="blobs" id="blobs" aria-hidden="true"></canvas>
   <div class="wrap hero-top">
     <div class="reveal">
       <span class="lbl" data-i="h_lbl">Студия разработки · Атырау, Казахстан</span>
@@ -579,6 +630,8 @@ header.hide{transform:translateY(-100%)}
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-track"><span class="mq-t" data-i="mq1">Сайты · Учёт · Приложения · Боты · Атырау ·</span></div></div>
+
 <section id="work">
   <div class="wrap">
     <div class="work-top reveal">
@@ -617,6 +670,8 @@ header.hide{transform:translateY(-100%)}
   </div>
 </section>
 
+<div class="mq mq-r" aria-hidden="true"><div class="mq-track"><span class="mq-t" data-i="mq2">Дизайн · Разработка · Запуск · Поддержка ·</span></div></div>
+
 <section id="process">
   <div class="wrap">
     <div class="head reveal">
@@ -629,6 +684,23 @@ header.hide{transform:translateY(-100%)}
       <div class="step"><span class="lbl" data-i="p3l">Шаг 3</span><h3 data-i="p3">Дизайн</h3><p data-i="p3p">Показываем макет в вашем стиле и правим до вашего «да».</p></div>
       <div class="step"><span class="lbl" data-i="p4l">Шаг 4</span><h3 data-i="p4">Разработка</h3><p data-i="p4p">Делаем и показываем по ходу работы, а не только в конце.</p></div>
       <div class="step"><span class="lbl" data-i="p5l">Шаг 5</span><h3 data-i="p5">Запуск</h3><p data-i="p5p">Запускаем, учим ваших людей и остаёмся на связи.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap bld">
+    <div class="bld-l">
+      <div class="head reveal" style="margin-bottom:26px">
+        <span class="lbl" data-i="b_l">Конструктор</span>
+        <h2 class="tt" data-i="b_t">Соберите свой проект</h2>
+        <p class="lead" data-i="b_lead">Отметьте, что нужно вашему бизнесу, и посмотрите, как сложится система. Выбор уйдёт в заявку.</p>
+      </div>
+      <div class="chips" id="bChips" role="group"></div>
+    </div>
+    <div class="bld-r">
+      <div class="map" id="bMap"><svg class="map-l" id="bLines" aria-hidden="true"></svg><div class="core"><b data-i="b_core">Ваш бизнес</b><span id="bCount">0</span></div></div>
+      <div class="bld-foot"><p class="bld-empty" id="bEmpty" data-i="b_empty">Выберите хотя бы один модуль слева.</p><button type="button" class="btn btn-a" id="bSend" disabled data-i="b_send">Отправить мне это</button></div>
     </div>
   </div>
 </section>
@@ -777,6 +849,39 @@ header.hide{transform:translateY(-100%)}
   document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   openCase(0);
 
+  /* конструктор проекта */
+  const bChips=document.getElementById('bChips'),bMap=document.getElementById('bMap'),bLines=document.getElementById('bLines'),bCount=document.getElementById('bCount'),bSend=document.getElementById('bSend'),bEmpty=document.getElementById('bEmpty');
+  const CAT=[0,0,0,1,1,1,1,2,3,3,0,1];const bSel=new Set([0,1]);
+  const mods=()=>String(U('mods')).split('|');
+  const drawB=(chips=true)=>{
+    const M=mods();
+    if(chips)bChips.innerHTML=M.map((m,i)=>`<button type="button" class="chip" aria-pressed="${bSel.has(i)}" data-m="${i}"><i></i>${esc(m)}</button>`).join('');
+    const sel=[...bSel].sort((a,b)=>a-b);
+    bMap.querySelectorAll('.node').forEach(n=>{if(!bSel.has(+n.dataset.m))n.remove()});
+    const W=bMap.clientWidth,H=bMap.clientHeight,cx=W/2,cy=H/2,rx=W*.38,ry=H*.38;
+    let lines='';
+    sel.forEach((m,k)=>{
+      const a=-Math.PI/2+k*2*Math.PI/Math.max(sel.length,1),x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+      let n=bMap.querySelector('.node[data-m="'+m+'"]');
+      if(!n){n=document.createElement('div');n.className='node';n.dataset.m=m;n.style.left=cx+'px';n.style.top=cy+'px';bMap.appendChild(n);n.offsetWidth}
+      n.textContent=M[m];n.style.left=x+'px';n.style.top=y+'px';
+      lines+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" pathLength="1"/>`;
+    });
+    bLines.setAttribute('viewBox',`0 0 ${W} ${H}`);bLines.innerHTML=lines;
+    bCount.textContent=sel.length;bSend.disabled=!sel.length;bEmpty.hidden=!!sel.length;
+  };
+  bChips.addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;const m=+c.dataset.m;bSel.has(m)?bSel.delete(m):bSel.add(m);c.setAttribute('aria-pressed',bSel.has(m));drawB(false)});
+  bSend.addEventListener('click',()=>{
+    const M=mods(),sel=[...bSel].sort((a,b)=>a-b),f=modF.querySelector('form');
+    f.msg.value=U('b_msg')+': '+sel.map(i=>M[i]).join(', ');
+    const cats=new Set(sel.map(i=>CAT[i]));f.what.selectedIndex=cats.size===1?[...cats][0]:(cats.has(1)?1:0);
+    openM();
+  });
+  const fillMq=()=>document.querySelectorAll('.mq-track').forEach(t=>{const f=t.querySelector('.mq-t');t.querySelectorAll('.mq-t+.mq-t').forEach(x=>x.remove());for(let k=0;k<3;k++){const c=f.cloneNode(true);c.removeAttribute('data-i');t.appendChild(c)}});
+  fillMq();
+  addEventListener('resize',()=>{clearTimeout(window.__bt);window.__bt=setTimeout(()=>drawB(false),150)});
+  drawB();
+
   /* языки: русский в HTML, казахский и английский в i18n.js (черновик перевода) */
   const T=window.I18N||{},ru={},rup={};
   document.querySelectorAll('[data-i]').forEach(el=>ru[el.dataset.i]=el.innerHTML);
@@ -790,7 +895,7 @@ header.hide{transform:translateY(-100%)}
     document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;renderInfo();showText();document.dispatchEvent(new Event('aib:lang'));
+    window.__lang=l;renderInfo();showText();drawB();fillMq();document.dispatchEvent(new Event('aib:lang'));
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}

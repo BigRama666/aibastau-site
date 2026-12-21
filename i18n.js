@@ -6,6 +6,8 @@ kk: {
   nav1:'Жұмыстар', nav2:'Қызметтер', nav3:'Қалай жұмыс істейміз', nav4:'Байланыс', nav5:'Жобаны талқылау',
   h_lbl:'Әзірлеу студиясы · Атырау, Қазақстан',
   h_t1:'Біз жасайтын сайттар',
+  mq1:'Сайттар · Есеп · Қосымшалар · Боттар · Атырау ·',mq2:'Дизайн · Әзірлеу · Іске қосу · Қолдау ·',
+  b_l:'Конструктор',b_t:'Жобаңызды құрастырыңыз',b_lead:'Бизнесіңізге не керегін белгілеңіз де, жүйенің қалай құралатынын көріңіз. Таңдауыңыз өтінімге кетеді.',b_core:'Сіздің бизнес',b_empty:'Сол жақтан кемінде бір модуль таңдаңыз.',b_send:'Маған осыны жіберу',
   mf_l:'Біз қалай ойлаймыз',
   mf_t:'Әр бизнеске — өз дизайны мен өз функциялары. Біз шаблон сатпаймыз: сайтты, есепті және қосымшаны дәл сіз қалай жұмыс істейтініңізге қарай жасаймыз.',
   sc_l:'Таңдаулы жобалар',sc_t:'Біздің жұмыстар',sc_hint:'Төмен айналдырыңыз — жобалар бірінен соң бірі ауысады. Көру үшін басыңыз.',
@@ -38,6 +40,8 @@ en: {
   nav1:'Work', nav2:'Services', nav3:'How we work', nav4:'Contact', nav5:'Discuss a project',
   h_lbl:'Development studio · Atyrau, Kazakhstan',
   h_t1:'Websites that',
+  mq1:'Websites · Systems · Apps · Bots · Atyrau ·',mq2:'Design · Development · Launch · Support ·',
+  b_l:'Builder',b_t:'Build your project',b_lead:'Tick what your business needs and watch the system come together. Your choice goes straight into the request.',b_core:'Your business',b_empty:'Pick at least one module on the left.',b_send:'Send me this',
   mf_l:'How we think',
   mf_t:'Every business deserves its own design and its own features. We don’t sell templates: we build the website, the system and the app around the way you actually work.',
   sc_l:'Selected projects',sc_t:'Our work',sc_hint:'Scroll down and the projects change one after another. Click to try one.',
@@ -71,21 +75,24 @@ en: {
 /* Строки блока «Работы» и формы. Казахский и английский — черновик. */
 window.UI = {
 ru: {
-  rot:'продают|записывают|считают|растут', sc_try:'Попробовать демо',
+  rot:'продают|записывают|считают|растут', b_msg:'Хочу собрать', cur:'Смотреть',
+  mods:'Сайт|Онлайн-запись|Оплата Kaspi|Бонусная карта|Склад|Кассы и смены|Панель владельца|Мобильное приложение|Чат-бот WhatsApp|ИИ-ответы клиентам|Казахский язык|Напоминания клиентам', sc_try:'Попробовать демо',
   open:'Открыть сайт', sent:'Заявка готова', sent_p:'Отправьте её в открывшемся WhatsApp, и мы ответим в течение рабочего дня.',
   cs_deva_l:'Салон красоты · сайт', cs_deva_d:'Сайт студии лазерной эпиляции в Атырау: прайс по зонам, онлайн-запись, карта бонусов и личный кабинет клиентки.', cs_deva_t:'Свой дизайн|Онлайн-запись|Карта бонусов|Личный кабинет',
   cs_sp_l:'Сервисный центр · сайт и учёт', cs_sp_d:'Сайт и система учёта для ремонта телефонов в Атырау: цена ремонта по модели для клиентов, а внутри — продажи, склад, кассы, ремонты и панель владельца.', cs_sp_t:'Сайт с ценами|Система учёта|Склад и кассы|Панель владельца',
   cs_gem_l:'Промышленное снабжение · сайт', cs_gem_d:'Сайт поставщика для промышленных предприятий: направления поставок, каталог, заявка-корзина и этапы работы, на трёх языках.', cs_gem_t:'RU · KZ · EN|Каталог|Заявка-корзина|Этапы работы'
 },
 kk: {
-  rot:'сатады|жазады|санайды|өседі', sc_try:'Демоны көру',
+  rot:'сатады|жазады|санайды|өседі', b_msg:'Құрастырғым келеді', cur:'Көру',
+  mods:'Сайт|Онлайн-жазылу|Kaspi арқылы төлем|Бонус картасы|Қойма|Касса және ауысым|Иесінің панелі|Мобильді қосымша|WhatsApp чат-боты|Клиенттерге ЖИ жауаптары|Қазақ тілі|Клиенттерге еске салу', sc_try:'Демоны көру',
   open:'Сайтты ашу', sent:'Өтінім дайын', sent_p:'Ашылған WhatsApp-та жіберіңіз, біз жұмыс күні ішінде жауап береміз.',
   cs_deva_l:'Сұлулық салоны · сайт', cs_deva_d:'Атыраудағы лазерлік эпиляция студиясының сайты: аймақтар бойынша баға, онлайн-жазылу, бонус картасы және клиенттің жеке кабинеті.', cs_deva_t:'Өз дизайны|Онлайн-жазылу|Бонус картасы|Жеке кабинет',
   cs_sp_l:'Сервис орталығы · сайт және есеп', cs_sp_d:'Атыраудағы телефон жөндеуге арналған сайт пен есеп жүйесі: клиенттерге модель бойынша жөндеу бағасы, ішінде — сату, қойма, кассалар, жөндеу және иесінің панелі.', cs_sp_t:'Бағалары бар сайт|Есеп жүйесі|Қойма мен кассалар|Иесінің панелі',
   cs_gem_l:'Өнеркәсіптік жабдықтау · сайт', cs_gem_d:'Өнеркәсіптік кәсіпорындарға арналған жеткізуші сайты: жеткізу бағыттары, каталог, өтінім себеті және жұмыс кезеңдері, үш тілде.', cs_gem_t:'RU · KZ · EN|Каталог|Өтінім себеті|Жұмыс кезеңдері'
 },
 en: {
-  rot:'sell|book|count|grow', sc_try:'Try the demo',
+  rot:'sell|book|count|grow', b_msg:'I want to build', cur:'View',
+  mods:'Website|Online booking|Kaspi payments|Bonus card|Stock|Cash & shifts|Owner dashboard|Mobile app|WhatsApp bot|AI replies to clients|Kazakh language|Client reminders', sc_try:'Try the demo',
   open:'Open site', sent:'Request ready', sent_p:'Send it in the WhatsApp window that opened, and we will reply within a working day.',
   cs_deva_l:'Beauty salon · website', cs_deva_d:'Website for a laser hair removal studio in Atyrau: prices by zone, online booking, a bonus card and a personal client account.', cs_deva_t:'Own design|Online booking|Bonus card|Client account',
   cs_sp_l:'Service centre · website and system', cs_sp_d:'Website and business system for phone repair in Atyrau: repair prices by model for clients, and inside — sales, stock, cash desks, repairs and an owner dashboard.', cs_sp_t:'Site with prices|Business system|Stock and cash|Owner dashboard',
