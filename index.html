@@ -509,10 +509,10 @@ header.hide{transform:translateY(-100%)}
 .hero{position:relative;isolation:isolate}
 .blobs{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:blur(60px) saturate(1.1);opacity:.9;pointer-events:none}
 /* бегущие строки */
-.mq{overflow:hidden;padding:34px 0;border-top:1px solid var(--line-n);border-bottom:1px solid var(--line-n);background:var(--navy)}
+.mq{overflow:hidden;padding:26px 0;border-top:1px solid var(--line-n);border-bottom:1px solid var(--line-n);background:var(--navy)}
 .mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq-t{flex:none;font:700 clamp(44px,7vw,104px)/1 var(--h);letter-spacing:-.04em;white-space:nowrap;padding-right:.35em;color:var(--bone)}
-.mq-t:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+.mq-t{flex:none;font:500 clamp(26px,3.6vw,50px)/1.1 var(--t);letter-spacing:-.02em;white-space:nowrap;padding-right:.5em;color:var(--bone)}
+.mq-t:nth-child(even){color:var(--teal)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq-r .mq-track{animation-direction:reverse}
 /* конструктор */
@@ -769,7 +769,7 @@ header.hide{transform:translateY(-100%)}
 @keyframes chipIn{from{transform:translateY(8px);opacity:0}}
 
 /* ===== Один день вашего бизнеса (22.12.2026) ===== */
-#day{height:460vh;position:relative}
+#day{height:280vh;position:relative}
 .day-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .day-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;width:100%}
 .day-l .lead{margin-bottom:22px}
@@ -800,14 +800,14 @@ header.hide{transform:translateY(-100%)}
 .f-chat{flex-direction:column;gap:6px}
 .f-chat p{margin:0;max-width:82%;padding:9px 12px;border-radius:14px;font:500 13px/1.35 var(--t)}
 .f-chat .in{background:#fff;color:var(--bone);border-bottom-left-radius:4px}
-.f-chat .out{align-self:flex-end;background:var(--cyan);color:#fff;border-bottom-right-radius:4px;animation:fiIn .5s var(--ease) .5s both}
+.f-chat .out{align-self:flex-end;background:var(--cyan);color:#fff;border-bottom-right-radius:4px}
 .f-chat small{align-self:flex-end;font:500 11px var(--m);color:var(--teal)}
 .f-come>i{background:var(--mint);color:var(--bone)}
 .f-pay{background:linear-gradient(135deg,#27B868,#13834A)!important}.f-pay>i{background:#fff;color:#13834A}.f-pay b,.f-pay small{color:#fff!important}.f-pay b{font-size:17px!important}
 .f-stock>i{background:#F4C542;color:#5A4300}
 .f-rep{background:var(--teal-deep)!important}.f-rep>i{background:var(--mint);color:var(--bone)}.f-rep b,.f-rep small{color:#fff!important}
 @media (max-width:900px){
-  #day{height:420vh}
+  #day{height:250vh}
   .day-grid{grid-template-columns:minmax(0,1fr);gap:14px}
   .day-l .lbl,.day-l .lead,.ev{display:none}
   .day-l .tt{font-size:30px;margin:0 0 10px}
@@ -818,6 +818,19 @@ header.hide{transform:translateY(-100%)}
   .feed{border-radius:14px 14px 28px 28px;padding-top:10px}
   .ph-top{top:4px}
 }
+
+/* автопилот: переговоры бота и метки «сам» */
+.f-chat p{opacity:0;animation:msgIn .45s var(--ease) var(--d,0s) forwards}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.fi.on.f-chat{animation:none}
+.f-chat .out{animation-delay:var(--d,0s)}
+.f-chat small b{background:var(--cyan);color:#fff;font:700 10px var(--m);padding:2px 6px;border-radius:6px;margin-right:4px;letter-spacing:.04em}
+.fi{position:relative}
+.fi:not(.f-chat){padding-right:40px!important}
+.fi .auto{position:absolute;top:50%;margin-top:-6px;right:10px;font:700 9px var(--m);letter-spacing:.06em;font-style:normal;color:var(--teal);opacity:.8}
+.f-pay .auto,.f-rep .auto{color:#fff}
+.ev li em{margin-left:auto;font:700 10px var(--m);font-style:normal;letter-spacing:.06em;color:var(--cyan);opacity:0;transition:opacity .3s}
+.ev li.on em,.ev li.done em{opacity:1}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -973,9 +986,9 @@ header.hide{transform:translateY(-100%)}
   <div class="day-stick">
     <div class="wrap day-grid">
       <div class="day-l">
-        <span class="lbl" data-i="d_l">Один день</span>
-        <h2 class="tt" data-i="d_t">Один день вашего бизнеса</h2>
-        <p class="lead" data-i="d_lead">Листайте вниз: пока вы спите, работаете и отдыхаете, система делает своё.</p>
+        <span class="lbl" data-i="d_l">Автопилот</span>
+        <h2 class="tt" data-i="d_t">Один день вашего бизнеса на автопилоте</h2>
+        <p class="lead" data-i="d_lead">Бот сам договаривается с клиентами: отвечает ночью, подбирает время, называет цену и записывает. Напоминания, оплаты, склад и отчёт тоже идут сами, без администратора.</p>
         <div class="sky" id="sky"><div class="arc"><i class="sun" id="sun"></i></div><b class="clock" id="clock">02:14</b></div>
         <ol class="ev" id="evList"></ol>
       </div>
@@ -1187,10 +1200,10 @@ header.hide{transform:translateY(-100%)}
   const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m},hm=x=>{x=Math.round(x);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
   const drawDay=()=>{
     const E=String(U('day_ev')).split(';;').map(x=>x.split('|'));
-    evList.innerHTML=E.map((e,i)=>`<li data-k="${i}"><time>${EVT[i]}</time><span>${esc(e[0])}</span></li>`).join('');
+    evList.innerHTML=E.map((e,i)=>`<li data-k="${i}"><time>${EVT[i]}</time><span>${esc(e[0])}</span><em>${esc(U('day_auto'))}</em></li>`).join('');
     feed.innerHTML=E.map((e,i)=>{const k=EK[i];
-      if(k==='chat')return `<div class="fi f-chat" data-k="${i}"><p class="in">${esc(e[1])}</p><p class="out">${esc(e[2])}</p><small>${esc(e[0])}</small></div>`;
-      return `<div class="fi f-${k}" data-k="${i}"><i>${k==='pay'?'₸':k==='stock'?'!':k==='rep'?'≡':k==='come'?'✓':'⏰'}</i><span><b>${esc(e[1])}</b><small>${esc(e[2])}</small></span></div>`}).join('');
+      if(k==='chat')return `<div class="fi f-chat" data-k="${i}">${e.slice(1).map((m,j)=>`<p class="${j%2?'out':'in'}" style="--d:${j*.55}s">${esc(m)}</p>`).join('')}<small><b>${esc(U('day_auto'))}</b> ${esc(e[0])}</small></div>`;
+      return `<div class="fi f-${k}" data-k="${i}"><em class="auto">${esc(U('day_auto'))}</em><i>${k==='pay'?'₸':k==='stock'?'!':k==='rep'?'≡':k==='come'?'✓':'⏰'}</i><span><b>${esc(e[1])}</b><small>${esc(e[2])}</small></span></div>`}).join('');
     lastK=-2;dayTick();
   };
   let lastK=-2,dayRaf=0;
