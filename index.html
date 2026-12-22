@@ -579,6 +579,146 @@ header.hide{transform:translateY(-100%)}
   .hero .mark{--s:.55!important}
 }
 @media (prefers-reduced-motion:reduce){.wall-col{animation:none}}
+
+/* ===== «Попробуйте сами»: переключатель всегда под рукой (22.12.2026) ===== */
+#ctabs{position:sticky;top:0;z-index:40;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;transition:top .45s var(--ease);margin-left:-12px;margin-right:-12px;padding:0 12px}
+#hdr:not(.hide) ~ main #ctabs{top:72px}
+.tnav{display:flex;gap:8px;margin-left:auto;padding-left:12px;flex:none}
+.tnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-b);background:#fff;color:var(--bone);font:600 16px var(--t);cursor:pointer;transition:border-color .2s,color .2s}
+.tnav button:hover{border-color:var(--cyan);color:var(--teal)}
+@media (max-width:760px){
+  .work-top .ctr{display:none}
+  #ctabs{margin-bottom:16px}
+  #ctabs [role=tab]{font-size:15px;padding:14px 14px 14px 0;margin-right:6px}
+  #ctabs [role=tab] span{display:none}
+  .tnav{position:sticky;right:0;background:linear-gradient(90deg,rgba(247,243,236,0),#F7F3EC 22%);padding-left:22px;align-self:stretch;align-items:center}
+  .tnav button{width:36px;height:36px}
+  .case-info p,.case-info ul{display:none}
+  .case-info h3{margin:6px 0 10px}
+  .case{gap:14px}
+  .screen{height:68vh!important;min-height:460px}
+}
+/* ===== Живые карточки услуг ===== */
+.viz{position:relative;height:118px;margin:-6px 0 18px;border-radius:14px;background:#F7F3EC;border:1px solid var(--line-n);overflow:hidden}
+.viz *{animation-play-state:paused!important}
+.svc>div.play .viz *{animation-play-state:running!important}
+/* 1. страничка собирается */
+.vz-site{position:absolute;inset:14px 18px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(19,35,43,.08);overflow:hidden}
+.vz-site i{position:absolute;display:block;border-radius:4px;background:#E6E0D5;opacity:0;animation:vzIn 5s var(--ease) infinite}
+.vz-site .b0{left:0;right:0;top:0;height:12px;border-radius:0;background:#EFE9DE;animation-delay:0s}
+.vz-site .b1{left:10px;top:22px;width:46%;height:14px;background:var(--bone);animation-delay:.3s}
+.vz-site .b2{left:10px;top:42px;width:34%;height:7px;animation-delay:.6s}
+.vz-site .b3{left:10px;top:60px;width:56px;height:16px;border-radius:999px;background:var(--cyan);animation-delay:.9s}
+.vz-site .b4{right:10px;top:22px;width:30%;height:54px;background:linear-gradient(135deg,#5FD4C8,#0E9F9A);animation-delay:1.2s}
+@keyframes vzIn{0%{opacity:0;transform:translateY(10px)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-4px)}}
+/* 2. столбики растут */
+.vz-bars{position:absolute;left:18px;right:18px;bottom:16px;top:18px;display:flex;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--line-b)}
+.vz-bars i{flex:1;display:block;border-radius:5px 5px 0 0;background:#CFE9E4;height:var(--h);transform-origin:50% 100%;animation:vzBar 4.5s var(--ease) infinite;animation-delay:calc(var(--k)*.12s)}
+.vz-bars i:last-child{background:var(--cyan)}
+@keyframes vzBar{0%{transform:scaleY(.05)}25%,80%{transform:scaleY(1)}100%{transform:scaleY(.05)}}
+/* 3. пуш на телефоне */
+.vz-ph{position:absolute;left:50%;top:12px;width:120px;height:150px;margin-left:-60px;border:6px solid var(--bone);border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#0F2C33,#13414A)}
+.vz-ph::before{content:"";position:absolute;left:50%;top:5px;width:34px;height:7px;margin-left:-17px;border-radius:9px;background:var(--bone)}
+.vz-push{position:absolute;left:7px;right:7px;top:20px;height:36px;border-radius:10px;background:rgba(255,255,255,.95);display:flex;align-items:center;gap:7px;padding:0 7px;transform:translateY(-60px);animation:vzPush 4s var(--ease) infinite}
+.vz-push b{width:18px;height:18px;border-radius:5px;background:var(--cyan);flex:none}
+.vz-push span{flex:1;display:grid;gap:4px}.vz-push span i{display:block;height:5px;border-radius:3px;background:#C9D2D4}.vz-push span i+i{width:65%}
+@keyframes vzPush{0%,12%{transform:translateY(-60px)}24%,78%{transform:none}90%,100%{transform:translateY(-60px)}}
+/* 4. бот печатает */
+.vz-chat{position:absolute;inset:14px 18px;display:flex;flex-direction:column;gap:7px}
+.vz-chat i{display:block;height:20px;border-radius:12px;opacity:0;animation:vzMsg 6s var(--ease) infinite}
+.vz-chat .me{align-self:flex-end;width:48%;background:var(--cyan);border-bottom-right-radius:4px;animation-delay:.2s}
+.vz-chat .bot{align-self:flex-start;width:62%;background:#fff;border:1px solid var(--line-n);border-bottom-left-radius:4px;animation-delay:1.9s}
+.vz-chat .bot2{align-self:flex-start;width:40%;background:#fff;border:1px solid var(--line-n);border-bottom-left-radius:4px;animation-delay:2.6s}
+.vz-chat .dots{align-self:flex-start;width:46px;background:#fff;border:1px solid var(--line-n);position:absolute;top:34px;left:0;animation:vzDots 6s linear infinite;animation-delay:.9s;display:flex;align-items:center;justify-content:center;gap:4px}
+.vz-chat .dots u{width:5px;height:5px;border-radius:50%;background:#9AA7AA;animation:vzDot 1s infinite}
+.vz-chat .dots u:nth-child(2){animation-delay:.15s}.vz-chat .dots u:nth-child(3){animation-delay:.3s}
+@keyframes vzMsg{0%{opacity:0;transform:translateY(8px) scale(.9)}6%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes vzDots{0%{opacity:0}2%,15%{opacity:1}17%,100%{opacity:0}}
+@keyframes vzDot{50%{transform:translateY(-3px);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.viz *{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ===== Ползунок этапов: сайт вырастает (22.12.2026) ===== */
+#process .lead{color:rgba(247,243,236,.72)}
+.sim{position:relative;max-width:920px;margin:10px auto 54px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.sim-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#EFE9DE;border-bottom:1px solid var(--line-n)}
+.sim-bar>i{width:10px;height:10px;border-radius:50%;background:#D4CCBE}
+.sim-url{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:8px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 12.5px var(--m);color:var(--bone);overflow:hidden}
+.sim-url .lock{width:9px;height:9px;border-radius:2px;background:var(--teal);opacity:0;transition:opacity .4s}
+.sim.l4 .sim-url .lock{opacity:1}
+.sim-live{margin-left:auto;font:600 12px var(--t);color:#fff;background:#1FA25B;border-radius:999px;padding:4px 10px;opacity:0;transform:scale(.6);transition:.5s var(--ease)}
+.sim.l4 .sim-live{opacity:1;transform:none}
+.sim-page{position:relative;height:420px;padding:18px 22px;background:#fff;overflow:hidden}
+.sim-empty{position:absolute;inset:18px 22px;border:2px dashed #D9D2C5;border-radius:14px;display:grid;place-items:center;transition:opacity .5s}
+.sim-empty span{font:300 54px/1 var(--t);color:#C9C1B3;animation:corePulse 2s infinite}
+.sim.l1 .sim-empty{opacity:0}
+.sx{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.sim.l1 .sx.s-nav,.sim.l1 .sx.s-hero,.sim.l1 .sx.s-cards{opacity:1;transform:none}
+.sx i{display:block;border-radius:6px;background:transparent;border:1.5px dashed #CFC7B8;transition:background .6s,border-color .6s,width .6s}
+.sim.l2 .sx i{border-color:transparent;border-style:solid}
+/* навигация */
+.s-nav{display:flex;align-items:center;gap:14px;height:34px}
+.s-nav .logo{width:70px;height:20px}.s-nav .ln{width:48px;height:9px}.s-nav .cta{width:84px;height:26px;margin-left:auto;border-radius:999px}
+.sim.l2 .s-nav .logo{background:var(--bone)}.sim.l2 .s-nav .ln{background:#D9D2C5}.sim.l2 .s-nav .cta{background:var(--cyan)}
+/* первый экран */
+.s-hero.sx{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:20px;height:180px}
+.ht{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ht .t1{width:90%;height:26px}.ht .t2{width:70%;height:26px}.ht .t3{width:80%;height:10px;margin-top:4px}.ht .btn1{width:130px;height:34px;border-radius:999px;margin-top:8px}
+.sim.l2 .ht .t1,.sim.l2 .ht .t2{background:var(--bone)}.sim.l2 .ht .t3{background:#D9D2C5}.sim.l2 .ht .btn1{background:var(--cyan)}
+.himg{border-radius:14px;border:1.5px dashed #CFC7B8;position:relative;overflow:hidden;transition:.6s}
+.himg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#5FD4C8,#0E9F9A 55%,#0F2C33);opacity:0;transition:opacity .8s}
+.himg::before{content:"";position:absolute;right:16%;top:18%;width:38%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35);z-index:1;opacity:0;transition:opacity .8s .2s}
+.sim.l2 .himg{border-color:transparent}.sim.l2 .himg::after,.sim.l2 .himg::before{opacity:1}
+/* карточки */
+.s-cards.sx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.cd{display:grid;gap:7px}
+.cd .pic{height:62px;border-radius:10px}.cd .l{width:70%;height:9px}.cd .pr{width:40%;height:9px}
+.sim.l2 .cd .pic{background:#E6F4F1}.sim.l2 .cd:nth-child(2) .pic{background:#F3E6D3}.sim.l2 .cd:nth-child(3) .pic{background:#DDEFF2}
+.sim.l2 .cd .l{background:#D9D2C5}.sim.l2 .cd .pr{background:var(--teal)}
+/* разработка: запись работает */
+.book.sx{position:absolute;right:22px;top:118px;display:flex;gap:6px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 14px 34px rgba(19,35,43,.18)}
+.book span{font:600 12px var(--m);padding:7px 9px;border-radius:8px;background:#F7F3EC;color:var(--bone);transition:.3s}
+.book span.on{background:var(--teal-deep);color:#fff}
+.sim.l3 .book.sx{opacity:1;transform:none}
+.sim.l3 .ht .btn1{animation:simPulse 1.6s ease-in-out infinite}
+@keyframes simPulse{50%{box-shadow:0 0 0 8px rgba(14,159,154,.18)}}
+.sim-cursor{position:absolute;left:62%;top:76%;width:18px;height:18px;border-radius:50%;background:rgba(19,35,43,.85);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);opacity:0;transition:opacity .4s}
+.sim.l3 .sim-cursor{opacity:1;animation:simCur 3.2s var(--ease) infinite}
+@keyframes simCur{0%{transform:translate(0,0)}35%{transform:translate(70px,-150px)}45%{transform:translate(70px,-150px) scale(.8)}55%{transform:translate(70px,-150px)}80%{transform:translate(-260px,-70px)}100%{transform:translate(0,0)}}
+/* запуск: заявка пришла */
+.sim-toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,30px);background:var(--bone);color:#fff;font:600 13.5px var(--t);padding:10px 16px 10px 36px;border-radius:12px;opacity:0;transition:.6s var(--ease);white-space:nowrap}
+.sim-toast::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--mint)}
+.sim.l4 .sim-toast{opacity:1;transform:translate(-50%,0);transition-delay:.3s}
+/* ползунок на шкале */
+.steps{--p:0}
+.steps::after{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--p)*80%);background:var(--mint);box-shadow:0 0 12px rgba(95,212,200,.7)}
+.sim-r{position:absolute;left:-11px;top:-11px;width:calc(80% + 22px);height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;z-index:3;cursor:grab}
+.sim-r::-webkit-slider-runnable-track{height:24px;background:transparent}
+.sim-r::-moz-range-track{height:24px;background:transparent}
+.sim-r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--mint);border:4px solid #0F2C33;box-shadow:0 0 0 2px var(--mint),0 0 20px rgba(95,212,200,.8);cursor:grab}
+.sim-r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--mint);border:4px solid #0F2C33;box-shadow:0 0 0 2px var(--mint)}
+.sim-r:active{cursor:grabbing}
+.step{cursor:pointer;opacity:.45;transition:opacity .35s}
+.step.on{opacity:1}
+.step.on h3{color:var(--mint)}
+@media (max-width:760px){
+  .sim-page{height:330px;padding:12px 14px}
+  .s-hero.sx{height:130px;gap:12px}.ht .t1,.ht .t2{height:18px}.ht .btn1{width:90px;height:26px}
+  .s-nav .ln:nth-child(n+3){display:none}
+  .book.sx{right:12px;top:96px;padding:7px}.book span{padding:5px 6px;font-size:11px}
+  .cd .pic{height:44px}
+}
+
+.sim-cap{display:none}
+@media (max-width:760px){
+  #simSteps{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px;padding-top:30px}
+  #simSteps .step h3{font-size:12.5px;margin:6px 0 0;letter-spacing:-.01em!important;overflow:hidden;text-overflow:ellipsis}
+  #simSteps .step p{display:none}
+  #simSteps .step .lbl{font-size:10px;letter-spacing:1px}
+  #simSteps::before{display:block!important}
+  .sim-cap{display:block;margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(247,243,236,.8);font-size:15px;min-height:84px}
+  .sim-cap b{display:block;color:var(--mint);font-size:18px;margin-bottom:4px}
+  .tnav button{width:32px;height:32px;font-size:14px}
+}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -686,10 +826,10 @@ header.hide{transform:translateY(-100%)}
       <p class="lead" data-i="s_lead">Берёмся за задачу целиком: от первого разговора до запуска и поддержки. Цену называем после разбора задачи.</p>
     </div>
     <div class="svc reveal">
-      <div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
-      <div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
-      <div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
-      <div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-site"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-ph"><div class="vz-push"><b></b><span><i></i><i></i></span></div></div></div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-chat"><i class="me"></i><i class="dots"><u></u><u></u><u></u></i><i class="bot"></i><i class="bot2"></i></div></div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
     </div>
   </div>
 </section>
@@ -701,14 +841,29 @@ header.hide{transform:translateY(-100%)}
     <div class="head reveal">
       <span class="lbl" data-i="p_l">Как работаем</span>
       <h2 class="tt" data-i="p_t">От заявки до запуска</h2>
+      <p class="lead" data-i="p_lead">Потяните ползунок и посмотрите, как из пустой страницы вырастает ваш сайт.</p>
     </div>
-    <div class="steps reveal">
-      <div class="step"><span class="lbl" data-i="p1l">Шаг 1</span><h3 data-i="p1">Заявка</h3><p data-i="p1p">Пишете нам в WhatsApp или оставляете заявку на сайте.</p></div>
-      <div class="step"><span class="lbl" data-i="p2l">Шаг 2</span><h3 data-i="p2">Разбор</h3><p data-i="p2p">Разбираем ваш бизнес и задачу, называем срок и цену.</p></div>
-      <div class="step"><span class="lbl" data-i="p3l">Шаг 3</span><h3 data-i="p3">Дизайн</h3><p data-i="p3p">Показываем макет в вашем стиле и правим до вашего «да».</p></div>
-      <div class="step"><span class="lbl" data-i="p4l">Шаг 4</span><h3 data-i="p4">Разработка</h3><p data-i="p4p">Делаем и показываем по ходу работы, а не только в конце.</p></div>
-      <div class="step"><span class="lbl" data-i="p5l">Шаг 5</span><h3 data-i="p5">Запуск</h3><p data-i="p5p">Запускаем, учим ваших людей и остаёмся на связи.</p></div>
+    <div class="sim" id="sim" aria-hidden="true">
+      <div class="sim-bar"><i></i><i></i><i></i><span class="sim-url"><b class="lock"></b><em id="simUrl"></em></span><span class="sim-live" id="simLive"></span></div>
+      <div class="sim-page">
+        <div class="sim-empty"><span>+</span></div>
+        <div class="sx s-nav"><i class="logo"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="cta"></i></div>
+        <div class="sx s-hero"><div class="ht"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="btn1"></i></div><div class="himg"></div></div>
+        <div class="sx s-cards"><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div></div>
+        <div class="sx book"><span>10:00</span><span class="on">12:30</span><span>15:00</span><span>17:30</span></div>
+        <div class="sim-cursor"></div>
+        <div class="sim-toast" id="simToast"></div>
+      </div>
     </div>
+    <div class="steps reveal" id="simSteps">
+      <input type="range" class="sim-r" id="simR" min="0" max="4" step="0.01" value="0" aria-label="Этап разработки">
+      <div class="step" data-k="0"><span class="lbl" data-i="p1l">Шаг 1</span><h3 data-i="p1">Заявка</h3><p data-i="p1p">Пишете нам в WhatsApp или оставляете заявку на сайте.</p></div>
+      <div class="step" data-k="1"><span class="lbl" data-i="p2l">Шаг 2</span><h3 data-i="p2">Разбор</h3><p data-i="p2p">Разбираем ваш бизнес и задачу, называем срок и цену.</p></div>
+      <div class="step" data-k="2"><span class="lbl" data-i="p3l">Шаг 3</span><h3 data-i="p3">Дизайн</h3><p data-i="p3p">Показываем макет в вашем стиле и правим до вашего «да».</p></div>
+      <div class="step" data-k="3"><span class="lbl" data-i="p4l">Шаг 4</span><h3 data-i="p4">Разработка</h3><p data-i="p4p">Делаем и показываем по ходу работы, а не только в конце.</p></div>
+      <div class="step" data-k="4"><span class="lbl" data-i="p5l">Шаг 5</span><h3 data-i="p5">Запуск</h3><p data-i="p5p">Запускаем, учим ваших людей и остаёмся на связи.</p></div>
+    </div>
+    <div class="sim-cap" id="simCap"></div>
   </div>
 </section>
 
@@ -857,7 +1012,7 @@ header.hide{transform:translateY(-100%)}
   const pad=n=>String(n).padStart(2,'0');
   const renderInfo=()=>{
     const c=CASES[ci],k=KEY[ci];if(!c)return;
-    tabs.innerHTML=CASES.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span>${pad(i+1)}</span>${esc(x.name)}</button>`).join('');
+    tabs.innerHTML=CASES.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span>${pad(i+1)}</span>${esc(x.name)}</button>`).join('')+`<span class="tnav"><button type="button" data-step="-1" aria-label="Предыдущий проект">←</button><button type="button" data-step="1" aria-label="Следующий проект">→</button></span>`;
     num.innerHTML=`${pad(ci+1)} <small>/ ${pad(CASES.length)}</small>`;
     info.innerHTML=`<span class="lbl">${U('cs_'+k+'_l')}</span><h3>${esc(c.name)}</h3><p>${U('cs_'+k+'_d')}</p><ul>${U('cs_'+k+'_t').split('|').map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.href?`<a class="btn btn-o" href="${c.href}" target="_blank" rel="noopener">${U('open')} →</a>`:''}`;
     vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.hidden=!c.href;vl.href=c.href||'#';
@@ -871,11 +1026,32 @@ header.hide{transform:translateY(-100%)}
   showText();
   showT.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)openCase(+a.dataset.go)});
   if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch&&p.catch(()=>{})}else v.pause()}),{threshold:.35});showT.querySelectorAll('video').forEach(v=>vo.observe(v))}
-  tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]');if(x)openCase(+x.dataset.c)});
+  const caseEl=document.querySelector('#work .case');
+  const keepInView=()=>{const r=caseEl.getBoundingClientRect();if(r.top<0){const y=r.top+scrollY-tabs.offsetHeight-90;window.__lenis?window.__lenis.scrollTo(y,{duration:.8}):scrollTo({top:y,behavior:'smooth'})}};
+  tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]'),st=e.target.closest('button[data-step]');if(x)openCase(+x.dataset.c);else if(st)openCase(ci+ +st.dataset.step);else return;keepInView()});
   document.getElementById('cprev').addEventListener('click',()=>openCase(ci-1));
   document.getElementById('cnext').addEventListener('click',()=>openCase(ci+1));
   document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   openCase(0);
+
+  /* живые карточки услуг играют только на экране */
+  if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.25});document.querySelectorAll('.svc>div').forEach(d=>so.observe(d))}else document.querySelectorAll('.svc>div').forEach(d=>d.classList.add('play'));
+
+  /* ползунок этапов: из пустой страницы вырастает сайт */
+  const sim=document.getElementById('sim'),simR=document.getElementById('simR'),simSteps=document.getElementById('simSteps');
+  const simUrl=document.getElementById('simUrl'),simLive=document.getElementById('simLive'),simToast=document.getElementById('simToast');
+  let simTouched=false;
+  const simSet=v=>{v=Math.max(0,Math.min(4,+v));simR.value=v;const k=Math.round(v);
+    for(let i=1;i<=4;i++)sim.classList.toggle('l'+i,v>=i-.5);
+    simSteps.style.setProperty('--p',v/4);
+    simSteps.querySelectorAll('.step').forEach(st=>{const on=+st.dataset.k===k;st.classList.toggle('on',on);if(on){const c=document.getElementById('simCap');if(c&&c.dataset.k!=k){c.dataset.k=k;c.innerHTML='<b>'+st.querySelector('h3').innerHTML+'</b>'+st.querySelector('p').innerHTML}}});
+    simUrl.textContent=v>=3.5?U('sim_url'):'';simLive.textContent=U('sim_live');simToast.textContent=U('sim_new');};
+  simR.addEventListener('input',()=>{simTouched=true;simSet(simR.value)});
+  simSteps.addEventListener('click',e=>{const st=e.target.closest('.step');if(!st)return;simTouched=true;const from=+simR.value,to=+st.dataset.k,t0=performance.now();const go=t=>{const q=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-q,3);simSet(from+(to-from)*e2);if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
+  simSet(0);
+  if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    const so2=new IntersectionObserver(es=>{if(!es[0].isIntersecting||simTouched)return;so2.disconnect();const t0=performance.now();const run=t=>{if(simTouched)return;const q=Math.min(1,(t-t0)/6500);simSet(q*4);if(q<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),500)},{threshold:.5});so2.observe(sim);
+  }else simSet(4);
 
   /* конструктор проекта */
   const bChips=document.getElementById('bChips'),bMap=document.getElementById('bMap'),bLines=document.getElementById('bLines'),bCount=document.getElementById('bCount'),bSend=document.getElementById('bSend'),bEmpty=document.getElementById('bEmpty');
@@ -923,7 +1099,7 @@ header.hide{transform:translateY(-100%)}
     document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;renderInfo();showText();drawB();fillMq();document.dispatchEvent(new Event('aib:lang'));
+    window.__lang=l;renderInfo();showText();drawB();fillMq();document.getElementById('simCap').dataset.k='';simSet(simR.value);document.dispatchEvent(new Event('aib:lang'));
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}

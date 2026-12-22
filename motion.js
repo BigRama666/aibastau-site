@@ -193,7 +193,7 @@
     steps.classList.remove('reveal');
     var o = { d: 0 };
     gsap.to(o, { d: 1, ease: 'none', onUpdate: function () { steps.style.setProperty('--draw', o.d); }, scrollTrigger: { trigger: steps, start: 'top 85%', end: 'top 35%', scrub: 0.5 } });
-    gsap.fromTo(steps.children, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: steps, start: 'top 80%', once: true } });
+    gsap.fromTo(steps.querySelectorAll('.step'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 1, ease: 'expo.out', clearProps: 'opacity,visibility', scrollTrigger: { trigger: steps, start: 'top 80%', once: true } });
   }
 
   /* ---------- кнопки-магниты ---------- */
