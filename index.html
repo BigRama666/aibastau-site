@@ -684,10 +684,29 @@ header.hide{transform:translateY(-100%)}
 .sim-cursor{position:absolute;left:62%;top:76%;width:18px;height:18px;border-radius:50%;background:rgba(19,35,43,.85);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);opacity:0;transition:opacity .4s}
 .sim.l3 .sim-cursor{opacity:1;animation:simCur 3.2s var(--ease) infinite}
 @keyframes simCur{0%{transform:translate(0,0)}35%{transform:translate(70px,-150px)}45%{transform:translate(70px,-150px) scale(.8)}55%{transform:translate(70px,-150px)}80%{transform:translate(-260px,-70px)}100%{transform:translate(0,0)}}
-/* запуск: заявка пришла */
-.sim-toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,30px);background:var(--bone);color:#fff;font:600 13.5px var(--t);padding:10px 16px 10px 36px;border-radius:12px;opacity:0;transition:.6s var(--ease);white-space:nowrap}
-.sim-toast::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--mint)}
-.sim.l4 .sim-toast{opacity:1;transform:translate(-50%,0);transition-delay:.3s}
+/* запуск: заявка → запись → деньги */
+.sim-toasts{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:5}
+.stt{position:relative;display:flex;align-items:center;gap:10px;background:var(--bone);color:#fff;font:600 13.5px var(--t);padding:10px 14px 10px 10px;border-radius:12px;box-shadow:0 14px 30px rgba(19,35,43,.28);opacity:0;transform:translateX(40px) scale(.9);transition:opacity .5s var(--ease),transform .6s var(--ease);white-space:nowrap}
+.stt i{width:24px;height:24px;border-radius:7px;background:var(--mint);display:grid;place-items:center;font:700 13px var(--t);font-style:normal;color:var(--bone);flex:none}
+.stt.t2 i{background:var(--cyan)}
+.stt.t3{background:#1FA25B;font-size:15px;padding:12px 16px 12px 12px}
+.stt.t3 i{background:#fff;color:#1FA25B;width:28px;height:28px;font-size:15px}
+.sim.t1 .stt.t1,.sim.t2 .stt.t2,.sim.t3 .stt.t3{opacity:1;transform:none}
+.sim.t3 .stt.t3{animation:sttPop .7s var(--ease)}
+@keyframes sttPop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:none}}
+.coins{position:absolute;left:18px;top:0;pointer-events:none}
+.coins u{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#F4C542;box-shadow:inset 0 -2px 0 #D9A520;opacity:0}
+.sim.t3 .coins u{animation:coin 1.4s var(--ease) forwards}
+.coins u:nth-child(1){--x:-30px;animation-delay:.1s!important}.coins u:nth-child(2){--x:-6px;animation-delay:.25s!important}.coins u:nth-child(3){--x:20px;animation-delay:.15s!important}.coins u:nth-child(4){--x:44px;animation-delay:.35s!important}.coins u:nth-child(5){--x:70px;animation-delay:.2s!important}
+@keyframes coin{0%{opacity:0;transform:translate(0,10px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px) scale(1) rotate(180deg)}}
+.sim-cash{position:absolute;left:22px;bottom:16px;z-index:4;background:#fff;border:1px solid var(--line-n);border-radius:12px;padding:9px 14px;box-shadow:0 10px 26px rgba(19,35,43,.12);opacity:0;transform:translateY(16px);transition:.6s var(--ease)}
+.sim-cash small{display:block;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--cap-n)}
+.sim-cash b{font:700 22px/1.2 var(--h);color:var(--bone);letter-spacing:-.02em}
+.sim.t3 .sim-cash{opacity:1;transform:none}
+.sim.t3 .sim-cash b{color:#1FA25B}
+.book span.pick{animation:pick .5s var(--ease)}
+@keyframes pick{50%{transform:scale(1.18)}}
+@media (max-width:760px){.stt{font-size:12px;padding:8px 10px 8px 8px}.stt.t3{font-size:13px}.stt i{width:20px;height:20px}.sim-cash{left:12px;bottom:12px;padding:7px 10px}.sim-cash b{font-size:17px}.sim-toasts{right:10px;bottom:62px}}
 /* ползунок на шкале */
 .steps{--p:0}
 .steps::after{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--p)*80%);background:var(--mint);box-shadow:0 0 12px rgba(95,212,200,.7)}
@@ -852,7 +871,8 @@ header.hide{transform:translateY(-100%)}
         <div class="sx s-cards"><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div><div class="cd"><i class="pic"></i><i class="l"></i><i class="pr"></i></div></div>
         <div class="sx book"><span>10:00</span><span class="on">12:30</span><span>15:00</span><span>17:30</span></div>
         <div class="sim-cursor"></div>
-        <div class="sim-toast" id="simToast"></div>
+        <div class="sim-cash" id="simCash"><small id="simCashL"></small><b id="simCashV">0 ₸</b></div>
+        <div class="sim-toasts"><div class="stt t1"><i></i><span id="simT1"></span></div><div class="stt t2"><i></i><span id="simT2"></span></div><div class="stt t3"><i>₸</i><span id="simT3"></span><em class="coins"><u></u><u></u><u></u><u></u><u></u></em></div></div>
       </div>
     </div>
     <div class="steps reveal" id="simSteps">
@@ -1039,13 +1059,22 @@ header.hide{transform:translateY(-100%)}
 
   /* ползунок этапов: из пустой страницы вырастает сайт */
   const sim=document.getElementById('sim'),simR=document.getElementById('simR'),simSteps=document.getElementById('simSteps');
-  const simUrl=document.getElementById('simUrl'),simLive=document.getElementById('simLive'),simToast=document.getElementById('simToast');
+  const simUrl=document.getElementById('simUrl'),simLive=document.getElementById('simLive'),simCashV=document.getElementById('simCashV');
+  let simTm=[],simOn=false;
+  const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸';
+  const simPlay=()=>{simOn=true;
+    simTm.push(setTimeout(()=>sim.classList.add('t1'),400));
+    simTm.push(setTimeout(()=>{sim.classList.add('t2');const b=sim.querySelector('.book .on');b&&b.classList.add('pick')},1500));
+    simTm.push(setTimeout(()=>{sim.classList.add('t3');const t0=performance.now();const cnt=t=>{const q=Math.min(1,(t-t0)/1200);simCashV.textContent=fmt(Math.round(15000*(1-Math.pow(1-q,3))/100)*100);if(q<1&&simOn)requestAnimationFrame(cnt)};requestAnimationFrame(cnt)},2700));};
+  const simReset=()=>{simOn=false;simTm.forEach(clearTimeout);simTm=[];sim.classList.remove('t1','t2','t3');simCashV.textContent=fmt(0);const b=sim.querySelector('.book .pick');b&&b.classList.remove('pick')};
   let simTouched=false;
   const simSet=v=>{v=Math.max(0,Math.min(4,+v));simR.value=v;const k=Math.round(v);
     for(let i=1;i<=4;i++)sim.classList.toggle('l'+i,v>=i-.5);
     simSteps.style.setProperty('--p',v/4);
     simSteps.querySelectorAll('.step').forEach(st=>{const on=+st.dataset.k===k;st.classList.toggle('on',on);if(on){const c=document.getElementById('simCap');if(c&&c.dataset.k!=k){c.dataset.k=k;c.innerHTML='<b>'+st.querySelector('h3').innerHTML+'</b>'+st.querySelector('p').innerHTML}}});
-    simUrl.textContent=v>=3.5?U('sim_url'):'';simLive.textContent=U('sim_live');simToast.textContent=U('sim_new');};
+    simUrl.textContent=v>=3.5?U('sim_url'):'';simLive.textContent=U('sim_live');
+    ['1','2','3'].forEach(n=>document.getElementById('simT'+n).textContent=U('sim_t'+n));document.getElementById('simCashL').textContent=U('sim_cash');
+    if(v>=3.5&&!simOn)simPlay();else if(v<3.5&&simOn)simReset();};
   simR.addEventListener('input',()=>{simTouched=true;simSet(simR.value)});
   simSteps.addEventListener('click',e=>{const st=e.target.closest('.step');if(!st)return;simTouched=true;const from=+simR.value,to=+st.dataset.k,t0=performance.now();const go=t=>{const q=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-q,3);simSet(from+(to-from)*e2);if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
   simSet(0);

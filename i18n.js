@@ -77,7 +77,7 @@ en: {
 /* Строки блока «Работы» и формы. Казахский и английский — черновик. */
 window.UI = {
 ru: {
-  rot:'продают|записывают|считают|растут', b_msg:'Хочу собрать', cur:'Смотреть', sim_url:'ваш-сайт.kz', sim_live:'Онлайн', sim_new:'Новая заявка с сайта',
+  rot:'продают|записывают|считают|растут', b_msg:'Хочу собрать', cur:'Смотреть', sim_url:'ваш-сайт.kz', sim_live:'Онлайн', sim_t1:'Заявка принята', sim_t2:'Клиент записан · завтра 12:30', sim_t3:'Оплата поступила · +15 000 ₸', sim_cash:'Касса сегодня',
   mods:'Сайт|Онлайн-запись|Оплата Kaspi|Бонусная карта|Склад|Кассы и смены|Панель владельца|Мобильное приложение|Чат-бот WhatsApp|ИИ-ответы клиентам|Казахский язык|Напоминания клиентам', sc_try:'Попробовать демо',
   open:'Открыть сайт', sent:'Заявка готова', sent_p:'Отправьте её в открывшемся WhatsApp, и мы ответим в течение рабочего дня.',
   cs_deva_l:'Салон красоты · сайт', cs_deva_d:'Сайт студии лазерной эпиляции в Атырау: прайс по зонам, онлайн-запись, карта бонусов и личный кабинет клиентки.', cs_deva_t:'Свой дизайн|Онлайн-запись|Карта бонусов|Личный кабинет',
@@ -85,7 +85,7 @@ ru: {
   cs_gem_l:'Промышленное снабжение · сайт', cs_gem_d:'Сайт поставщика для промышленных предприятий: направления поставок, каталог, заявка-корзина и этапы работы, на трёх языках.', cs_gem_t:'RU · KZ · EN|Каталог|Заявка-корзина|Этапы работы'
 },
 kk: {
-  rot:'сатады|жазады|санайды|өседі', b_msg:'Құрастырғым келеді', cur:'Көру', sim_url:'сіздің-сайт.kz', sim_live:'Онлайн', sim_new:'Сайттан жаңа өтінім',
+  rot:'сатады|жазады|санайды|өседі', b_msg:'Құрастырғым келеді', cur:'Көру', sim_url:'сіздің-сайт.kz', sim_live:'Онлайн', sim_t1:'Өтінім қабылданды', sim_t2:'Клиент жазылды · ертең 12:30', sim_t3:'Төлем түсті · +15 000 ₸', sim_cash:'Бүгінгі касса',
   mods:'Сайт|Онлайн-жазылу|Kaspi арқылы төлем|Бонус картасы|Қойма|Касса және ауысым|Иесінің панелі|Мобильді қосымша|WhatsApp чат-боты|Клиенттерге ЖИ жауаптары|Қазақ тілі|Клиенттерге еске салу', sc_try:'Демоны көру',
   open:'Сайтты ашу', sent:'Өтінім дайын', sent_p:'Ашылған WhatsApp-та жіберіңіз, біз жұмыс күні ішінде жауап береміз.',
   cs_deva_l:'Сұлулық салоны · сайт', cs_deva_d:'Атыраудағы лазерлік эпиляция студиясының сайты: аймақтар бойынша баға, онлайн-жазылу, бонус картасы және клиенттің жеке кабинеті.', cs_deva_t:'Өз дизайны|Онлайн-жазылу|Бонус картасы|Жеке кабинет',
@@ -93,7 +93,7 @@ kk: {
   cs_gem_l:'Өнеркәсіптік жабдықтау · сайт', cs_gem_d:'Өнеркәсіптік кәсіпорындарға арналған жеткізуші сайты: жеткізу бағыттары, каталог, өтінім себеті және жұмыс кезеңдері, үш тілде.', cs_gem_t:'RU · KZ · EN|Каталог|Өтінім себеті|Жұмыс кезеңдері'
 },
 en: {
-  rot:'sell|book|count|grow', b_msg:'I want to build', cur:'View', sim_url:'your-site.kz', sim_live:'Live', sim_new:'New request from the site',
+  rot:'sell|book|count|grow', b_msg:'I want to build', cur:'View', sim_url:'your-site.kz', sim_live:'Live', sim_t1:'Request received', sim_t2:'Client booked · tomorrow 12:30', sim_t3:'Payment received · +15 000 ₸', sim_cash:'Cash today',
   mods:'Website|Online booking|Kaspi payments|Bonus card|Stock|Cash & shifts|Owner dashboard|Mobile app|WhatsApp bot|AI replies to clients|Kazakh language|Client reminders', sc_try:'Try the demo',
   open:'Open site', sent:'Request ready', sent_p:'Send it in the WhatsApp window that opened, and we will reply within a working day.',
   cs_deva_l:'Beauty salon · website', cs_deva_d:'Website for a laser hair removal studio in Atyrau: prices by zone, online booking, a bonus card and a personal client account.', cs_deva_t:'Own design|Online booking|Bonus card|Client account',
