@@ -150,15 +150,6 @@
     scrollTrigger: { trigger: svt, start: 'top 85%', once: true },
     onComplete: function () { if (!svt.querySelector('[aria-expanded="true"]')) svt.classList.add('wave'); } });
 
-  /* ---------- этапы: шкала рисуется, шаги выезжают ---------- */
-  var steps = document.querySelector('.steps');
-  if (steps) {
-    steps.classList.remove('reveal');
-    var o = { d: 0 };
-    gsap.to(o, { d: 1, ease: 'none', onUpdate: function () { steps.style.setProperty('--draw', o.d); }, scrollTrigger: { trigger: steps, start: 'top 85%', end: 'top 35%', scrub: 0.5 } });
-    gsap.fromTo(steps.querySelectorAll('.step'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 1, ease: 'expo.out', clearProps: 'opacity,visibility', scrollTrigger: { trigger: steps, start: 'top 80%', once: true } });
-  }
-
   /* ---------- кнопки-магниты ---------- */
   if (fine) [].forEach.call(document.querySelectorAll('.hero .btn, .cta .btn-a, .sc-go'), function (b) {
     b.addEventListener('pointermove', function (e) {
@@ -229,7 +220,7 @@
       cur.classList.toggle('off', !!off);
       cur.classList.toggle('lab', !!lab);
       cur.classList.toggle('big', !!big);
-      cur.classList.toggle('inv', !!t.closest('#process, .sky, .svp-in, .svb[aria-expanded="true"]') && !t.closest('.sim, .svp-v, .app'));
+      cur.classList.toggle('inv', !!t.closest('#process, .pilot, .svp-in, .svb[aria-expanded="true"]') && !t.closest('.sim, .svp-v, .app'));
       if (lab) curT.textContent = U('cur');
     });
     document.addEventListener('pointerleave', function () { cur.classList.add('off'); });

@@ -6,8 +6,8 @@ kk: {
   nav1:'Жұмыстар', nav2:'Қызметтер', nav3:'Қалай жұмыс істейміз', nav4:'Байланыс', nav5:'Жобаны талқылау',
   h_lbl:'Әзірлеу студиясы · Атырау, Қазақстан',
   h_t1:'Біз жасайтын сайттар',
-  p_lead:'Сырғытпаны тартыңыз да, бос беттен сайтыңыздың қалай өсетінін көріңіз.',
-  d_t:'Бизнесіңіз автопилотта',d_lead:'Клиенттерге өзі жауап беретін, бағасын айтатын және жазатын ботты тез қосамыз.',
+    d_t:'Бизнесіңіз автопилотта',d_dm:'Демо', x_url:'сіздің-сайт.kz', x_live:'Онлайн', x_m1:'Сәлеметсіз бе! Салонға сайт керек, жазылуымен', x_m2:'Сәлеметсіз бе! Клиенттер қазір қалай жазылады?', x_m3:'Өтінім қабылданды', x_need:'Не керек', x_plan:'Жұмыс жоспары', x_f1:'Онлайн-жазылу', x_f2:'Қызмет бағалары', x_f3:'Бот жауап береді', x_f4:'Клиентке бонус', x_f5:'Есеп және касса', x_ag:'Мерзім мен баға келісілді', x_nm:'Сіздің салон', x_bn:'750 бонус', x_b:'Жазылу', x_h:'Бір минутта жазылу', x_p:'Ыңғайлы уақытты таңдаңыз', x_ks:'Касса', x_c1:'Шаш қию', x_c2:'Маникюр', x_c3:'Күтім', x_bt:'Сәлеметсіз бе! Көмектесейін бе?', x_cl:'Түс таңдаймыз', x_ok:'Макет бекітілді', x_con:'Қосамыз', x_fe:'Телефоныңызға келеді', x_e1:'Жаңа өтінім', x_e1s:'Әйгерім, ертеңге', x_e2:'Клиент жазылды', x_e2s:'Ертең 12:30-да', x_e3s:'Төлем түсті', x_e4:'Еске салу кетті', x_e4s:'Ертең күтеміз', x_e5:'Есеп дайын', x_e5s:'Күн бір экранда',
+  d_lead:'Сіздің орныңызға жұмыс істейтін ботты тез қосамыз.',
   b_t:'Жобаңызды құрастырыңыз',b_lead:'Керегін белгілеңіз де, бізге жіберіңіз.',b_core:'Сіздің бизнес',b_empty:'Кемінде бір тармақты белгілеңіз.',b_send:'Бізбен байланысу',
   h_sub:'Бизнеске сайттар, есеп жүйелері мен қосымшалар жасаймыз. Әркімге — өз дизайны мен өз функциялары.',
   h_b1:'Жобаны талқылау', h_b2:'Жұмыстарды көру',
@@ -20,7 +20,7 @@ kk: {
   sv2:'Есеп және CRM', sv2p:'Сату, қойма, касса және клиенттер бір жүйеде.', 
   sv3:'Мобильді қосымшалар', sv3p:'Каталог, жазылу, бонустар және хабарламалар клиенттің телефонында.', 
   sv4:'Боттар және ЖИ', sv4p:'WhatsApp, Telegram және Instagram-да жауап береді, өтінімдерді есепке жібереді.', 
-  d_try:'Өз бизнесіңізге байқап көріңіз', d_demo:'Демо · бот өзі жауап береді', d_ask:'Клиент болып сұраңыз', d_cta:'Ботты қосу', sv1h:'Сатады және жазады', sv2h:'Қойма, касса, клиенттер', sv3h:'iOS және Android', sv4h:'Сіз үшін жауап береді', v1a:'Онлайн-жазылу', v1b:'Жазылу', v1c:'Сіз жазылдыңыз · 12:30', v2a:'Бүгінгі касса', v2b:'Жазылу', v2c:'Қойма', v2d:'2 тауар аз', v3a:'Бонус картасы', v3b:'1 250 бонус', v3c:'Ертең 12:30-да', v3d:'Сізді күтеміз, Әйгерім', v4a:'Шаш қию қанша тұрады?', v4b:'5 000 ₸. Бүгін 16:00-де орын бар', v4c:'Жазыңыз', v4d:'Дайын, сіз жазылдыңыз ✓',
+  d_try:'Өз бизнесіңізге байқап көріңіз', d_demo:'Бот өзі жауап береді', d_ask:'Клиент болып сұраңыз', d_cta:'Ботты қосу', sv1h:'Сатады және жазады', sv2h:'Қойма, касса, клиенттер', sv3h:'iOS және Android', sv4h:'Сіз үшін жауап береді', v1a:'Онлайн-жазылу', v1b:'Жазылу', v1c:'Сіз жазылдыңыз · 12:30', v2a:'Бүгінгі касса', v2b:'Жазылу', v2c:'Қойма', v2d:'2 тауар аз', v3a:'Бонус картасы', v3b:'1 250 бонус', v3c:'Ертең 12:30-да', v3d:'Сізді күтеміз, Әйгерім', v4a:'Шаш қию қанша тұрады?', v4b:'5 000 ₸. Бүгін 16:00-де орын бар', v4c:'Жазыңыз', v4d:'Дайын, сіз жазылдыңыз ✓',
   p_t:'Өтінімнен іске қосуға дейін',
   p1:'Өтінім', p1p:'WhatsApp-қа жазасыз немесе сайтта өтінім қалдырасыз.',
   p2:'Талдау', p2p:'Бизнесіңіз бен міндетті талдап, мерзім мен бағаны айтамыз.',
@@ -38,8 +38,8 @@ en: {
   nav1:'Work', nav2:'Services', nav3:'How we work', nav4:'Contact', nav5:'Discuss a project',
   h_lbl:'Development studio · Atyrau, Kazakhstan',
   h_t1:'Websites that',
-  p_lead:'Drag the slider and watch your website grow from an empty page.',
-  d_t:'Your business on autopilot',d_lead:'We quickly connect a bot that answers clients, names the price and books them by itself.',
+    d_t:'Your business on autopilot',d_dm:'Demo', x_url:'your-site.kz', x_live:'Live', x_m1:'Hello! I need a website for my salon, with booking', x_m2:'Hello! How do clients book with you now?', x_m3:'Request received', x_need:'What you need', x_plan:'Work plan', x_f1:'Online booking', x_f2:'Service prices', x_f3:'Bot replies', x_f4:'Client bonuses', x_f5:'Sales and cash', x_ag:'Deadline and price agreed', x_nm:'Your salon', x_bn:'750 points', x_b:'Book now', x_h:'Book in a minute', x_p:'Pick a time that suits you', x_ks:'Cash', x_c1:'Haircut', x_c2:'Manicure', x_c3:'Facial', x_bt:'Hello! Can I help?', x_cl:'Choosing the colour', x_ok:'Design approved', x_con:'Connecting', x_fe:'Sent to your phone', x_e1:'New request', x_e1s:'Aigerim, for tomorrow', x_e2:'Client booked', x_e2s:'Tomorrow at 12:30', x_e3s:'Payment received', x_e4:'Reminder sent', x_e4s:'See you tomorrow', x_e5:'Report is ready', x_e5s:'The day on one screen',
+  d_lead:'We quickly connect a bot that works for you.',
   b_t:'Build your project',b_lead:'Tick what you need and send it to us.',b_core:'Your business',b_empty:'Tick at least one item.',b_send:'Contact us',
   h_sub:'We build websites, business systems and apps. Every client gets their own design and their own features.',
   h_b1:'Discuss a project', h_b2:'See our work',
@@ -52,7 +52,7 @@ en: {
   sv2:'Systems and CRM', sv2p:'Sales, stock, cash and clients in one system.', 
   sv3:'Mobile apps', sv3p:'Catalogue, booking, bonuses and notifications on the client’s phone.', 
   sv4:'Bots and AI', sv4p:'They reply in WhatsApp, Telegram and Instagram and pass requests to your system.', 
-  d_try:'Try it on your business', d_demo:'Demo · the bot replies by itself', d_ask:'Ask as a client', d_cta:'Connect the bot', sv1h:'Sell and book', sv2h:'Stock, cash, clients', sv3h:'iOS and Android', sv4h:'Reply for you', v1a:'Online booking', v1b:'Book now', v1c:'You are booked · 12:30', v2a:'Cash today', v2b:'Bookings', v2c:'Stock', v2d:'2 running low', v3a:'Bonus card', v3b:'1 250 points', v3c:'Tomorrow at 12:30', v3d:'See you, Aigerim', v4a:'How much is a haircut?', v4b:'5 000 ₸. There is a slot today at 16:00', v4c:'Book me in', v4d:'Done, you are booked ✓',
+  d_try:'Try it on your business', d_demo:'The bot replies by itself', d_ask:'Ask as a client', d_cta:'Connect the bot', sv1h:'Sell and book', sv2h:'Stock, cash, clients', sv3h:'iOS and Android', sv4h:'Reply for you', v1a:'Online booking', v1b:'Book now', v1c:'You are booked · 12:30', v2a:'Cash today', v2b:'Bookings', v2c:'Stock', v2d:'2 running low', v3a:'Bonus card', v3b:'1 250 points', v3c:'Tomorrow at 12:30', v3d:'See you, Aigerim', v4a:'How much is a haircut?', v4b:'5 000 ₸. There is a slot today at 16:00', v4c:'Book me in', v4d:'Done, you are booked ✓',
   p_t:'From request to launch',
   p1:'Request', p1p:'Message us on WhatsApp or leave a request on the site.',
   p2:'Review', p2p:'We look into your business and task, and give a timeline and price.',
@@ -71,7 +71,7 @@ en: {
 /* Строки блока «Работы» и формы. Казахский и английский — черновик. */
 window.UI = {
 ru: {
-  rot:'продают|записывают|считают|растут', b_msg:'Хочу собрать', b_pick:'Вы выбрали', b_wa:'Здравствуйте! Хочу обсудить проект', cur:'Смотреть', sim_url:'ваш-сайт.kz', sim_live:'Онлайн', sim_t1:'Заявка принята', sim_t1s:'Айгерим: хочу записаться на завтра', sim_t2:'Клиент записан', sim_t2s:'Завтра · 12:30', sim_t3:'+15 000 ₸', sim_t3s:'Оплата поступила', sim_cash:'Касса сегодня',
+  rot:'продают|записывают|считают|растут', b_msg:'Хочу собрать', b_pick:'Вы выбрали', b_wa:'Здравствуйте! Хочу обсудить проект', cur:'Смотреть',
   mods:'Сайт|Онлайн-запись|Оплата Kaspi|Бонусная карта|Склад|Кассы и смены|Панель владельца|Мобильное приложение|Чат-бот WhatsApp|ИИ-ответы клиентам|Казахский язык|Напоминания клиентам', sc_try:'Попробовать демо',
   open:'Открыть сайт', sent:'Заявка готова', sent_p:'Отправьте её в открывшемся WhatsApp, и мы ответим в течение рабочего дня.',
   cs_deva_l:'Салон красоты · сайт', cs_deva_d:'Сайт студии лазерной эпиляции в Атырау: прайс по зонам, онлайн-запись, карта бонусов и личный кабинет клиентки.', cs_deva_t:'Свой дизайн|Онлайн-запись|Карта бонусов|Личный кабинет',
@@ -79,7 +79,7 @@ ru: {
   cs_gem_l:'Промышленное снабжение · сайт', cs_gem_d:'Сайт поставщика для промышленных предприятий: направления поставок, каталог, заявка-корзина и этапы работы, на трёх языках.', cs_gem_t:'RU · KZ · EN|Каталог|Заявка-корзина|Этапы работы'
 },
 kk: {
-  rot:'сатады|жазады|санайды|өседі', b_msg:'Құрастырғым келеді', b_pick:'Сіз таңдадыңыз', b_wa:'Сәлеметсіз бе! Жобаны талқылағым келеді', cur:'Көру', sim_url:'сіздің-сайт.kz', sim_live:'Онлайн', sim_t1:'Өтінім қабылданды', sim_t1s:'Әйгерім: ертеңге жазылғым келеді', sim_t2:'Клиент жазылды', sim_t2s:'Ертең · 12:30', sim_t3:'+15 000 ₸', sim_t3s:'Төлем түсті', sim_cash:'Бүгінгі касса',
+  rot:'сатады|жазады|санайды|өседі', b_msg:'Құрастырғым келеді', b_pick:'Сіз таңдадыңыз', b_wa:'Сәлеметсіз бе! Жобаны талқылағым келеді', cur:'Көру',
   mods:'Сайт|Онлайн-жазылу|Kaspi арқылы төлем|Бонус картасы|Қойма|Касса және ауысым|Иесінің панелі|Мобильді қосымша|WhatsApp чат-боты|Клиенттерге ЖИ жауаптары|Қазақ тілі|Клиенттерге еске салу', sc_try:'Демоны көру',
   open:'Сайтты ашу', sent:'Өтінім дайын', sent_p:'Ашылған WhatsApp-та жіберіңіз, біз жұмыс күні ішінде жауап береміз.',
   cs_deva_l:'Сұлулық салоны · сайт', cs_deva_d:'Атыраудағы лазерлік эпиляция студиясының сайты: аймақтар бойынша баға, онлайн-жазылу, бонус картасы және клиенттің жеке кабинеті.', cs_deva_t:'Өз дизайны|Онлайн-жазылу|Бонус картасы|Жеке кабинет',
@@ -87,7 +87,7 @@ kk: {
   cs_gem_l:'Өнеркәсіптік жабдықтау · сайт', cs_gem_d:'Өнеркәсіптік кәсіпорындарға арналған жеткізуші сайты: жеткізу бағыттары, каталог, өтінім себеті және жұмыс кезеңдері, үш тілде.', cs_gem_t:'RU · KZ · EN|Каталог|Өтінім себеті|Жұмыс кезеңдері'
 },
 en: {
-  rot:'sell|book|count|grow', b_msg:'I want to build', b_pick:'Your choice', b_wa:'Hello! I would like to discuss a project', cur:'View', sim_url:'your-site.kz', sim_live:'Live', sim_t1:'Request received', sim_t1s:'Aigerim: I’d like to book for tomorrow', sim_t2:'Client booked', sim_t2s:'Tomorrow · 12:30', sim_t3:'+15 000 ₸', sim_t3s:'Payment received', sim_cash:'Cash today',
+  rot:'sell|book|count|grow', b_msg:'I want to build', b_pick:'Your choice', b_wa:'Hello! I would like to discuss a project', cur:'View',
   mods:'Website|Online booking|Kaspi payments|Bonus card|Stock|Cash & shifts|Owner dashboard|Mobile app|WhatsApp bot|AI replies to clients|Kazakh language|Client reminders', sc_try:'Try the demo',
   open:'Open site', sent:'Request ready', sent_p:'Send it in the WhatsApp window that opened, and we will reply within a working day.',
   cs_deva_l:'Beauty salon · website', cs_deva_d:'Website for a laser hair removal studio in Atyrau: prices by zone, online booking, a bonus card and a personal client account.', cs_deva_t:'Own design|Online booking|Bonus card|Client account',
@@ -96,62 +96,72 @@ en: {
 }
 };
 
-/* Живой бот в блоке «Ваш бизнес на автопилоте»: готовые сценарии по сферам. Данные выдуманные.
-   chat — переписка по очереди (клиент, бот, клиент…), {me} — место для названия бизнеса;
-   q — вопросы, которые можно нажать, и ответы бота; ev — события дня. Казахский и английский — черновик. */
+/* бот «Примерьте на свой бизнес»: st — пять этапов, у сферы: chat переписка, q вопросы, bk запись, rem напоминание, pay оплата, rp отчёт */
 window.BOT = {
 ru: {
-  me:'Это «{n}». ', auto:'САМ', req:'Нужен бот для',
-  cap:['Бот договорился с клиентом','Напоминание ушло само','Клиент пришёл','Оплата поступила','Склад предупредил','Отчёт пришёл владельцу'],
+  me:'Это «{n}». ', req:'Нужен бот для', free:'свободно', cl:'Телефон клиента', cash:'Касса сегодня', cashD:'Касса за день', rep:'Отчёт за день',
+  st:[['Бот отвечает сам','Даже ночью и в выходные'],['Бот записывает клиента','Сам находит свободное время'],['Бот напоминает','Клиент не забудет прийти'],['Бот отмечает оплату','Сумма сразу видна в кассе'],['Бот присылает отчёт','Весь день на одном экране']],
   s:[
     { n:'Салон', ph:'Название салона', d:'Ваш салон',
-      chat:['Здравствуйте! Есть место сегодня?','Здравствуйте! {me}Сегодня свободно 12:30 и 15:00. Как удобнее?','12:30. Сколько стоит чистка лица?','15 000 ₸, около часа. Записать вас?','Да','Готово, вы записаны ✓'],
+      chat:['Здравствуйте! Есть место сегодня?','Здравствуйте! {me}Сегодня свободно 12:30 и 15:00. Как удобнее?','12:30. Сколько стоит чистка лица?','15 000 ₸, около часа. Записать вас?'],
       q:[['Сколько стоит?','Чистка лица 15 000 ₸, маникюр 8 000 ₸. Записать вас?'],['Есть время завтра?','Завтра свободно 12:30 и 15:00. На какое время записать?'],['Запишите на 12:30','Готово, вы записаны на завтра, 12:30 ✓']],
-      ev:[['Напоминание отправлено','Айгерим, ждём вас сегодня в 12:30'],['Айгерим пришла','12:30 · мастер Динара'],['+15 000 ₸','Оплата по записи 12:30'],['Крем заканчивается','Осталось 3 шт., заказ готов'],['День закрыт','9 клиентов, 4 записал бот · касса 186 000 ₸']] },
+      bk:['Запись на сегодня',[['10:00','Мадина'],['11:00','Жанна'],['12:30','Айгерим','Чистка лица'],['15:00','']],'Клиент записан'],
+      rem:['Айгерим, ждём вас сегодня в 12:30','Спасибо, буду!'], pay:[15000,'Айгерим, чистка лица',62000], rp:[9,'клиентов',4,'записал бот',186000,'Крем: осталось 3 шт.'] },
     { n:'Сервис', ph:'Название сервиса', d:'Ваш сервис',
-      chat:['Здравствуйте! Разбил экран на iPhone 13, почините?','Здравствуйте! {me}Да, замена экрана 45 000 ₸, около часа.','А сегодня можно?','Свободно 12:30 и 16:00. Записать вас?','На 12:30','Готово, вы записаны ✓'],
+      chat:['Здравствуйте! Разбил экран на iPhone 13, почините?','Здравствуйте! {me}Да, замена экрана 45 000 ₸, около часа.','А сегодня можно?','Свободно 12:30 и 16:00. Записать вас?'],
       q:[['Сколько стоит?','Экран 45 000 ₸, аккумулятор 18 000 ₸. Записать вас?'],['Есть время завтра?','Завтра свободно 12:30 и 16:00. На какое время записать?'],['Запишите на 12:30','Готово, вы записаны на завтра, 12:30 ✓']],
-      ev:[['Напоминание отправлено','Тимур, ждём вас сегодня в 12:30'],['Тимур пришёл','iPhone 13 · замена экрана'],['+45 000 ₸','Оплата за ремонт'],['Экраны заканчиваются','Осталось 2 шт., заказ готов'],['День закрыт','12 ремонтов, 5 записал бот · касса 320 000 ₸']] },
+      bk:['Запись на сегодня',[['10:00','Samsung A54'],['11:30','MacBook Air'],['12:30','Тимур','iPhone 13, экран'],['16:00','']],'Клиент записан'],
+      rem:['Тимур, ждём вас сегодня в 12:30','Спасибо, буду!'], pay:[45000,'Тимур, замена экрана',96000], rp:[12,'ремонтов',5,'записал бот',320000,'Экраны: осталось 2 шт.'] },
     { n:'Магазин', ph:'Название магазина', d:'Ваш магазин',
-      chat:['Здравствуйте! Кроссовки 42 размера есть?','Здравствуйте! {me}Есть белые и чёрные, 24 000 ₸.','Белые. Отложите?','Отложу до 19:00. Напомнить вам утром?','Да','Готово, заказ ждёт вас ✓'],
+      st:{1:['Бот оформляет заказ','Сам проверяет наличие'],2:['Бот напоминает','Клиент не забудет забрать']},
+      chat:['Здравствуйте! Кроссовки 42 размера есть?','Здравствуйте! {me}Есть белые и чёрные, 24 000 ₸.','Белые. Отложите?','Отложу до 19:00. Напомнить вам утром?'],
       q:[['Сколько стоит?','Кроссовки 24 000 ₸, футболки 7 000 ₸. Отложить для вас?'],['Есть в наличии?','Да, 42 размер есть: белые и чёрные. Какие отложить?'],['Отложите для меня','Готово, заказ ждёт вас сегодня до 19:00 ✓']],
-      ev:[['Напоминание отправлено','Айгерим, ваш заказ ждёт вас'],['Айгерим забрала заказ','Кроссовки, 42 размер'],['+24 000 ₸','Оплата заказа'],['42 размер заканчивается','Осталось 2 пары, заказ готов'],['День закрыт','21 продажа, 7 через бота · касса 412 000 ₸']] }
+      bk:['Заказы на сегодня',[['11:00','Футболка, M'],['14:00','Кроссовки, 40'],['19:00','Айгерим','Кроссовки белые, 42'],['20:00','']],'Заказ оформлен'],
+      rem:['Айгерим, ваш заказ ждёт вас до 19:00','Спасибо, заберу!'], pay:[24000,'Айгерим, кроссовки',118000], rp:[21,'продажа',7,'через бота',412000,'42 размер: осталось 2 пары'] }
   ]
 },
 kk: {
-  me:'Бұл — «{n}». ', auto:'ӨЗІ', req:'Бот керек',
-  cap:['Бот клиентпен келісті','Еске салу өзі кетті','Клиент келді','Төлем түсті','Қойма ескертті','Есеп иесіне келді'],
+  me:'Бұл — «{n}». ', req:'Бот керек', free:'бос', cl:'Клиенттің телефоны', cash:'Бүгінгі касса', cashD:'Күндік касса', rep:'Күндік есеп',
+  st:[['Бот өзі жауап береді','Түнде де, демалыста да'],['Бот клиентті жазады','Бос уақытты өзі табады'],['Бот еске салады','Клиент келуді ұмытпайды'],['Бот төлемді белгілейді','Сома бірден кассада көрінеді'],['Бот есеп жібереді','Бүкіл күн бір экранда']],
   s:[
     { n:'Салон', ph:'Салон атауы', d:'Сіздің салон',
-      chat:['Сәлеметсіз бе! Бүгін орын бар ма?','Сәлеметсіз бе! {me}Бүгін 12:30 және 15:00 бос. Қайсысы ыңғайлы?','12:30. Бет тазалау қанша тұрады?','15 000 ₸, шамамен бір сағат. Жазайын ба?','Иә','Дайын, сіз жазылдыңыз ✓'],
+      chat:['Сәлеметсіз бе! Бүгін орын бар ма?','Сәлеметсіз бе! {me}Бүгін 12:30 және 15:00 бос. Қайсысы ыңғайлы?','12:30. Бет тазалау қанша тұрады?','15 000 ₸, шамамен бір сағат. Жазайын ба?'],
       q:[['Қанша тұрады?','Бет тазалау 15 000 ₸, маникюр 8 000 ₸. Сізді жазайын ба?'],['Ертең уақыт бар ма?','Ертең 12:30 және 15:00 бос. Қай уақытқа жазайын?'],['12:30-ға жазыңыз','Дайын, сіз ертең 12:30-ға жазылдыңыз ✓']],
-      ev:[['Еске салу жіберілді','Әйгерім, бүгін 12:30-да күтеміз'],['Әйгерім келді','12:30 · шебер Динара'],['+15 000 ₸','12:30 жазылу бойынша төлем'],['Крем бітіп барады','3 дана қалды, тапсырыс дайын'],['Күн жабылды','9 клиент, 4-ін бот жазды · касса 186 000 ₸']] },
+      bk:['Бүгінгі жазылу',[['10:00','Мадина'],['11:00','Жанна'],['12:30','Әйгерім','Бет тазалау'],['15:00','']],'Клиент жазылды'],
+      rem:['Әйгерім, бүгін 12:30-да күтеміз','Рақмет, келемін!'], pay:[15000,'Әйгерім, бет тазалау',62000], rp:[9,'клиент',4,'бот жазды',186000,'Крем: 3 дана қалды'] },
     { n:'Сервис', ph:'Сервис атауы', d:'Сіздің сервис',
-      chat:['Сәлеметсіз бе! iPhone 13 экраны сынды, жөндейсіз бе?','Сәлеметсіз бе! {me}Иә, экран ауыстыру 45 000 ₸, шамамен бір сағат.','Бүгін бола ма?','12:30 және 16:00 бос. Жазайын ба?','12:30-ға','Дайын, сіз жазылдыңыз ✓'],
+      chat:['Сәлеметсіз бе! iPhone 13 экраны сынды, жөндейсіз бе?','Сәлеметсіз бе! {me}Иә, экран ауыстыру 45 000 ₸, шамамен бір сағат.','Бүгін бола ма?','12:30 және 16:00 бос. Жазайын ба?'],
       q:[['Қанша тұрады?','Экран 45 000 ₸, батарея 18 000 ₸. Сізді жазайын ба?'],['Ертең уақыт бар ма?','Ертең 12:30 және 16:00 бос. Қай уақытқа жазайын?'],['12:30-ға жазыңыз','Дайын, сіз ертең 12:30-ға жазылдыңыз ✓']],
-      ev:[['Еске салу жіберілді','Тимур, бүгін 12:30-да күтеміз'],['Тимур келді','iPhone 13 · экран ауыстыру'],['+45 000 ₸','Жөндеу төлемі'],['Экрандар бітіп барады','2 дана қалды, тапсырыс дайын'],['Күн жабылды','12 жөндеу, 5-ін бот жазды · касса 320 000 ₸']] },
+      bk:['Бүгінгі жазылу',[['10:00','Samsung A54'],['11:30','MacBook Air'],['12:30','Тимур','iPhone 13, экран'],['16:00','']],'Клиент жазылды'],
+      rem:['Тимур, бүгін 12:30-да күтеміз','Рақмет, келемін!'], pay:[45000,'Тимур, экран ауыстыру',96000], rp:[12,'жөндеу',5,'бот жазды',320000,'Экрандар: 2 дана қалды'] },
     { n:'Дүкен', ph:'Дүкен атауы', d:'Сіздің дүкен',
-      chat:['Сәлеметсіз бе! 42 өлшемді кроссовка бар ма?','Сәлеметсіз бе! {me}Ақ және қара түсі бар, 24 000 ₸.','Ақ түсін қалдырасыз ба?','19:00-ге дейін сақтаймын. Таңертең еске салайын ба?','Иә','Дайын, тапсырыс сізді күтеді ✓'],
+      st:{1:['Бот тапсырысты рәсімдейді','Қолда барын өзі тексереді'],2:['Бот еске салады','Клиент алып кетуді ұмытпайды']},
+      chat:['Сәлеметсіз бе! 42 өлшемді кроссовка бар ма?','Сәлеметсіз бе! {me}Ақ және қара түсі бар, 24 000 ₸.','Ақ түсін қалдырасыз ба?','19:00-ге дейін сақтаймын. Таңертең еске салайын ба?'],
       q:[['Қанша тұрады?','Кроссовка 24 000 ₸, футболка 7 000 ₸. Сізге қалдырайын ба?'],['Қолда бар ма?','Иә, 42 өлшем бар: ақ және қара. Қайсысын қалдырайын?'],['Маған қалдырыңыз','Дайын, тапсырыс бүгін 19:00-ге дейін сізді күтеді ✓']],
-      ev:[['Еске салу жіберілді','Әйгерім, тапсырысыңыз күтіп тұр'],['Әйгерім тапсырысын алды','Кроссовка, 42 өлшем'],['+24 000 ₸','Тапсырыс төлемі'],['42 өлшем бітіп барады','2 жұп қалды, тапсырыс дайын'],['Күн жабылды','21 сату, 7-еуі бот арқылы · касса 412 000 ₸']] }
+      bk:['Бүгінгі тапсырыстар',[['11:00','Футболка, M'],['14:00','Кроссовка, 40'],['19:00','Әйгерім','Ақ кроссовка, 42'],['20:00','']],'Тапсырыс рәсімделді'],
+      rem:['Әйгерім, тапсырысыңыз 19:00-ге дейін күтеді','Рақмет, алып кетемін!'], pay:[24000,'Әйгерім, кроссовка',118000], rp:[21,'сату',7,'бот арқылы',412000,'42 өлшем: 2 жұп қалды'] }
   ]
 },
 en: {
-  me:'This is “{n}”. ', auto:'AUTO', req:'I need a bot for',
-  cap:['The bot closed the deal','The reminder went out by itself','The client arrived','Payment received','Stock sent a warning','The owner got the report'],
+  me:'This is “{n}”. ', req:'I need a bot for', free:'free', cl:'Client’s phone', cash:'Cash today', cashD:'Cash for the day', rep:'Daily report',
+  st:[['The bot replies','Even at night and on weekends'],['The bot books the client','Finds a free slot by itself'],['The bot reminds','The client will not forget to come'],['The bot logs the payment','The sum shows up in the cash desk'],['The bot sends a report','The whole day on one screen']],
   s:[
     { n:'Salon', ph:'Salon name', d:'Your salon',
-      chat:['Hi! Any slots today?','Hello! {me}12:30 and 15:00 are free today. Which suits you?','12:30. How much is a facial?','15 000 ₸, about an hour. Shall I book you?','Yes','Done, you are booked ✓'],
+      chat:['Hi! Any slots today?','Hello! {me}12:30 and 15:00 are free today. Which suits you?','12:30. How much is a facial?','15 000 ₸, about an hour. Shall I book you?'],
       q:[['How much is it?','Facial 15 000 ₸, manicure 8 000 ₸. Shall I book you?'],['Any time tomorrow?','12:30 and 15:00 are free tomorrow. Which one shall I book?'],['Book me for 12:30','Done, you are booked for tomorrow, 12:30 ✓']],
-      ev:[['Reminder sent','Aigerim, see you today at 12:30'],['Aigerim arrived','12:30 · master Dinara'],['+15 000 ₸','Payment for the 12:30 booking'],['Cream is running low','3 left, order is ready'],['Day closed','9 clients, 4 booked by the bot · cash 186 000 ₸']] },
+      bk:['Bookings today',[['10:00','Madina'],['11:00','Zhanna'],['12:30','Aigerim','Facial'],['15:00','']],'Client booked'],
+      rem:['Aigerim, see you today at 12:30','Thanks, I will be there!'], pay:[15000,'Aigerim, facial',62000], rp:[9,'clients',4,'booked by the bot',186000,'Cream: 3 left'] },
     { n:'Repair', ph:'Service name', d:'Your service',
-      chat:['Hi! I broke my iPhone 13 screen, can you fix it?','Hello! {me}Yes, a new screen is 45 000 ₸, about an hour.','Can I come today?','12:30 and 16:00 are free. Shall I book you?','12:30','Done, you are booked ✓'],
+      chat:['Hi! I broke my iPhone 13 screen, can you fix it?','Hello! {me}Yes, a new screen is 45 000 ₸, about an hour.','Can I come today?','12:30 and 16:00 are free. Shall I book you?'],
       q:[['How much is it?','Screen 45 000 ₸, battery 18 000 ₸. Shall I book you?'],['Any time tomorrow?','12:30 and 16:00 are free tomorrow. Which one shall I book?'],['Book me for 12:30','Done, you are booked for tomorrow, 12:30 ✓']],
-      ev:[['Reminder sent','Timur, see you today at 12:30'],['Timur arrived','iPhone 13 · screen replacement'],['+45 000 ₸','Payment for the repair'],['Screens are running low','2 left, order is ready'],['Day closed','12 repairs, 5 booked by the bot · cash 320 000 ₸']] },
+      bk:['Bookings today',[['10:00','Samsung A54'],['11:30','MacBook Air'],['12:30','Timur','iPhone 13, screen'],['16:00','']],'Client booked'],
+      rem:['Timur, see you today at 12:30','Thanks, I will be there!'], pay:[45000,'Timur, screen replacement',96000], rp:[12,'repairs',5,'booked by the bot',320000,'Screens: 2 left'] },
     { n:'Shop', ph:'Shop name', d:'Your shop',
-      chat:['Hi! Do you have sneakers in size 42?','Hello! {me}Yes, white and black, 24 000 ₸.','White. Can you hold them?','I will hold them until 19:00. Remind you in the morning?','Yes','Done, your order is waiting ✓'],
+      st:{1:['The bot takes the order','Checks the stock by itself'],2:['The bot reminds','The client will not forget to pick up']},
+      chat:['Hi! Do you have sneakers in size 42?','Hello! {me}Yes, white and black, 24 000 ₸.','White. Can you hold them?','I will hold them until 19:00. Remind you in the morning?'],
       q:[['How much is it?','Sneakers 24 000 ₸, T-shirts 7 000 ₸. Shall I hold them for you?'],['Is it in stock?','Yes, size 42 is here in white and black. Which one shall I hold?'],['Hold it for me','Done, your order is waiting until 19:00 today ✓']],
-      ev:[['Reminder sent','Aigerim, your order is waiting'],['Aigerim picked up the order','Sneakers, size 42'],['+24 000 ₸','Payment for the order'],['Size 42 is running low','2 pairs left, order is ready'],['Day closed','21 sales, 7 via the bot · cash 412 000 ₸']] }
+      bk:['Orders today',[['11:00','T-shirt, M'],['14:00','Sneakers, 40'],['19:00','Aigerim','White sneakers, 42'],['20:00','']],'Order placed'],
+      rem:['Aigerim, your order is waiting until 19:00','Thanks, I will pick it up!'], pay:[24000,'Aigerim, sneakers',118000], rp:[21,'sales',7,'via the bot',412000,'Size 42: 2 pairs left'] }
   ]
 }
 };
