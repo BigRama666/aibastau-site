@@ -64,8 +64,7 @@
   var hdr = document.getElementById('hdr'), lastY = 0;
   function onScrollY(y) {
     var menuOpen = document.getElementById('menu').classList.contains('open');
-    if (!menuOpen) hdr.classList.toggle('hide', y > 320 && y > lastY + 2);
-    if (y < lastY - 2) hdr.classList.remove('hide');
+    hdr.classList.remove('hide');
     lastY = y;
   }
   if (lenis) lenis.on('scroll', function (e) { onScrollY(e.scroll); });
@@ -108,7 +107,6 @@
       .fromTo('.hero-h .li', { autoAlpha: 1, yPercent: 110 }, { yPercent: 0, stagger: 0.12 }, 0.25)
       .fromTo('.hero .sub', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 0.5)
       .fromTo('.hero .actions', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 0.6)
-      .fromTo('.facts>div', { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, stagger: 0.08 }, 0.55)
       .fromTo('.wall-in', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1.15, duration: 2.2, ease: 'expo.out' }, 0)
       .add(startRot, 1.0);
     /* знак слегка уходит вверх при прокрутке */

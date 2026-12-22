@@ -46,7 +46,7 @@ h2.tt{font-size:clamp(34px,5vw,60px);margin-top:14px}
 .lead{color:var(--cap-n);margin:12px 0 0;max-width:680px}
 .paper .lead{color:var(--cap-b)}
 .head{margin-bottom:44px}
-section{padding:104px 0;border-top:1px solid var(--line-n)}
+section{padding:72px 0;border-top:1px solid var(--line-n)}
 .paper{background:var(--bone);color:var(--navy);border-top:0}
 .paper p,.paper dd{color:var(--black)}
 
@@ -459,9 +459,9 @@ html.loading body{overflow:hidden}
 .js-motion .hero-h .li,.js-motion .hero .lbl,.js-motion .hero .mark,.js-motion .hero .sub,.js-motion .hero .actions,.js-motion .facts>div{visibility:hidden}
 /* шапка прячется при прокрутке вниз */
 header{transition:transform .45s var(--ease),border-color .2s,background .2s}
-header.hide{transform:translateY(-100%)}
+header.hide{transform:none}
 /* манифест */
-#manifest{padding:140px 0}
+#manifest{padding:90px 0}
 .mf{font:600 clamp(30px,4.6vw,64px)/1.12 var(--h);letter-spacing:-.03em;margin:18px 0 0;max-width:1150px}
 .mf .w{opacity:.14;transition:opacity .2s linear}
 .mf .w.on{opacity:1}
@@ -502,7 +502,7 @@ header.hide{transform:translateY(-100%)}
   .show-head .lead{display:none}
   .sc-body{flex-direction:column;align-items:flex-start;padding:18px}
 }
-@media (min-width:901px){.js-motion #manifest{min-height:100vh;display:flex;align-items:center;padding:0}.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
+@media (min-width:901px){.js-motion #manifest{min-height:62vh;display:flex;align-items:center;padding:90px 0}.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
 @media (prefers-reduced-motion:reduce){#pre{display:none}.mf .w{opacity:1}.rot{transform:none!important}}
 
 /* ===== Живой фон, конструктор, курсор, бегущие строки (22.12.2026) ===== */
@@ -516,7 +516,7 @@ header.hide{transform:translateY(-100%)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq-r .mq-track{animation-direction:reverse}
 /* конструктор */
-#build{padding:120px 0}
+#build{padding:80px 0}
 .bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--t);color:var(--bone);background:#fff;border:1px solid var(--line-b);border-radius:999px;padding:11px 18px 11px 12px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
@@ -582,7 +582,7 @@ header.hide{transform:translateY(-100%)}
 
 /* ===== «Попробуйте сами»: переключатель всегда под рукой (22.12.2026) ===== */
 #ctabs{position:sticky;top:0;z-index:40;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;transition:top .45s var(--ease);margin-left:-12px;margin-right:-12px;padding:0 12px}
-#hdr:not(.hide) ~ main #ctabs{top:72px}
+
 .tnav{display:flex;gap:8px;margin-left:auto;padding-left:12px;flex:none}
 .tnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-b);background:#fff;color:var(--bone);font:600 16px var(--t);cursor:pointer;transition:border-color .2s,color .2s}
 .tnav button:hover{border-color:var(--cyan);color:var(--teal)}
@@ -831,6 +831,45 @@ header.hide{transform:translateY(-100%)}
 .f-pay .auto,.f-rep .auto{color:#fff}
 .ev li em{margin-left:auto;font:700 10px var(--m);font-style:normal;letter-spacing:.06em;color:var(--cyan);opacity:0;transition:opacity .3s}
 .ev li.on em,.ev li.done em{opacity:1}
+
+/* ===== проекты списком + окно с демо (22.12.2026) ===== */
+.plist{display:grid;border-top:1px solid var(--line-n)}
+.prow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 200px auto;align-items:center;gap:28px;padding:22px 8px;border-bottom:1px solid var(--line-n);transition:background .3s,padding .35s var(--ease)}
+.prow:hover,.prow:focus-visible{background:#fff;padding-left:20px;padding-right:20px}
+.prow .pn{font:500 14px var(--m);color:var(--teal)}
+.prow .pt{display:grid;gap:6px}
+.prow .pt b{font:700 clamp(26px,3.4vw,46px)/1.05 var(--h);letter-spacing:-.03em;color:var(--bone)}
+.prow .pt small{font:500 12px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--cap-n)}
+.prow .pi{display:block;width:200px;aspect-ratio:16/11;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(19,35,43,.14);transform:rotate(-2deg) scale(.96);transition:transform .45s var(--ease)}
+.prow:hover .pi{transform:rotate(0) scale(1.04)}
+.prow .pi img{width:100%;height:100%;object-fit:cover;display:block}
+.prow .pgo{font:600 15px var(--t);color:#fff;background:var(--cyan);padding:12px 20px;border-radius:999px;white-space:nowrap;transition:background .3s}
+.prow:hover .pgo{background:var(--teal)}
+.pm{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:3vh 3vw}
+.pm[hidden]{display:none}
+.pm-bg{position:absolute;inset:0;background:rgba(15,44,51,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.pm-box{position:relative;width:min(1320px,100%);max-height:94vh;overflow:auto;background:var(--navy);border-radius:24px;padding:22px 28px 28px;box-shadow:0 40px 100px rgba(0,0,0,.35);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .35s,transform .45s var(--ease);overscroll-behavior:contain}
+.pm.on .pm-bg{opacity:1}.pm.on .pm-box{opacity:1;transform:none}
+.pm-x{position:absolute;top:14px;right:16px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-n);background:#fff;font:400 26px/1 var(--t);color:var(--bone);cursor:pointer}
+.pm-x:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+html.pm-lock,html.pm-lock body{overflow:hidden}
+.pm #ctabs{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0 56px 18px 0}
+.pm .screen{height:min(600px,62vh)}
+.pm .case{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
+html.pm-lock .cur{display:none}
+@media (max-width:900px){
+  .prow{grid-template-columns:36px minmax(0,1fr) auto;gap:14px;padding:18px 4px}
+  .prow .pi{display:none}
+  .prow .pgo{padding:10px 16px;font-size:0}
+  .prow .pgo::after{content:"→";font-size:18px}
+  .prow .pt b{font-size:24px}
+  .pm .tnav{display:none}
+  .pm{padding:0}
+  .pm-box{max-height:100%;height:100%;border-radius:0;padding:14px 12px 20px}
+  .pm .case{grid-template-columns:minmax(0,1fr)}
+  .pm .screen{height:calc(100vh - 230px)!important;min-height:380px}
+  .pm #ctabs{margin-right:48px}
+}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -881,11 +920,6 @@ header.hide{transform:translateY(-100%)}
         <a class="btn btn-o" href="#work" data-i="h_b2">Смотреть работы</a>
       </div>
     </div>
-    <div class="facts reveal">
-      <div><span data-i="fc1">Проекты на сайте</span><b data-i="fc1b">3 живых демо</b></div>
-      <div><span data-i="fc2">Языки сайтов</span><b>RU · KZ · EN</b></div>
-      <div><span data-i="fc3">Где мы</span><b data-i="fc3b">Атырау</b></div>
-    </div>
   </div>
 </div>
 
@@ -896,41 +930,21 @@ header.hide{transform:translateY(-100%)}
   </div>
 </section>
 
-<section id="show">
-  <div class="show-pin">
-    <div class="wrap show-head">
-      <div><span class="lbl" data-i="sc_l">Избранные проекты</span><h2 class="tt" data-i="sc_t">Наши работы</h2></div>
-      <p class="lead" data-i="sc_hint">Листайте вниз — проекты сменяют друг друга. Нажмите, чтобы попробовать.</p>
-    </div>
-    <div class="show-track" id="showTrack"></div>
-  </div>
-</section>
 
-<div class="mq" aria-hidden="true"><div class="mq-track"><span class="mq-t" data-i="mq1">Сайты · Учёт · Приложения · Боты · Атырау ·</span></div></div>
+
 
 <section id="work">
   <div class="wrap">
-    <div class="work-top reveal">
-      <div class="head" style="margin:0">
-        <span class="lbl" data-i="w_l">Работы</span>
-        <h2 class="tt" data-i="w_t">Попробуйте сами</h2>
-        <p class="lead" data-i="w_lead">Это рабочие копии проектов, которые мы сделали. Нажимайте кнопки, как будто вы их клиент. Данные условные.</p>
-      </div>
-      <div class="ctr"><span class="n" id="cnum">01 <small>/ 03</small></span><button type="button" class="nb" id="cprev" aria-label="Предыдущий проект">←</button><button type="button" class="nb" id="cnext" aria-label="Следующий проект">→</button></div>
+    <div class="head reveal">
+      <span class="lbl" data-i="w_l">Работы</span>
+      <h2 class="tt" data-i="w_t">Наши проекты</h2>
+      <p class="lead" data-i="w_lead">Нажмите на проект, чтобы открыть его и попробовать.</p>
     </div>
-    <div class="tabs reveal" id="ctabs" role="tablist"></div>
-    <div class="case reveal">
-      <div class="case-info" id="cinfo"></div>
-      <div class="viewer">
-        <div class="vbar"><i></i><i></i><i></i><span id="vurl"></span><span class="dev" role="group" aria-label="Устройство"><button type="button" data-dev="pc" aria-pressed="true" data-i="dev_pc">Компьютер</button><button type="button" data-dev="ph" aria-pressed="false" data-i="dev_ph">Телефон</button></span><a id="vlink" target="_blank" rel="noopener"></a></div>
-        <div class="stage" id="stage"><div class="screen" id="screen"></div></div>
-        <p class="vhint" data-i="w_hint">Это рабочая копия проекта: нажимайте кнопки. Данные условные.</p>
-      </div>
-    </div>
+    <div class="plist reveal" id="plist"></div>
   </div>
 </section>
 
-<div class="mq mq-r" aria-hidden="true"><div class="mq-track"><span class="mq-t" data-i="mq2">Дизайн · Разработка · Запуск · Поддержка ·</span></div></div>
+
 
 <section id="process">
   <div class="wrap">
@@ -1057,6 +1071,22 @@ header.hide{transform:translateY(-100%)}
 </section>
 
 </main>
+<div class="pm" id="pm" hidden aria-hidden="true">
+  <div class="pm-bg" data-pm-close></div>
+  <div class="pm-box" role="dialog" aria-modal="true">
+    <button type="button" class="pm-x" data-pm-close aria-label="Закрыть">×</button>
+    <div class="tabs" id="ctabs" role="tablist"></div>
+    <div class="case">
+      <div class="case-info" id="cinfo"></div>
+      <div class="viewer">
+        <div class="vbar"><i></i><i></i><i></i><span id="vurl"></span><span class="dev" role="group" aria-label="Устройство"><button type="button" data-dev="pc" aria-pressed="true" data-i="dev_pc">Компьютер</button><button type="button" data-dev="ph" aria-pressed="false" data-i="dev_ph">Телефон</button></span><a id="vlink" target="_blank" rel="noopener"></a></div>
+        <div class="stage" id="stage"><div class="screen" id="screen"></div></div>
+        <p class="vhint" data-i="w_hint">Это рабочая копия проекта: нажимайте кнопки. Данные условные.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <footer>
   <div class="wrap foot">
@@ -1145,24 +1175,25 @@ header.hide{transform:translateY(-100%)}
   const renderInfo=()=>{
     const c=CASES[ci],k=KEY[ci];if(!c)return;
     tabs.innerHTML=CASES.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===ci}" data-c="${i}"><span>${pad(i+1)}</span>${esc(x.name)}</button>`).join('')+`<span class="tnav"><button type="button" data-step="-1" aria-label="Предыдущий проект">←</button><button type="button" data-step="1" aria-label="Следующий проект">→</button></span>`;
-    num.innerHTML=`${pad(ci+1)} <small>/ ${pad(CASES.length)}</small>`;
+    if(num)num.innerHTML=`${pad(ci+1)} <small>/ ${pad(CASES.length)}</small>`;
     info.innerHTML=`<span class="lbl">${U('cs_'+k+'_l')}</span><h3>${esc(c.name)}</h3><p>${U('cs_'+k+'_d')}</p><ul>${U('cs_'+k+'_t').split('|').map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.href?`<a class="btn btn-o" href="${c.href}" target="_blank" rel="noopener">${U('open')} →</a>`:''}`;
     vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.hidden=!c.href;vl.href=c.href||'#';
   };
   let caseReady=false;
   const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();if(CASES[ci])CASES[ci].init(scr);if(caseReady)document.dispatchEvent(new Event('aib:case'));caseReady=true};
-  /* избранные проекты: большие карточки с видео демо */
-  const VID=['deva','servicepro','gemini'],showT=document.getElementById('showTrack');
-  showT.innerHTML=CASES.map((c,i)=>`<a class="sc" href="#work" data-go="${i}"><span class="sc-num">${pad(i+1)} / ${pad(CASES.length)}</span><div class="sc-media"><video muted loop playsinline preload="none" poster="media/${VID[i]}.webp"><source src="media/${VID[i]}.mp4" type="video/mp4"></video></div><div class="sc-body"><div><span class="lbl" data-sl="${KEY[i]}"></span><h3>${esc(c.name)}</h3></div><span class="btn btn-a sc-go"></span></div></a>`).join('');
-  const showText=()=>{showT.querySelectorAll('[data-sl]').forEach(e=>e.textContent=U('cs_'+e.dataset.sl+'_l'));showT.querySelectorAll('.sc-go').forEach(e=>e.textContent=U('sc_try')+' →')};
+  /* проекты: список названий, по клику окно с живым демо */
+  const VID=['deva','servicepro','gemini'],plist=document.getElementById('plist'),pm=document.getElementById('pm');
+  const showText=()=>{plist.innerHTML=CASES.map((c,i)=>`<button type="button" class="prow" data-open="${i}"><span class="pn">${pad(i+1)}</span><span class="pt"><b>${esc(c.name)}</b><small>${U('cs_'+KEY[i]+'_l')}</small></span><span class="pi"><img src="media/${VID[i]}.webp" alt="" loading="lazy"></span><span class="pgo">${U('sc_try')} →</span></button>`).join('')};
   showText();
-  showT.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)openCase(+a.dataset.go)});
-  if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch&&p.catch(()=>{})}else v.pause()}),{threshold:.35});showT.querySelectorAll('video').forEach(v=>vo.observe(v))}
-  const caseEl=document.querySelector('#work .case');
-  const keepInView=()=>{const r=caseEl.getBoundingClientRect();if(r.top<0){const y=r.top+scrollY-tabs.offsetHeight-90;window.__lenis?window.__lenis.scrollTo(y,{duration:.8}):scrollTo({top:y,behavior:'smooth'})}};
-  tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]'),st=e.target.closest('button[data-step]');if(x)openCase(+x.dataset.c);else if(st)openCase(ci+ +st.dataset.step);else return;keepInView()});
-  document.getElementById('cprev').addEventListener('click',()=>openCase(ci-1));
-  document.getElementById('cnext').addEventListener('click',()=>openCase(ci+1));
+  let pmY=0;
+  const pmOpen=i=>{openCase(i);pm.hidden=false;pm.setAttribute('aria-hidden','false');requestAnimationFrame(()=>pm.classList.add('on'));document.documentElement.classList.add('pm-lock');window.__lenis&&window.__lenis.stop();document.dispatchEvent(new CustomEvent('aib:modal',{detail:true}))};
+  const pmClose=()=>{pm.classList.remove('on');pm.setAttribute('aria-hidden','true');document.documentElement.classList.remove('pm-lock');window.__lenis&&window.__lenis.start();setTimeout(()=>{if(!pm.classList.contains('on'))pm.hidden=true},350);document.dispatchEvent(new CustomEvent('aib:modal',{detail:false}))};
+  plist.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)pmOpen(+b.dataset.open)});
+  pm.addEventListener('click',e=>{if(e.target.closest('[data-pm-close]'))pmClose()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)pmClose()});
+  tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]'),st=e.target.closest('button[data-step]');if(x)openCase(+x.dataset.c);else if(st)openCase(ci+ +st.dataset.step);else return;});
+
+
   document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   openCase(0);
 
