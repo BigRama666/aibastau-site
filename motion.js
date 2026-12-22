@@ -149,10 +149,10 @@
   }
   if (mf) {
     mfST = ST.create(desk ? {
-      trigger: '#manifest', start: 'top top', end: '+=110%', pin: true, scrub: 0.3, anticipatePin: 1,
-      onUpdate: function (s) { lightUp(Math.min(1, s.progress / 0.9)); }
+      trigger: '#manifest', start: 'top top', end: '+=45%', pin: true, scrub: 0.15, anticipatePin: 1,
+      onUpdate: function (s) { lightUp(Math.min(1, s.progress / 0.7)); }
     } : {
-      trigger: '#mf', start: 'top 80%', end: 'bottom 45%', scrub: 0.3,
+      trigger: '#mf', start: 'top 85%', end: 'center 60%', scrub: 0.15,
       onUpdate: function (s) { lightUp(s.progress); }
     });
   }
