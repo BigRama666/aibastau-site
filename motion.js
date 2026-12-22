@@ -109,9 +109,10 @@
       .fromTo('.hero .sub', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 0.5)
       .fromTo('.hero .actions', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 0.6)
       .fromTo('.facts>div', { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, stagger: 0.08 }, 0.55)
-      .fromTo('.reel', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 0.55)
+      .fromTo('.wall-in', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1.15, duration: 2.2, ease: 'expo.out' }, 0)
       .add(startRot, 1.0);
     /* знак слегка уходит вверх при прокрутке */
+    gsap.to('.wall-in', { rotateX: 8, rotateZ: -6, scale: 1.5, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero .mark', { yPercent: -35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
@@ -205,7 +206,7 @@
   });
 
   /* ---------- лента экранов ускоряется от прокрутки ---------- */
-  var rt = document.querySelector('.reel-track'), ra = rt && rt.getAnimations ? rt.getAnimations()[0] : null, rv = 1;
+  var rt = document.querySelector('.wall-col'), ra = rt && rt.getAnimations ? rt.getAnimations()[0] : null, rv = 1;
   if (ra) {
     var boost = 0;
     if (lenis) lenis.on('scroll', function (e) { boost = Math.min(7, Math.abs(e.velocity) * 0.35); });
@@ -215,7 +216,7 @@
 
   /* бегущие строки тоже ускоряются от прокрутки */
   gsap.ticker.add(function () {
-    [].forEach.call(document.querySelectorAll('.mq-track'), function (t) {
+    [].forEach.call(document.querySelectorAll('.mq-track, .wall-col'), function (t) {
       var a = t.getAnimations ? t.getAnimations()[0] : null; if (a) try { a.playbackRate = rv; } catch (e) {}
     });
   });

@@ -553,6 +553,32 @@ header.hide{transform:translateY(-100%)}
 .has-cur #screen button,.has-cur #screen a,.has-cur .modal button,.has-cur .modal a{cursor:pointer}
 @media (max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}#build{padding:80px 0}.node{font-size:12px;padding:6px 10px}.core{width:104px;height:104px}.core b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.blobs{display:none}.core{animation:none}}
+
+/* ===== Первый экран: стена из проектов (22.12.2026, как у wearebeyond) ===== */
+.hero{min-height:100vh;margin-top:-72px;padding:120px 0 64px;justify-content:flex-end;overflow:hidden}
+.hero-top{position:relative;z-index:2}
+.wall{position:absolute;inset:-10% -15%;z-index:-2;perspective:1600px;pointer-events:none;overflow:hidden}
+.wall-in{position:absolute;inset:0;display:flex;gap:22px;justify-content:center;transform:rotateX(24deg) rotateZ(-14deg) scale(1.15);transform-origin:60% 40%;will-change:transform}
+.wall-col{flex:none;width:clamp(220px,22vw,380px);display:flex;flex-direction:column;gap:22px;animation:wallUp 70s linear infinite}
+.wall-col.up{animation-direction:reverse;animation-duration:85s;margin-top:-180px}
+.wall-col:nth-child(3){animation-duration:60s}
+@keyframes wallUp{to{transform:translateY(-50%)}}
+.tl{position:relative;aspect-ratio:1211/860;border-radius:16px;overflow:hidden;background:#13232B;box-shadow:0 30px 60px rgba(19,35,43,.25)}
+.tl img,.tl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.haze{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(0deg,#F7F3EC 0%,#F7F3EC 38%,rgba(247,243,236,.88) 52%,rgba(247,243,236,.35) 72%,rgba(247,243,236,0) 88%),
+  radial-gradient(70% 60% at 20% 75%,rgba(247,243,236,.9),rgba(247,243,236,0) 75%)}
+.hero .mark{--s:.72!important}
+.hero .mark{margin:14px 0 22px}
+@media (max-width:900px){
+  .hero{padding:110px 0 48px}
+  .wall{inset:-5% -40%}
+  .wall-col{width:34vw;gap:12px}.wall-in{gap:12px}
+  .haze{background:linear-gradient(0deg,#F7F3EC 0%,#F7F3EC 55%,rgba(247,243,236,.85) 68%,rgba(247,243,236,.2) 88%,rgba(247,243,236,0) 100%)}
+  .hero{padding-top:250px}
+  .hero .mark{--s:.55!important}
+}
+@media (prefers-reduced-motion:reduce){.wall-col{animation:none}}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -590,7 +616,8 @@ header.hide{transform:translateY(-100%)}
 <main id="top">
 
 <div class="hero">
-  <canvas class="blobs" id="blobs" aria-hidden="true"></canvas>
+  <div class="wall" aria-hidden="true"><div class="wall-in" id="wall"></div></div>
+  <div class="haze" aria-hidden="true"></div>
   <div class="wrap hero-top">
     <div class="reveal">
       <span class="lbl" data-i="h_lbl">Студия разработки · Атырау, Казахстан</span>
@@ -607,9 +634,6 @@ header.hide{transform:translateY(-100%)}
       <div><span data-i="fc2">Языки сайтов</span><b>RU · KZ · EN</b></div>
       <div><span data-i="fc3">Где мы</span><b data-i="fc3b">Атырау</b></div>
     </div>
-  </div>
-  <div class="reel" aria-label="Экраны наших проектов">
-    <div class="reel-track" id="reel"></div>
   </div>
 </div>
 
@@ -818,8 +842,13 @@ header.hide{transform:translateY(-100%)}
 
   /* лента экранов на первом экране */
   const SHOTS=[['deva-1','devalaserstudio.kz',0],['sp-1','ServicePRO',1],['gem-1','geminicorp.kz',2],['deva-3','devalaserstudio.kz',0],['sp-2','ServicePRO',1],['gem-2','geminicorp.kz',2],['deva-2','devalaserstudio.kz',0],['gem-3','geminicorp.kz',2]];
-  const one=SHOTS.map(s=>`<a class="shot" href="#work" data-go="${s[2]}"><span class="sb"><i></i><i></i><i></i><span>${s[1]}</span></span><img src="img/cases/${s[0]}.webp" alt="${s[1]}" loading="lazy" width="1211" height="908"></a>`).join('');
-  const reel=document.getElementById('reel');reel.innerHTML=one+one.replace(/<a class="shot"/g,'<a class="shot" aria-hidden="true" tabindex="-1"');
+  /* стена из наших проектов на первом экране: картинки и видео демо */
+  const TILES=[['img','deva-1'],['vid','deva'],['img','sp-1'],['img','gem-2'],['img','deva-3'],['vid','servicepro'],['img','gem-1'],['img','sp-2'],['img','deva-2'],['vid','gemini'],['img','gem-3'],['img','sp-1'],['img','deva-1'],['img','gem-2'],['vid','deva']];
+  const tile=t=>t[0]==='vid'?`<div class="tl"><video muted loop playsinline autoplay preload="metadata" poster="media/${t[1]}.webp"><source src="media/${t[1]}.mp4" type="video/mp4"></video></div>`:`<div class="tl"><img src="img/cases/${t[1]}.webp" alt="" loading="eager" decoding="async"></div>`;
+  const wall=document.getElementById('wall'),COLS=5;
+  wall.innerHTML=Array.from({length:COLS},(_,c)=>{const set=[0,1,2].map(k=>TILES[(c*3+k)%TILES.length]).map(tile).join('');return `<div class="wall-col${c%2?' up':''}">${set+set}</div>`}).join('');
+  wall.querySelectorAll('.wall-col').forEach((col,c)=>col.querySelectorAll('video').forEach((v,k)=>{if(k>0)v.removeAttribute('autoplay')}));
+
 
   /* работы: вкладки, счётчик, живые демо из cases.js */
   const CASES=window.CASE_DEMOS||[],KEY=['deva','sp','gem'];
@@ -845,7 +874,6 @@ header.hide{transform:translateY(-100%)}
   tabs.addEventListener('click',e=>{const x=e.target.closest('button[data-c]');if(x)openCase(+x.dataset.c)});
   document.getElementById('cprev').addEventListener('click',()=>openCase(ci-1));
   document.getElementById('cnext').addEventListener('click',()=>openCase(ci+1));
-  reel.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)openCase(+a.dataset.go)});
   document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   openCase(0);
 
