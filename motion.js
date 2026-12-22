@@ -229,7 +229,7 @@
       cur.classList.toggle('off', !!off);
       cur.classList.toggle('lab', !!lab);
       cur.classList.toggle('big', !!big);
-      cur.classList.toggle('inv', !!t.closest('#process, .sky, .svp-in, .svb[aria-expanded="true"]') && !t.closest('.sim, .svp-v'));
+      cur.classList.toggle('inv', !!t.closest('#process, .sky, .svp-in, .svb[aria-expanded="true"]') && !t.closest('.sim, .svp-v, .app'));
       if (lab) curT.textContent = U('cur');
     });
     document.addEventListener('pointerleave', function () { cur.classList.add('off'); });
