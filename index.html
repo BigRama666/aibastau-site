@@ -134,16 +134,6 @@ header.scrolled{border-color:var(--line-n)}
 .vbar a{font:500 12px var(--m);letter-spacing:1px;color:var(--bone);white-space:nowrap}
 
 /* услуги */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-b);border:1px solid var(--line-b)}
-.svc>div{background:var(--bone);padding:34px}
-.svc .n{font:500 12.5px var(--m);letter-spacing:2px;color:var(--cap-b)}
-.svc h3{font:800 clamp(24px,2.6vw,32px)/1.05 var(--h);text-transform:uppercase;margin:12px 0 10px}
-.svc p{margin:0 0 14px}
-.svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.svc li{border:1px solid var(--line-b);padding:6px 10px;font-size:14px;color:var(--navy)}
-.svc .btn{margin-top:20px;min-height:42px;padding:10px 18px;font-size:15px}
-
-/* этапы на шкале */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;padding-top:34px}
 .steps::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-top:2px solid var(--white);background:repeating-linear-gradient(90deg,var(--white) 0 2px,transparent 2px 20%)}
 .step h3{font:800 22px/1.05 var(--h);text-transform:uppercase;margin:10px 0 8px}
@@ -366,8 +356,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
   .wrap{padding:0 18px}
   .hero{padding-top:28px}
   .hero .mark{--s:.8}
-  .svc,.steps,.req{grid-template-columns:minmax(0,1fr)}
-  .svc>div{padding:24px}
+  .steps,.req{grid-template-columns:minmax(0,1fr)}
   .shot{width:260px}
   .req dl{grid-template-columns:minmax(0,1fr);padding:18px 20px}
   .req dd{border-top:0;padding-top:0}
@@ -378,7 +367,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line-n)}
 
 /* Палитра «Песок и бирюза» (выбор владельца 22.12.2026) */
 body{background:var(--navy);color:var(--bone)}
-.tt,.bas span,.mark .word,.facts b,.ctr .n,.tabs button,.case-info h3,.svc h3,.step h3,.lf .ok b,.modal h3{font-weight:700!important;text-transform:none!important;letter-spacing:-.03em!important}
+.tt,.bas span,.mark .word,.facts b,.ctr .n,.tabs button,.case-info h3,.step h3,.lf .ok b,.modal h3{font-weight:700!important;text-transform:none!important;letter-spacing:-.03em!important}
 .lbl{color:var(--teal)}
 header{background:rgba(247,243,236,.92);backdrop-filter:blur(8px)}
 .btn-a,.paper .btn-a,form.lf .btn-a{background:var(--cyan);color:#fff;border-radius:999px}
@@ -409,10 +398,6 @@ header{background:rgba(247,243,236,.92);backdrop-filter:blur(8px)}
 .steps::before{border-top-color:var(--mint);background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 20%)}
 .paper{background:#EFE9DE;color:var(--bone);border:0}
 .paper p,.paper dd{color:var(--cap-n)}
-.svc{gap:16px;background:none;border:0}
-.svc>div{background:#fff;border:1px solid var(--line-n);border-radius:18px;transition:border-color .2s,box-shadow .2s}
-.svc>div:hover{border-color:var(--cyan);box-shadow:0 10px 30px rgba(19,35,43,.08)}
-.svc .n{color:var(--teal)}
 .req dl{background:#fff;border:1px solid var(--line-n);border-radius:18px}
 .req dd{color:var(--bone)}
 form.lf{background:#fff;color:var(--bone);border:1px solid var(--line-n);border-radius:18px;box-shadow:0 10px 30px rgba(19,35,43,.08)}
@@ -426,7 +411,6 @@ form.lf a,.modal a{color:var(--teal)}
 .vbar{border-bottom-color:var(--line-n)}
 .vbar i{background:rgba(19,35,43,.18);border-radius:50%}
 .vbar span#vurl{color:var(--cap-n)}
-.svc li{color:var(--bone);border-radius:999px;background:#F7F3EC;border-color:var(--line-n)}
 form.lf small a,.req a{color:var(--teal)}
 .dev button{border-color:var(--line-b);color:var(--cap-n);border-radius:6px}
 .dev button[aria-pressed=true]{background:var(--bone);color:#fff;border-color:var(--bone)}
@@ -460,12 +444,6 @@ html.loading body{overflow:hidden}
 /* шапка прячется при прокрутке вниз */
 header{transition:transform .45s var(--ease),border-color .2s,background .2s}
 header.hide{transform:none}
-/* манифест */
-#manifest{padding:64px 0}
-.mf{font:600 clamp(30px,4.6vw,64px)/1.12 var(--h);letter-spacing:-.03em;margin:18px 0 0;max-width:1150px}
-.mf .w{opacity:.14;transition:opacity .2s linear}
-.mf .w.on{opacity:1}
-.mf .w.c{color:var(--cyan)}
 /* избранные проекты */
 #show{padding:40px 0 100px;overflow:hidden}
 .show-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
@@ -481,10 +459,6 @@ header.hide{transform:none}
 .sc-num{position:absolute;top:18px;left:20px;z-index:2;font:500 13px var(--m);letter-spacing:.12em;color:#fff;background:rgba(19,35,43,.55);backdrop-filter:blur(6px);padding:7px 11px;border-radius:999px}
 .sc-go{flex:none;white-space:nowrap}
 /* свечение за курсором */
-.svc>div{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
-.svc>div::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(14,159,154,.16),transparent 62%)}
-.svc>div:hover::before{opacity:1}
-.svc>div>*{position:relative}
 /* этапы: шкала рисуется */
 .steps::before{transform-origin:0 50%}
 .js-motion .steps::before{transform:scaleX(var(--draw,0))}
@@ -495,26 +469,18 @@ header.hide{transform:none}
 .tt .lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .tt .lm>span{display:inline-block}
 @media (max-width:760px){
-  #manifest{padding:90px 0}
   .show-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .show-track::-webkit-scrollbar{display:none}
   .sc{width:86vw;scroll-snap-align:center;border-radius:20px}
   .show-head .lead{display:none}
   .sc-body{flex-direction:column;align-items:flex-start;padding:18px}
 }
-@media (min-width:901px){.js-motion #manifest{padding:64px 0}.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
-@media (prefers-reduced-motion:reduce){#pre{display:none}.mf .w{opacity:1}.rot{transform:none!important}}
+@media (min-width:901px){.js-motion #show{min-height:100vh;display:flex;align-items:center;padding:0}.show-pin{width:100%}}
+@media (prefers-reduced-motion:reduce){#pre{display:none}.rot{transform:none!important}}
 
 /* ===== Живой фон, конструктор, курсор, бегущие строки (22.12.2026) ===== */
 .hero{position:relative;isolation:isolate}
 .blobs{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:blur(60px) saturate(1.1);opacity:.9;pointer-events:none}
-/* бегущие строки */
-.mq{overflow:hidden;padding:26px 0;border-top:1px solid var(--line-n);border-bottom:1px solid var(--line-n);background:var(--navy)}
-.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq-t{flex:none;font:500 clamp(26px,3.6vw,50px)/1.1 var(--t);letter-spacing:-.02em;white-space:nowrap;padding-right:.5em;color:var(--bone)}
-.mq-t:nth-child(even){color:var(--teal)}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mq-r .mq-track{animation-direction:reverse}
 /* конструктор */
 #build{padding:80px 0}
 .bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -552,7 +518,7 @@ header.hide{transform:none}
 .has-cur #screen,.has-cur #screen *,.has-cur .modal,.has-cur .modal *,.has-cur input,.has-cur textarea,.has-cur select,.has-cur iframe{cursor:auto}
 .has-cur #screen button,.has-cur #screen a,.has-cur .modal button,.has-cur .modal a{cursor:pointer}
 @media (max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}#build{padding:80px 0}.node{font-size:12px;padding:6px 10px}.core{width:104px;height:104px}.core b{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.blobs{display:none}.core{animation:none}}
+@media (prefers-reduced-motion:reduce){.blobs{display:none}.core{animation:none}}
 
 /* ===== Первый экран: стена из проектов (22.12.2026, как у wearebeyond) ===== */
 .hero{min-height:100vh;margin-top:-72px;padding:120px 0 64px;justify-content:flex-end;overflow:hidden}
@@ -598,45 +564,6 @@ header.hide{transform:none}
   .case{gap:14px}
   .screen{height:68vh!important;min-height:460px}
 }
-/* ===== Живые карточки услуг ===== */
-.viz{position:relative;height:118px;margin:-6px 0 18px;border-radius:14px;background:#F7F3EC;border:1px solid var(--line-n);overflow:hidden}
-.viz *{animation-play-state:paused!important}
-.svc>div.play .viz *{animation-play-state:running!important}
-/* 1. страничка собирается */
-.vz-site{position:absolute;inset:14px 18px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(19,35,43,.08);overflow:hidden}
-.vz-site i{position:absolute;display:block;border-radius:4px;background:#E6E0D5;opacity:0;animation:vzIn 5s var(--ease) infinite}
-.vz-site .b0{left:0;right:0;top:0;height:12px;border-radius:0;background:#EFE9DE;animation-delay:0s}
-.vz-site .b1{left:10px;top:22px;width:46%;height:14px;background:var(--bone);animation-delay:.3s}
-.vz-site .b2{left:10px;top:42px;width:34%;height:7px;animation-delay:.6s}
-.vz-site .b3{left:10px;top:60px;width:56px;height:16px;border-radius:999px;background:var(--cyan);animation-delay:.9s}
-.vz-site .b4{right:10px;top:22px;width:30%;height:54px;background:linear-gradient(135deg,#5FD4C8,#0E9F9A);animation-delay:1.2s}
-@keyframes vzIn{0%{opacity:0;transform:translateY(10px)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-4px)}}
-/* 2. столбики растут */
-.vz-bars{position:absolute;left:18px;right:18px;bottom:16px;top:18px;display:flex;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--line-b)}
-.vz-bars i{flex:1;display:block;border-radius:5px 5px 0 0;background:#CFE9E4;height:var(--h);transform-origin:50% 100%;animation:vzBar 4.5s var(--ease) infinite;animation-delay:calc(var(--k)*.12s)}
-.vz-bars i:last-child{background:var(--cyan)}
-@keyframes vzBar{0%{transform:scaleY(.05)}25%,80%{transform:scaleY(1)}100%{transform:scaleY(.05)}}
-/* 3. пуш на телефоне */
-.vz-ph{position:absolute;left:50%;top:12px;width:120px;height:150px;margin-left:-60px;border:6px solid var(--bone);border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#0F2C33,#13414A)}
-.vz-ph::before{content:"";position:absolute;left:50%;top:5px;width:34px;height:7px;margin-left:-17px;border-radius:9px;background:var(--bone)}
-.vz-push{position:absolute;left:7px;right:7px;top:20px;height:36px;border-radius:10px;background:rgba(255,255,255,.95);display:flex;align-items:center;gap:7px;padding:0 7px;transform:translateY(-60px);animation:vzPush 4s var(--ease) infinite}
-.vz-push b{width:18px;height:18px;border-radius:5px;background:var(--cyan);flex:none}
-.vz-push span{flex:1;display:grid;gap:4px}.vz-push span i{display:block;height:5px;border-radius:3px;background:#C9D2D4}.vz-push span i+i{width:65%}
-@keyframes vzPush{0%,12%{transform:translateY(-60px)}24%,78%{transform:none}90%,100%{transform:translateY(-60px)}}
-/* 4. бот печатает */
-.vz-chat{position:absolute;inset:14px 18px;display:flex;flex-direction:column;gap:7px}
-.vz-chat i{display:block;height:20px;border-radius:12px;opacity:0;animation:vzMsg 6s var(--ease) infinite}
-.vz-chat .me{align-self:flex-end;width:48%;background:var(--cyan);border-bottom-right-radius:4px;animation-delay:.2s}
-.vz-chat .bot{align-self:flex-start;width:62%;background:#fff;border:1px solid var(--line-n);border-bottom-left-radius:4px;animation-delay:1.9s}
-.vz-chat .bot2{align-self:flex-start;width:40%;background:#fff;border:1px solid var(--line-n);border-bottom-left-radius:4px;animation-delay:2.6s}
-.vz-chat .dots{align-self:flex-start;width:46px;background:#fff;border:1px solid var(--line-n);position:absolute;top:34px;left:0;animation:vzDots 6s linear infinite;animation-delay:.9s;display:flex;align-items:center;justify-content:center;gap:4px}
-.vz-chat .dots u{width:5px;height:5px;border-radius:50%;background:#9AA7AA;animation:vzDot 1s infinite}
-.vz-chat .dots u:nth-child(2){animation-delay:.15s}.vz-chat .dots u:nth-child(3){animation-delay:.3s}
-@keyframes vzMsg{0%{opacity:0;transform:translateY(8px) scale(.9)}6%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
-@keyframes vzDots{0%{opacity:0}2%,15%{opacity:1}17%,100%{opacity:0}}
-@keyframes vzDot{50%{transform:translateY(-3px);opacity:.5}}
-@media (prefers-reduced-motion:reduce){.viz *{animation:none!important;opacity:1!important;transform:none!important}}
-
 /* ===== Ползунок этапов: сайт вырастает (22.12.2026) ===== */
 #process .lead{color:rgba(247,243,236,.72)}
 .sim{position:relative;max-width:920px;margin:10px auto 54px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.35)}
@@ -768,57 +695,6 @@ header.hide{transform:none}
 .sim.l3 .book span:nth-child(2){animation-delay:.08s}.sim.l3 .book span:nth-child(3){animation-delay:.16s}.sim.l3 .book span:nth-child(4){animation-delay:.24s}
 @keyframes chipIn{from{transform:translateY(8px);opacity:0}}
 
-/* ===== Один день вашего бизнеса (22.12.2026) ===== */
-#day{height:280vh;position:relative}
-.day-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.day-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;width:100%}
-.day-l .lead{margin-bottom:22px}
-.sky{position:relative;height:150px;border-radius:22px;overflow:hidden;display:flex;align-items:flex-end;padding:18px 24px;color:var(--bone);transition:color .4s;box-shadow:0 18px 44px rgba(19,35,43,.12)}
-.sky.dark{color:#F7F3EC}
-.arc{position:absolute;inset:14px 24px 30px;pointer-events:none}
-.arc::before{content:"";position:absolute;left:4%;right:4%;top:6%;height:180%;border:1.5px dashed currentColor;border-radius:50%;opacity:.25}
-.sun{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#FFD66B;box-shadow:0 0 0 8px rgba(255,214,107,.25),0 0 30px rgba(255,214,107,.8)}
-.sky.dark .sun{background:#E9EEF0;box-shadow:0 0 0 6px rgba(233,238,240,.12),0 0 20px rgba(233,238,240,.5)}
-.clock{position:relative;font:700 64px/1 var(--m);letter-spacing:-.02em}
-.ev{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:2px}
-.ev li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-n);color:var(--cap-n);transition:color .3s,opacity .3s;opacity:.55}
-.ev li time{font:500 13px var(--m);color:var(--teal);min-width:46px}
-.ev li.done{opacity:.8}
-.ev li.on{opacity:1;color:var(--bone);font-weight:600}
-.ev li.on time{color:var(--cyan)}
-.day-r{display:flex;justify-content:center}
-.phone{position:relative;width:310px;height:min(620px,78vh);border-radius:44px;background:#0F2C33;padding:46px 12px 12px;box-shadow:0 40px 90px rgba(19,35,43,.3)}
-.ph-top{position:absolute;left:0;right:0;top:6px;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;font:600 13px var(--t);z-index:2}
-.ph-top i{width:90px;height:24px;border-radius:14px;background:#000;position:absolute;left:50%;margin-left:-45px}
-.feed{height:100%;border-radius:18px 18px 32px 32px;background:linear-gradient(180deg,#F7F3EC,#EFE9DE);padding:12px 12px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
-.fi{display:none;flex:none}
-.fi.on{display:flex;animation:fiIn .55s var(--ease)}
-@keyframes fiIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
-.fi:not(.f-chat){align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(19,35,43,.08)}
-.fi>i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 16px var(--t);font-style:normal;flex:none;background:var(--cyan);color:#fff}
-.fi span{display:grid;line-height:1.3}.fi b{font:700 13.5px var(--t);color:var(--bone)}.fi small{font:500 12px var(--t);color:var(--cap-n)}
-.f-chat{flex-direction:column;gap:6px}
-.f-chat p{margin:0;max-width:82%;padding:9px 12px;border-radius:14px;font:500 13px/1.35 var(--t)}
-.f-chat .in{background:#fff;color:var(--bone);border-bottom-left-radius:4px}
-.f-chat .out{align-self:flex-end;background:var(--cyan);color:#fff;border-bottom-right-radius:4px}
-.f-chat small{align-self:flex-end;font:500 11px var(--m);color:var(--teal)}
-.f-come>i{background:var(--mint);color:var(--bone)}
-.f-pay{background:linear-gradient(135deg,#27B868,#13834A)!important}.f-pay>i{background:#fff;color:#13834A}.f-pay b,.f-pay small{color:#fff!important}.f-pay b{font-size:17px!important}
-.f-stock>i{background:#F4C542;color:#5A4300}
-.f-rep{background:var(--teal-deep)!important}.f-rep>i{background:var(--mint);color:var(--bone)}.f-rep b,.f-rep small{color:#fff!important}
-@media (max-width:900px){
-  #day{height:250vh}
-  .day-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .day-l .lbl,.day-l .lead,.ev{display:none}
-  .day-l .tt{font-size:30px;margin:0 0 10px}
-  .sky{height:84px;padding:10px 16px;border-radius:16px}
-  .clock{font-size:38px}
-  .day-stick{align-items:flex-start;padding-top:84px}
-  .phone{width:min(300px,82vw);height:calc(100vh - 250px);min-height:360px;border-radius:36px;padding:40px 9px 9px}
-  .feed{border-radius:14px 14px 28px 28px;padding-top:10px}
-  .ph-top{top:4px}
-}
-
 /* автопилот: переговоры бота и метки «сам» */
 .f-chat p{opacity:0;animation:msgIn .45s var(--ease) var(--d,0s) forwards}
 @keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
@@ -829,8 +705,6 @@ header.hide{transform:none}
 .fi:not(.f-chat){padding-right:40px!important}
 .fi .auto{position:absolute;top:50%;margin-top:-6px;right:10px;font:700 9px var(--m);letter-spacing:.06em;font-style:normal;color:var(--teal);opacity:.8}
 .f-pay .auto,.f-rep .auto{color:#fff}
-.ev li em{margin-left:auto;font:700 10px var(--m);font-style:normal;letter-spacing:.06em;color:var(--cyan);opacity:0;transition:opacity .3s}
-.ev li.on em,.ev li.done em{opacity:1}
 
 /* ===== проекты списком + окно с демо (22.12.2026) ===== */
 .plist{display:grid;border-top:1px solid var(--line-n)}
@@ -893,6 +767,240 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
   .pm .case-info h3{font-size:20px!important}
   .pm .screen{min-height:0!important}
 }
+
+/* ===== Пересборка 22.12.2026: автопилот вторым экраном, услуги плитками, заявка под конструктором ===== */
+/* зовём нажать: кольцо расходится от кнопки */
+.ring{position:relative}
+.ring::after,.pgo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:ring 2.8s ease-out infinite}
+.ring:disabled::after{animation:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(14,159,154,.5)}55%,100%{box-shadow:0 0 0 16px rgba(14,159,154,0)}}
+.prow .pgo{position:relative}
+.prow:nth-child(2) .pgo::before{animation-delay:.35s}.prow:nth-child(3) .pgo::before{animation-delay:.7s}
+.prow:active{transform:scale(.99)}
+.btn:active{transform:scale(.97)}
+
+/* подпись на первом экране читается поверх стены */
+@media (min-width:901px){.hero .lbl{display:inline-block;background:rgba(247,243,236,.88);border-radius:999px;padding:5px 12px;margin-left:-12px}}
+
+/* свой курсор виден и на тёмном */
+.cur.inv{mix-blend-mode:normal;background:var(--mint)}
+.cur.big.inv{background:rgba(95,212,200,.4)}
+
+/* автопилот */
+#day{padding:0;border-top:0;position:relative}
+.day-run{height:calc(100vh - 72px + 105vh)}
+.day-stick{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;overflow:hidden}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center;width:100%}
+.day-track{display:none}
+.day-l .tt{font-size:clamp(34px,4.6vw,60px)}
+.day-l .lead{margin:16px 0 0;font-size:17.5px;line-height:1.5}
+.how{list-style:none;margin:24px 0 28px;padding:0;counter-reset:h;display:grid;gap:12px}
+.how li{counter-increment:h;position:relative;padding:3px 0 0 42px;font-weight:500;line-height:1.4;min-height:28px}
+.how li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--m);background:var(--teal-deep);color:var(--mint)}
+.how li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:-8px;width:2px;background:var(--line-b)}
+.how li:last-child::before{background:var(--cyan);color:#fff}
+.sky{position:relative;height:min(620px,calc(100vh - 72px - 48px));border-radius:28px;overflow:hidden;display:flex;gap:22px;padding:24px;color:var(--bone);transition:color .4s;box-shadow:0 24px 60px rgba(19,35,43,.16)}
+.sky.dark{color:#F7F3EC}
+.sky-l{flex:1;min-width:0;display:flex;flex-direction:column}
+.clock{font:700 clamp(38px,4.3vw,62px)/1 var(--m);letter-spacing:-.04em}
+.sky-ev{font:600 clamp(14px,1.35vw,17px)/1.35 var(--t);margin-top:12px}
+.arc{position:relative;flex:1;min-height:60px;max-height:150px;margin:auto 0;pointer-events:none}
+.arc::before{content:"";position:absolute;left:8%;right:8%;top:12%;height:160%;border:1.5px dashed currentColor;border-radius:50%;opacity:.28;clip-path:inset(0 0 50% 0)}
+.sun{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#FFD66B;box-shadow:0 0 0 8px rgba(255,214,107,.25),0 0 30px rgba(255,214,107,.8)}
+.sky.dark .sun{background:#E9EEF0;box-shadow:0 0 0 6px rgba(233,238,240,.12),0 0 20px rgba(233,238,240,.5)}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:5px;font:500 13px/1.4 var(--m)}
+.ev li{display:flex;align-items:center;gap:9px;opacity:.5;transition:opacity .3s}
+.ev li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,transform .3s}
+.ev li.done{opacity:.8}.ev li.done::before{background:currentColor}
+.ev li.on{opacity:1;font-weight:700}.ev li.on::before{background:currentColor;transform:scale(1.45)}
+.sky .phone{position:relative;flex:none;width:min(310px,58%);height:100%;border-radius:40px;background:#0F2C33;padding:42px 10px 10px;box-shadow:0 26px 60px rgba(9,26,31,.35),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.ph-top{position:absolute;left:0;right:0;top:4px;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;font:600 13px var(--t);z-index:2}
+.ph-top i{width:78px;height:22px;border-radius:14px;background:#000;position:absolute;left:50%;margin-left:-39px}
+.feed{height:100%;border-radius:16px 16px 30px 30px;background:linear-gradient(180deg,#F7F3EC,#EFE9DE);padding:10px 10px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.fi{display:none;flex:none}
+.fi.on{display:flex;animation:fiIn .55s var(--ease)}
+@keyframes fiIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.fi:not(.f-chat){align-items:center;gap:10px;background:#fff;border-radius:16px;padding:9px 10px;box-shadow:0 8px 20px rgba(19,35,43,.08)}
+.fi>i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 15px var(--t);font-style:normal;flex:none;background:var(--cyan);color:#fff}
+.fi span{display:grid;line-height:1.3}.fi b{font:700 13px/1.25 var(--t);color:var(--bone)}.fi small{font:500 12px/1.3 var(--t);color:var(--cap-n)}
+.f-chat{flex-direction:column;gap:6px}
+.f-chat p{margin:0;max-width:84%;padding:8px 11px;border-radius:14px;font:500 13px/1.35 var(--t);align-self:flex-start}
+.f-chat .in{background:#fff;color:var(--bone);border-bottom-left-radius:4px}
+.f-chat .out{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.f-come>i{background:var(--mint);color:var(--bone)}
+.f-pay{background:linear-gradient(135deg,#1F9E58,#13834A)!important}.f-pay>i{background:#fff;color:#13834A}.f-pay b,.f-pay small{color:#fff!important}.f-pay b{font-size:17px!important}
+.f-stock>i{background:#F4C542;color:#5A4300}
+.f-rep{background:var(--teal-deep)!important}.f-rep>i{background:var(--mint);color:var(--bone)}.f-rep b,.f-rep small{color:#fff!important}
+.wa{transition:opacity .3s,transform .3s}
+.wa.off,.wa.here{opacity:0;pointer-events:none;transform:scale(.7)}
+@media (min-width:901px) and (max-height:800px){
+  .day-l .tt{font-size:clamp(30px,3.9vw,46px);margin-top:10px}
+  .day-l .lead{font-size:16px;margin-top:12px}
+  .how{margin:18px 0 22px;gap:9px;font-size:15.5px}
+  .sky{padding:18px;gap:16px}
+  .day-grid{gap:36px}
+}
+@media (max-width:900px){
+  .day-run{height:auto}
+  .day-stick{position:static;height:auto;display:block;overflow:visible}
+  .day-grid{display:block;padding-top:64px;padding-bottom:56px}
+  .day-l .btn{width:100%}
+  .sky{position:-webkit-sticky;position:sticky;top:82px;margin-top:26px;height:calc(100vh - 100px);max-height:680px;flex-direction:column;gap:12px;padding:14px;border-radius:24px}
+  @supports (height:1svh){.sky{height:calc(100svh - 100px)}}
+  .sky-l{flex:none;flex-direction:row;align-items:center;gap:14px}
+  .clock{font-size:34px}
+  .sky-ev{margin:0;font-size:14px;line-height:1.3}
+  .arc,.ev{display:none}
+  .sky .phone{flex:1;min-height:0;height:auto;width:min(320px,100%);margin:0 auto;border-radius:34px;padding:38px 8px 8px}
+  .feed{border-radius:14px 14px 27px 27px}
+  .ph-top{top:2px}
+  .day-track{display:block;height:100vh}
+}
+
+/* услуги: четыре плитки */
+.svt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.svb{all:unset;box-sizing:border-box;position:relative;order:1;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:196px;padding:20px;background:#fff;border:1px solid var(--line-n);border-radius:22px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease),box-shadow .35s,border-color .25s,background .3s,color .3s}
+.svb .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#E3F3F0;color:var(--teal);transition:background .3s,color .3s}
+.svb .nm{display:grid;gap:6px}
+.svb b{font:700 clamp(19px,1.9vw,25px)/1.12 var(--h);letter-spacing:-.025em}
+.svb small{font:500 14.5px/1.35 var(--t);color:var(--cap-n);transition:color .3s}
+.svb .plus{position:absolute;right:18px;top:24px;width:42px;height:42px;border-radius:50%;background:var(--cyan);transition:transform .45s var(--ease),background .3s}
+.svb .plus::before,.svb .plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2.4px;margin:-1.2px 0 0 -8px;border-radius:2px;background:#fff}
+.svb .plus::after{transform:rotate(90deg)}
+.svb:hover,.svb:focus-visible{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 44px rgba(19,35,43,.13)}
+.svb:hover .plus{transform:rotate(90deg) scale(1.1)}
+.svb:hover .ic{background:var(--cyan);color:#fff}
+.svb:focus-visible,.prow:focus-visible{outline:2.5px solid var(--cyan);outline-offset:3px}
+.svb:active{transform:scale(.97)}
+.svb[aria-expanded=true]{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);transform:none;box-shadow:none}
+.svb[aria-expanded=true] small{color:rgba(247,243,236,.72)}
+.svb[aria-expanded=true] .ic{background:rgba(95,212,200,.16);color:var(--mint)}
+.svb[aria-expanded=true] .plus{transform:rotate(45deg);background:rgba(255,255,255,.16)}
+/* пока ничего не нажали, по плиткам по очереди «нажимает» рука */
+.wave .svb::after{content:"";position:absolute;z-index:3;right:6px;top:48px;width:34px;height:38px;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(19,35,43,.28));animation:tapHand 8.8s var(--ease) calc(var(--k)*2.2s) infinite;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M11 20V6.5a3 3 0 0 1 6 0V16l9 2.2c2.6.7 4 2.6 3.7 5.2l-.9 6.6c-.4 3.2-2.8 5.5-6 5.5h-5.6c-2 0-3.8-.9-5-2.5L4.600 23.800a2.800 2.800 0 0 1 4.400-3.400z' fill='%23fff' stroke='%2313232B' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.wave .svb .plus{animation:tapPlus 8.8s ease-out calc(var(--k)*2.2s) infinite}
+.wave .svb:hover::after{animation:none}
+@keyframes tapHand{0%{opacity:0;transform:translate(14px,18px)}4%{opacity:1}9%{transform:none}11%{transform:scale(.8)}14%{transform:none}20%{opacity:1;transform:none}25%,100%{opacity:0;transform:translate(10px,14px)}}
+@keyframes tapPlus{0%,9%{box-shadow:0 0 0 0 rgba(14,159,154,.55);transform:none}11%{transform:scale(.86)}15%{transform:scale(1.08)}19%{transform:none}24%,100%{box-shadow:0 0 0 20px rgba(14,159,154,0);transform:none}}
+.svp{order:2;grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s}
+.svp[hidden]{display:none}
+.svp.open{grid-template-rows:1fr;opacity:1}
+.svp-clip{overflow:hidden;min-height:0}
+.svp-in{position:relative;margin-top:2px;background:var(--teal-deep);color:#F7F3EC;border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
+#services .svp-t p{margin:0;font-size:17.5px;line-height:1.5;color:rgba(247,243,236,.88)}
+.svp-t ul{list-style:none;margin:18px 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svp-t li{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid rgba(247,243,236,.24);color:#F7F3EC}
+.svp-v{position:relative;height:280px;border-radius:16px;overflow:hidden;background:#F7F3EC;color:var(--bone)}
+.vs{position:absolute;inset:0}
+/* 1. сайт: запись одним нажатием */
+.vs1{inset:18px;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(19,35,43,.12);overflow:hidden}
+.v-bar{height:28px;background:#EFE9DE;display:flex;gap:6px;align-items:center;padding:0 12px}.v-bar i{width:8px;height:8px;border-radius:50%;background:#CFC7B8}
+.v-hero{position:absolute;left:20px;top:46px;width:48%;display:grid;gap:9px;justify-items:start}
+.v-hero b{font:700 clamp(19px,2vw,25px)/1.1 var(--h);letter-spacing:-.03em}
+.v-hero u{display:block;width:92%;height:7px;border-radius:4px;background:#E6E0D5}.v-hero u+u{width:66%}
+.v-btn{margin-top:6px;font:600 13.5px var(--t);color:#fff;background:var(--cyan);border-radius:999px;padding:10px 16px}
+.v-pic{position:absolute;right:18px;top:46px;width:38%;height:104px;border-radius:12px;background:radial-gradient(circle at 68% 34%,rgba(255,255,255,.5) 0 17%,transparent 18%),linear-gradient(135deg,#5FD4C8,#0E9F9A 60%,#0F2C33)}
+.v-slots{position:absolute;right:18px;bottom:18px;display:flex;gap:6px}
+.v-slots span{font:600 13px var(--m);padding:9px 10px;border-radius:9px;background:#F1ECE2}
+.v-ok{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:8px;font:600 13px var(--t);color:#13834A;white-space:nowrap}
+.v-ok em{font-style:normal;width:24px;height:24px;border-radius:50%;background:#1FA25B;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.v-slots .on{background:var(--teal-deep);color:#fff}
+.open .vs1 .v-hero,.open .vs1 .v-pic{animation:vUp .7s var(--ease) .15s both}
+.open .vs1 .v-pic{animation-delay:.3s}
+.open .v-slots span{animation:vUp .5s var(--ease) .6s both}.open .v-slots span:nth-child(3){animation-delay:.76s}
+.open .v-slots .on{animation:vUp .5s var(--ease) .68s both,vPick .6s var(--ease) 1.6s both}
+.open .vs1 .v-btn{animation:vPress .5s var(--ease) 1.3s}
+.open .v-ok{animation:vUp .6s var(--ease) 2.1s both}
+@keyframes vUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes vPick{0%{background:#F1ECE2;color:var(--bone)}50%{transform:scale(1.18)}}
+@keyframes vPress{50%{transform:scale(.9);background:var(--teal)}}
+/* 2. учёт: касса, записи, склад */
+.vs2{inset:18px;display:grid;grid-template-columns:1.35fr .8fr 1.1fr;grid-template-rows:auto 1fr;gap:10px}
+.v-kpi{background:#fff;border-radius:13px;padding:12px 13px;box-shadow:0 8px 22px rgba(19,35,43,.07);min-width:0}
+.v-kpi small{display:block;font:500 12px var(--t);color:var(--cap-n);white-space:nowrap}
+.v-kpi b{display:block;font:700 clamp(15px,1.6vw,20px)/1.25 var(--h);letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
+.v-kpi.warn{background:#FFF3D3}.v-kpi.warn small{color:#7A5B00}
+.v-bars{grid-column:1/-1;background:#fff;border-radius:13px;padding:16px 16px 0;display:flex;align-items:flex-end;gap:10px;box-shadow:0 8px 22px rgba(19,35,43,.07);min-height:0}
+.v-bars i{flex:1;height:var(--h);border-radius:7px 7px 0 0;background:#BFE5DF;transform-origin:50% 100%}.v-bars i:last-child{background:var(--cyan)}
+.open .v-kpi{animation:vUp .6s var(--ease) .2s both}.open .v-kpi:nth-child(2){animation-delay:.32s}.open .v-kpi:nth-child(3){animation-delay:.44s}
+.open .v-bars i{animation:vBar .8s var(--ease) calc(.5s + var(--k)*.08s) both}
+@keyframes vBar{from{transform:scaleY(.03)}}
+/* 3. приложение: карта и уведомление */
+.vs3{background:linear-gradient(160deg,#DDF1EE,#F7F3EC)}
+.v-ph{position:absolute;left:50%;top:24px;width:214px;height:320px;margin-left:-107px;border-radius:34px;border:8px solid var(--bone);background:#F7F3EC;padding:78px 12px 0}
+.v-ph::before{content:"";position:absolute;left:50%;top:8px;width:62px;height:16px;margin-left:-31px;border-radius:10px;background:var(--bone)}
+.v-card{position:relative;border-radius:14px;padding:13px;color:#fff;background:linear-gradient(135deg,#0E9F9A,#0F2C33);overflow:hidden}
+.v-card small{display:block;font:500 11.5px var(--t);opacity:.85}.v-card b{display:block;font:700 18px/1.2 var(--h);margin-top:20px}
+.v-card i{position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16)}
+.v-row{height:38px;border-radius:11px;background:#fff;margin-top:9px}
+.v-push{position:absolute;left:50%;top:56px;width:min(266px,88%);transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 16px 38px rgba(19,35,43,.2)}
+.v-push em{width:34px;height:34px;border-radius:10px;background:var(--cyan);flex:none;position:relative}
+.v-push em::after{content:"";position:absolute;left:9px;top:8px;width:3px;height:18px;background:#fff;box-shadow:0 0 0 0 #fff,7px 0 0 0 rgba(255,255,255,.55),13px 0 0 0 rgba(255,255,255,.3)}
+.v-push b{display:block;font:700 14px/1.3 var(--t)}.v-push small{font:500 12.5px var(--t);color:var(--cap-n)}
+.open .v-ph{animation:vUp .8s var(--ease) .15s both}
+.open .v-push{animation:vPush .8s var(--ease) .95s both}
+@keyframes vPush{0%{opacity:0;transform:translate(-50%,-70px)}60%{opacity:1;transform:translate(-50%,6px)}100%{transform:translate(-50%,0)}}
+/* 4. бот: переписка */
+.vs4{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 22px;background:linear-gradient(180deg,#F7F3EC,#E9F3EF)}
+#services .vs4 p{margin:0;color:var(--bone);max-width:78%;padding:11px 15px;border-radius:17px;font:500 15px/1.35 var(--t);align-self:flex-start}
+.vs4 .in{background:#fff;border-bottom-left-radius:5px;box-shadow:0 6px 16px rgba(19,35,43,.06)}
+#services .vs4 .out{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:5px}
+.open .vs4 p{animation:vUp .5s var(--ease) .25s both}.open .vs4 p:nth-child(2){animation-delay:1s}.open .vs4 p:nth-child(3){animation-delay:1.8s}.open .vs4 p:nth-child(4){animation-delay:2.4s}
+@media (max-width:1040px){.svb{min-height:180px;padding:18px}.svb b{font-size:19px}.svb small{font-size:13.5px}.svb .plus{right:16px;top:22px}}
+@media (max-width:760px){
+  .svt{grid-template-columns:minmax(0,1fr);gap:10px}
+  .svb{order:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:84px;padding:14px 72px 14px 14px;border-radius:20px}
+  .svb b{font-size:19px}.svb .nm{gap:3px}
+  .svb .plus{right:16px;top:50%;margin-top:-21px}
+  .wave .svb::after{right:2px;top:auto;bottom:-8px}
+  .svb:hover{transform:none;box-shadow:none}
+  .svp{order:0}
+  .svp-in{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 14px 20px;border-radius:20px}
+  .svp-v{height:250px}
+  .svp-t{padding:0 4px}#services .svp-t p{font-size:16px}
+  .vs1{inset:14px}.v-hero{left:16px;top:42px}.v-hero b{font-size:17px}.v-pic{right:14px;top:42px;height:72px}.v-slots{right:14px;bottom:50px}.v-slots span:first-child{display:none}.v-ok{left:16px;bottom:14px}
+  .vs2{inset:14px;grid-template-columns:1.25fr .8fr 1.2fr;gap:8px}.v-kpi{padding:10px}.v-kpi b{font-size:14px}.v-kpi small{font-size:11px}.v-bars{gap:7px}
+}
+
+/* этапы: пять в ряд, окно и ползунок помещаются на невысоком экране */
+@media (min-width:761px) and (max-width:1040px){
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .steps::before{display:block}
+  .step h3{font-size:18px}.step p{font-size:14px;line-height:1.4}
+}
+@media (min-width:761px) and (max-height:800px){
+  #process{padding:56px 0}
+  #process .head{margin-bottom:22px}
+  .sim{margin-bottom:34px}
+  .sim-page{height:318px;padding:14px 20px}
+  .s-hero.sx{height:140px;margin-top:12px}
+  .s-cards.sx{margin-top:14px}
+  .cd .pic{height:46px}
+  .book.sx{top:92px}
+  .nt2{top:112px}
+}
+
+/* стрелки в окне проекта по центру кружка */
+.tnav button{display:grid;place-items:center;padding:0;margin:0}
+
+/* конструктор и сразу под ним связь */
+#build{padding:72px 0 44px}
+#build .head{margin-bottom:24px}
+.bld-foot{flex-direction:column;align-items:stretch;gap:10px}
+.bld-foot .btn{margin-left:0;width:100%}
+.bld-empty{text-align:center}
+#contact{border-top:0;padding:28px 0 80px}
+#contact .cta h2.tt{font-size:clamp(34px,4.8vw,60px)}
+.chosen{padding:14px 16px;border-radius:14px;background:#E3F3F0}
+.chosen p{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chosen b{font:600 13.5px var(--t);background:#fff;border-radius:999px;padding:5px 11px;color:var(--bone)}
+form.lf.hey{animation:hey 1.6s var(--ease) .5s}
+@keyframes hey{0%{box-shadow:0 0 0 0 rgba(14,159,154,.5)}60%,100%{box-shadow:0 0 0 22px rgba(14,159,154,0)}}
+@media (min-width:821px) and (max-width:1040px){.cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}}
+@media (min-width:901px) and (max-height:800px){.map{aspect-ratio:1/.74}.chip{font-size:15px;padding:9px 16px 9px 10px}.chips{gap:8px}}
+@media (max-width:680px){#build{padding:64px 0 32px}#contact{padding:24px 0 64px}}
+
+@media (prefers-reduced-motion:reduce){.ring::after,.pgo::before,.open *,.wave .svb::after,.wave .plus{animation:none!important}.svb,.svp{transition:none}}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -946,15 +1054,35 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
   </div>
 </div>
 
-<section id="manifest">
-  <div class="wrap">
-    <span class="lbl" data-i="mf_l">Как мы думаем</span>
-    <p class="mf" id="mf" data-i="mf_t">Каждому бизнесу — свой дизайн и свои функции. Мы не продаём шаблоны: делаем сайт, учёт и приложение под то, как работаете именно вы.</p>
+<section id="day">
+  <div class="day-run" id="dayRun">
+    <div class="day-stick" id="dayStick">
+      <div class="wrap day-grid">
+        <div class="day-l" id="dayL">
+          <span class="lbl" data-i="d_l">Автоматизация</span>
+          <h2 class="tt" data-i="d_t">Ваш бизнес на автопилоте</h2>
+          <p class="lead" data-i="d_lead">Быстро подключим бота, который продаёт за вас: отвечает даже ночью, называет цену и записывает клиента. Напоминания, склад и отчёт за день тоже идут сами.</p>
+          <ol class="how">
+            <li data-i="d_s1">Вы оставляете заявку</li>
+            <li data-i="d_s2">Мы настраиваем бота под ваши услуги, цены и время</li>
+            <li data-i="d_s3">Бот отвечает клиентам и записывает их</li>
+          </ol>
+          <button type="button" class="btn btn-a ring" data-open-form data-what="3" data-i="d_cta">Подключить бота</button>
+        </div>
+        <div class="day-r sky" id="sky">
+          <div class="sky-l">
+            <b class="clock" id="clock">02:14</b>
+            <span class="sky-ev" id="skyEv" aria-live="off"></span>
+            <div class="arc" aria-hidden="true"><i class="sun" id="sun"></i></div>
+            <ol class="ev" id="evList" aria-hidden="true"></ol>
+          </div>
+          <div class="phone"><div class="ph-top"><span id="phT">02:14</span><i></i></div><div class="feed" id="feed"></div></div>
+        </div>
+        <div class="day-track" id="dayTrack" aria-hidden="true"></div>
+      </div>
+    </div>
   </div>
 </section>
-
-
-
 
 <section id="work">
   <div class="wrap">
@@ -966,8 +1094,6 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
     <div class="plist reveal" id="plist"></div>
   </div>
 </section>
-
-
 
 <section id="process">
   <div class="wrap">
@@ -1008,30 +1134,29 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
     <div class="head reveal">
       <span class="lbl" data-i="s_l">Услуги</span>
       <h2 class="tt" data-i="s_t">Что мы делаем</h2>
-      <p class="lead" data-i="s_lead">Берёмся за задачу целиком: от первого разговора до запуска и поддержки. Цену называем после разбора задачи.</p>
+      <p class="lead" data-i="s_lead">Нажмите на плитку и посмотрите, как это работает.</p>
     </div>
-    <div class="svc reveal">
-      <div><div class="viz" aria-hidden="true"><div class="vz-site"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-ph"><div class="vz-push"><b></b><span><i></i><i></i></span></div></div></div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-chat"><i class="me"></i><i class="dots"><u></u><u></u><u></u></i><i class="bot"></i><i class="bot2"></i></div></div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="day">
-  <div class="day-stick">
-    <div class="wrap day-grid">
-      <div class="day-l">
-        <span class="lbl" data-i="d_l">Автопилот</span>
-        <h2 class="tt" data-i="d_t">Один день вашего бизнеса на автопилоте</h2>
-        <p class="lead" data-i="d_lead">Бот сам договаривается с клиентами: отвечает ночью, подбирает время, называет цену и записывает. Напоминания, оплаты, склад и отчёт тоже идут сами, без администратора.</p>
-        <div class="sky" id="sky"><div class="arc"><i class="sun" id="sun"></i></div><b class="clock" id="clock">02:14</b></div>
-        <ol class="ev" id="evList"></ol>
-      </div>
-      <div class="day-r">
-        <div class="phone"><div class="ph-top"><span id="phT">02:14</span><i></i></div><div class="feed" id="feed"></div></div>
-      </div>
+    <div class="svt" id="svt">
+      <button type="button" class="svb" id="svb0" data-sv="0" style="--k:0" aria-expanded="false" aria-controls="svp0"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h6M7 16h4"/></svg></span><span class="nm"><b data-i="sv1">Сайты</b><small data-i="sv1h">Продают и записывают</small></span><i class="plus" aria-hidden="true"></i></button>
+      <div class="svp" id="svp0" style="--k:0" role="region" aria-labelledby="svb0" hidden><div class="svp-clip"><div class="svp-in">
+        <div class="svp-v" aria-hidden="true"><div class="vs vs1"><div class="v-bar"><i></i><i></i><i></i></div><div class="v-hero"><b data-i="v1a">Онлайн-запись</b><u></u><u></u><span class="v-btn" data-i="v1b">Записаться</span></div><div class="v-pic"></div><div class="v-slots"><span>10:00</span><span class="on">12:30</span><span>15:00</span></div><div class="v-ok"><em>✓</em><span data-i="v1c">Вы записаны · 12:30</span></div></div></div>
+        <div class="svp-t"><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul><button type="button" class="btn btn-a" data-open-form data-what="0" data-i="nav5">Обсудить проект</button></div>
+      </div></div></div>
+      <button type="button" class="svb" id="svb1" data-sv="1" style="--k:1" aria-expanded="false" aria-controls="svp1"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></span><span class="nm"><b data-i="sv2">Учёт и CRM</b><small data-i="sv2h">Склад, кассы, клиенты</small></span><i class="plus" aria-hidden="true"></i></button>
+      <div class="svp" id="svp1" style="--k:1" role="region" aria-labelledby="svb1" hidden><div class="svp-clip"><div class="svp-in">
+        <div class="svp-v" aria-hidden="true"><div class="vs vs2"><div class="v-kpi"><small data-i="v2a">Касса сегодня</small><b>186 000 ₸</b></div><div class="v-kpi"><small data-i="v2b">Записей</small><b>9</b></div><div class="v-kpi warn"><small data-i="v2c">Склад</small><b data-i="v2d">2 на исходе</b></div><div class="v-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div></div>
+        <div class="svp-t"><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul><button type="button" class="btn btn-a" data-open-form data-what="1" data-i="nav5">Обсудить проект</button></div>
+      </div></div></div>
+      <button type="button" class="svb" id="svb2" data-sv="2" style="--k:2" aria-expanded="false" aria-controls="svp2"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></svg></span><span class="nm"><b data-i="sv3">Мобильные приложения</b><small data-i="sv3h">iOS и Android</small></span><i class="plus" aria-hidden="true"></i></button>
+      <div class="svp" id="svp2" style="--k:2" role="region" aria-labelledby="svb2" hidden><div class="svp-clip"><div class="svp-in">
+        <div class="svp-v" aria-hidden="true"><div class="vs vs3"><div class="v-ph"><div class="v-card"><small data-i="v3a">Бонусная карта</small><b data-i="v3b">1 250 бонусов</b><i></i></div><div class="v-row"></div><div class="v-row"></div></div><div class="v-push"><em></em><span><b data-i="v3c">Завтра в 12:30</b><small data-i="v3d">Ждём вас, Айгерим</small></span></div></div></div>
+        <div class="svp-t"><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul><button type="button" class="btn btn-a" data-open-form data-what="2" data-i="nav5">Обсудить проект</button></div>
+      </div></div></div>
+      <button type="button" class="svb" id="svb3" data-sv="3" style="--k:3" aria-expanded="false" aria-controls="svp3"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="nm"><b data-i="sv4">Боты и ИИ</b><small data-i="sv4h">Отвечают за вас</small></span><i class="plus" aria-hidden="true"></i></button>
+      <div class="svp" id="svp3" style="--k:3" role="region" aria-labelledby="svb3" hidden><div class="svp-clip"><div class="svp-in">
+        <div class="svp-v" aria-hidden="true"><div class="vs vs4"><p class="in" data-i="v4a">Сколько стоит стрижка?</p><p class="out" data-i="v4b">5 000 ₸. Есть место сегодня в 16:00</p><p class="in" data-i="v4c">Записывайте</p><p class="out" data-i="v4d">Готово, вы записаны ✓</p></div></div>
+        <div class="svp-t"><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul><button type="button" class="btn btn-a" data-open-form data-what="3" data-i="nav5">Обсудить проект</button></div>
+      </div></div></div>
     </div>
   </div>
 </section>
@@ -1039,16 +1164,16 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
 <section id="build">
   <div class="wrap bld">
     <div class="bld-l">
-      <div class="head reveal" style="margin-bottom:26px">
+      <div class="head reveal">
         <span class="lbl" data-i="b_l">Конструктор</span>
         <h2 class="tt" data-i="b_t">Соберите свой проект</h2>
-        <p class="lead" data-i="b_lead">Отметьте, что нужно вашему бизнесу, и посмотрите, как сложится система. Выбор уйдёт в заявку.</p>
+        <p class="lead" data-i="b_lead">Отметьте, что нужно бизнесу, и сразу свяжитесь с нами. Выбор уже будет в заявке.</p>
       </div>
       <div class="chips" id="bChips" role="group"></div>
     </div>
     <div class="bld-r">
       <div class="map" id="bMap"><svg class="map-l" id="bLines" aria-hidden="true"></svg><div class="core"><b data-i="b_core">Ваш бизнес</b><span id="bCount">0</span></div></div>
-      <div class="bld-foot"><p class="bld-empty" id="bEmpty" data-i="b_empty">Выберите хотя бы один модуль слева.</p><button type="button" class="btn btn-a" id="bSend" disabled data-i="b_send">Отправить мне это</button></div>
+      <div class="bld-foot"><p class="bld-empty" id="bEmpty" data-i="b_empty">Отметьте хотя бы один пункт.</p><button type="button" class="btn btn-a ring" id="bSend" disabled data-i="b_send">Связаться с нами</button></div>
     </div>
   </div>
 </section>
@@ -1060,7 +1185,7 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
       <h2 class="tt" data-i="k_t">Обсудим ваш проект</h2>
       <p class="sub" data-i="k_s">Расскажите, что нужно вашему бизнесу. Ответим в течение рабочего дня.</p>
       <div class="contacts">
-        <a class="btn btn-a" href="https://wa.me/77788257551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="k_wa">Написать в WhatsApp</span></a>
+        <a class="btn btn-a" id="waCta" href="https://wa.me/77788257551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="k_wa">Написать в WhatsApp</span></a>
         <span>+7 778 825 75 51 · <a href="mailto:info@aibastau.kz">info@aibastau.kz</a></span>
       </div>
     </div>
@@ -1159,14 +1284,14 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
   homeF.querySelector('.mt').remove();modF.querySelector('.mt').id='mTitle';
   homeF.querySelectorAll('input,select,textarea').forEach(e=>e.id='h-'+e.name);modF.querySelectorAll('input,select,textarea').forEach(e=>e.id='m-'+e.name);
   let lastFocus=null;
-  const openM=()=>{lastFocus=document.activeElement;modal.classList.add('on');document.dispatchEvent(new CustomEvent('aib:modal',{detail:true}));document.body.style.overflow='hidden';modF.querySelector('input').focus()};
+  const openM=w=>{if(w!=null)modF.querySelector('select').selectedIndex=+w;lastFocus=document.activeElement;modal.classList.add('on');document.dispatchEvent(new CustomEvent('aib:modal',{detail:true}));document.body.style.overflow='hidden';modF.querySelector('input').focus()};
   const closeM=()=>{modal.classList.remove('on');document.dispatchEvent(new CustomEvent('aib:modal',{detail:false}));document.body.style.overflow='';lastFocus&&lastFocus.focus()};
-  document.addEventListener('click',e=>{if(e.target.closest('[data-open-form]')){e.preventDefault();openM()}});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-open-form]');if(t){e.preventDefault();openM(t.dataset.what)}});
   modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))closeM()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeM()});
   document.querySelectorAll('form.lf').forEach(f=>f.addEventListener('submit',e=>{
     e.preventDefault();
-    const body='Имя: '+f.name.value+'\nТелефон: '+f.phone.value+'\nНужно: '+f.what.value+'\n\n'+f.msg.value;
+    const body='Имя: '+f.name.value+'\nТелефон: '+f.phone.value+'\nНужно: '+f.what.value+(f.pick&&f.pick.value?'\n'+f.pick.value:'')+'\n\n'+f.msg.value;
     window.open('https://wa.me/77788257551?text='+encodeURIComponent('Заявка с сайта AI BASTAU\n'+body),'_blank','noopener');
     f.insertAdjacentHTML('beforeend','<div class="ok"><b>'+esc(U('sent'))+'</b>'+esc(U('sent_p'))+'</div>');f.reset();
     setTimeout(()=>{const o=f.querySelector('.ok');o&&o.remove()},6000);
@@ -1221,8 +1346,27 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
   document.querySelectorAll('[data-dev]').forEach(x=>x.addEventListener('click',()=>{stage.classList.toggle('phone',x.dataset.dev==='ph');document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   openCase(0);
 
-  /* живые карточки услуг играют только на экране */
-  if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.25});document.querySelectorAll('.svc>div').forEach(d=>so.observe(d))}else document.querySelectorAll('.svc>div').forEach(d=>d.classList.add('play'));
+  /* услуги: четыре плитки, по клику раскрывается одна */
+  const svt=document.getElementById('svt'),svb=[...svt.querySelectorAll('.svb')],svp=[...svt.querySelectorAll('.svp')];
+  const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const goTo=y=>{y=Math.max(0,y);if(window.__lenis)window.__lenis.scrollTo(y,{duration:.9});else try{scrollTo({top:y,behavior:calm?'auto':'smooth'})}catch(e){scrollTo(0,y)}};
+  let svOpen=-1,svT=0;
+  const svShut=(i,now)=>{svb[i].setAttribute('aria-expanded','false');svp[i].classList.remove('open');if(now)svp[i].hidden=true;else setTimeout(()=>{if(svOpen!==i)svp[i].hidden=true},450)};
+  const svToggle=i=>{
+    svt.classList.remove('wave');clearTimeout(svT);
+    const was=svOpen,y0=svb[i].getBoundingClientRect().top;
+    svOpen=was===i?-1:i;
+    if(was>=0)svShut(was,was!==i);
+    /* на телефоне закрывшаяся плитка сверху не должна сдвигать нажатую */
+    const dy=svb[i].getBoundingClientRect().top-y0;
+    if(Math.abs(dy)>1){if(window.__lenis)window.__lenis.scrollTo(scrollY+dy,{immediate:true});else scrollBy(0,dy)}
+    if(svOpen<0){svT=setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),500);return}
+    svb[i].setAttribute('aria-expanded','true');svp[i].hidden=false;svp[i].offsetHeight;svp[i].classList.add('open');
+    const h=svp[i].querySelector('.svp-in').offsetHeight+30,top=svb[i].getBoundingClientRect().top,row=svb[i].offsetHeight,over=top+row+h-innerHeight+16;
+    if(over>0)goTo(scrollY+Math.min(over,top-88));
+    svT=setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),1100);
+  };
+  svb.forEach((x,i)=>x.addEventListener('click',()=>svToggle(i)));
 
   /* ползунок этапов: из пустой страницы вырастает сайт */
   const sim=document.getElementById('sim'),simR=document.getElementById('simR'),simSteps=document.getElementById('simSteps');
@@ -1249,33 +1393,45 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
     const so2=new IntersectionObserver(es=>{if(!es[0].isIntersecting||simTouched)return;so2.disconnect();const t0=performance.now();const run=t=>{if(simTouched)return;const q=Math.min(1,(t-t0)/7500);simSet(4*(1-Math.pow(1-q,2.4)));if(q<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),500)},{threshold:.5});so2.observe(sim);
   }else simSet(4);
 
-  /* один день вашего бизнеса: прокрутка ведёт часы и ленту в телефоне */
-  const day=document.getElementById('day'),clock=document.getElementById('clock'),phT=document.getElementById('phT'),feed=document.getElementById('feed'),evList=document.getElementById('evList'),sun=document.getElementById('sun'),sky=document.getElementById('sky');
-  const EVT=['02:14','09:00','12:30','13:10','16:00','21:00'],EK=['chat','rem','come','pay','stock','rep'];
+  /* бизнес на автопилоте: прокрутка ведёт часы, небо и ленту в телефоне */
+  const $=id=>document.getElementById(id);
+  const dayRun=$('dayRun'),dayStick=$('dayStick'),dayL=$('dayL'),dayTrack=$('dayTrack'),clock=$('clock'),phT=$('phT'),feed=$('feed'),evList=$('evList'),skyEv=$('skyEv'),sun=$('sun'),sky=$('sky'),waF=document.querySelector('.wa');
+  const EVT=['02:14','09:00','12:30','13:10','16:00','21:00'],EK=['chat','rem','come','pay','stock','rep'],HDR=72;
   const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m},hm=x=>{x=Math.round(x);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  let evTxt=[],lastK=-2,dayRaf=0,dayOn=false,dayPin=true;
   const drawDay=()=>{
-    const E=String(U('day_ev')).split(';;').map(x=>x.split('|'));
-    evList.innerHTML=E.map((e,i)=>`<li data-k="${i}"><time>${EVT[i]}</time><span>${esc(e[0])}</span><em>${esc(U('day_auto'))}</em></li>`).join('');
+    const E=String(U('day_ev')).split(';;').map(x=>x.split('|'));evTxt=E.map(e=>e[0]);
+    evList.innerHTML=EVT.map((t,i)=>`<li data-k="${i}">${t}</li>`).join('');
     feed.innerHTML=E.map((e,i)=>{const k=EK[i];
-      if(k==='chat')return `<div class="fi f-chat" data-k="${i}">${e.slice(1).map((m,j)=>`<p class="${j%2?'out':'in'}" style="--d:${j*.55}s">${esc(m)}</p>`).join('')}<small><b>${esc(U('day_auto'))}</b> ${esc(e[0])}</small></div>`;
+      if(k==='chat')return `<div class="fi f-chat" data-k="${i}">${e.slice(1).map((m,j)=>`<p class="${j%2?'out':'in'}" style="--d:${j*.38}s">${esc(m)}</p>`).join('')}</div>`;
       return `<div class="fi f-${k}" data-k="${i}"><em class="auto">${esc(U('day_auto'))}</em><i>${k==='pay'?'₸':k==='stock'?'!':k==='rep'?'≡':k==='come'?'✓':'⏰'}</i><span><b>${esc(e[1])}</b><small>${esc(e[2])}</small></span></div>`}).join('');
     lastK=-2;dayTick();
   };
-  let lastK=-2,dayRaf=0;
   const SKY=[[15,44,51],[247,214,170],[200,236,232],[95,212,200],[236,178,120],[19,45,60]];
   const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-  const dayTick=()=>{dayRaf=0;const r=day.getBoundingClientRect(),H=day.offsetHeight-innerHeight;let p=H>0?Math.min(1,Math.max(0,-r.top/H)):0;
+  /* на компьютере стоит весь блок, на телефоне только небо с телефоном */
+  const dayPos=()=>{
+    if(dayPin){const h=dayRun.offsetHeight-dayStick.offsetHeight;return h>0?(HDR-dayRun.getBoundingClientRect().top)/h:0}
+    const h=dayTrack.offsetHeight;return h>0?(HDR+10-dayL.getBoundingClientRect().bottom-26)/h:0;
+  };
+  const dayTick=()=>{dayRaf=0;
+    const raw=dayPos(),p=Math.min(1,Math.max(0,raw/.88));
+    if(!dayOn&&sky.getBoundingClientRect().top<innerHeight*.62)dayOn=true;
     const seg=p*(EVT.length-1),k=Math.min(EVT.length-1,Math.floor(seg+.0001)),f=seg-k;
-    const a=mins(EVT[k]),b=mins(EVT[Math.min(k+1,EVT.length-1)]);const t=hm(a+(b-a)*f);clock.textContent=t;phT.textContent=t;
-    const ang=Math.PI*(1-p);sun.style.transform=`translate(${Math.cos(ang)*46+50}%,${(1-Math.sin(ang))*80+5}%)`;
+    const a=mins(EVT[k]),b=mins(EVT[Math.min(k+1,EVT.length-1)]),t=hm(a+(b-a)*f);clock.textContent=t;phT.textContent=t;
+    sun.style.left=(50-Math.cos(Math.PI*p)*42)+'%';sun.style.top=(92-Math.sin(Math.PI*p)*80)+'%';
     const si=Math.min(SKY.length-2,Math.floor(p*(SKY.length-1))),sf=p*(SKY.length-1)-si,c=mix(SKY[si],SKY[si+1],sf);
     sky.style.background=`linear-gradient(160deg,rgb(${c}),rgb(${mix(c,[255,255,255],.35)}))`;sky.classList.toggle('dark',(c[0]*.3+c[1]*.59+c[2]*.11)<120);
-    const kk=Math.min(EVT.length-1,Math.floor(seg+.35));
-    if(kk!==lastK){lastK=kk;feed.querySelectorAll('.fi').forEach(el=>el.classList.toggle('on',+el.dataset.k<=kk));evList.querySelectorAll('li').forEach(el=>{el.classList.toggle('on',+el.dataset.k===kk);el.classList.toggle('done',+el.dataset.k<kk)})}
+    if(waF)waF.classList.toggle('off',raw>(dayPin?-.3:-.85)&&raw<1.12);
+    const kk=dayOn?Math.min(EVT.length-1,Math.floor(seg+.35)):-1;
+    if(kk!==lastK){lastK=kk;skyEv.textContent=evTxt[Math.max(0,kk)];feed.querySelectorAll('.fi').forEach(el=>el.classList.toggle('on',+el.dataset.k<=kk));evList.querySelectorAll('li').forEach(el=>{el.classList.toggle('on',+el.dataset.k===kk);el.classList.toggle('done',+el.dataset.k<kk)})}
   };
+  const daySize=()=>{dayPin=getComputedStyle(dayStick).position.indexOf('sticky')>=0;dayTick()};
   addEventListener('scroll',()=>{if(!dayRaf)dayRaf=requestAnimationFrame(dayTick)},{passive:true});
-  addEventListener('resize',()=>{if(!dayRaf)dayRaf=requestAnimationFrame(dayTick)});
-  drawDay();
+  addEventListener('resize',daySize);
+  daySize();drawDay();
+  /* у формы своя кнопка WhatsApp, плавающая там только мешает */
+  if(waF&&'IntersectionObserver' in window)new IntersectionObserver(es=>waF.classList.toggle('here',es[0].isIntersecting),{rootMargin:'0px 0px -35% 0px'}).observe($('contact'));
 
   /* конструктор проекта */
   const bChips=document.getElementById('bChips'),bMap=document.getElementById('bMap'),bLines=document.getElementById('bLines'),bCount=document.getElementById('bCount'),bSend=document.getElementById('bSend'),bEmpty=document.getElementById('bEmpty');
@@ -1298,15 +1454,24 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
     bLines.setAttribute('viewBox',`0 0 ${W} ${H}`);bLines.innerHTML=lines;
     bCount.textContent=sel.length;bSend.disabled=!sel.length;bEmpty.hidden=!!sel.length;
   };
-  bChips.addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;const m=+c.dataset.m;bSel.has(m)?bSel.delete(m):bSel.add(m);c.setAttribute('aria-pressed',bSel.has(m));drawB(false)});
+  bChips.addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;const m=+c.dataset.m;bSel.has(m)?bSel.delete(m):bSel.add(m);c.setAttribute('aria-pressed',bSel.has(m));bTouched=true;drawB(false);drawPick()});
+  /* выбор из конструктора сразу стоит в заявке под ним и в сообщении WhatsApp */
+  let bTouched=false;
+  const homeForm=homeF.querySelector('form'),waCta=document.getElementById('waCta'),waBase=waCta.href;
+  const pickBox=document.createElement('div');pickBox.className='chosen';pickBox.hidden=true;homeForm.insertBefore(pickBox,homeForm.firstChild);
+  const drawPick=()=>{
+    const M=mods(),sel=[...bSel].sort((a,b)=>a-b),on=bTouched&&sel.length>0;
+    pickBox.hidden=!on;
+    pickBox.innerHTML=on?`<span class="lbl">${esc(U('b_pick'))}</span><p>${sel.map(i=>`<b>${esc(M[i])}</b>`).join('')}</p><input type="hidden" name="pick" value="${esc(U('b_msg')+': '+sel.map(i=>M[i]).join(', '))}">`:'';
+    waCta.href=on?'https://wa.me/77788257551?text='+encodeURIComponent(U('b_wa')+': '+sel.map(i=>M[i]).join(', ')):waBase;
+    if(on){const cats=new Set(sel.map(i=>CAT[i]));homeForm.what.selectedIndex=cats.size===1?[...cats][0]:(cats.has(1)?1:0)}
+  };
   bSend.addEventListener('click',()=>{
-    const M=mods(),sel=[...bSel].sort((a,b)=>a-b),f=modF.querySelector('form');
-    f.msg.value=U('b_msg')+': '+sel.map(i=>M[i]).join(', ');
-    const cats=new Set(sel.map(i=>CAT[i]));f.what.selectedIndex=cats.size===1?[...cats][0]:(cats.has(1)?1:0);
-    openM();
+    bTouched=true;drawPick();
+    goTo(document.querySelector('#contact .cta').getBoundingClientRect().top+scrollY-HDR-24);
+    homeForm.classList.remove('hey');homeForm.offsetWidth;homeForm.classList.add('hey');
+    if(window.matchMedia&&matchMedia('(pointer: fine)').matches)setTimeout(()=>homeForm.name.focus({preventScroll:true}),950);
   });
-  const fillMq=()=>document.querySelectorAll('.mq-track').forEach(t=>{const f=t.querySelector('.mq-t');t.querySelectorAll('.mq-t+.mq-t').forEach(x=>x.remove());for(let k=0;k<3;k++){const c=f.cloneNode(true);c.removeAttribute('data-i');t.appendChild(c)}});
-  fillMq();
   addEventListener('resize',()=>{clearTimeout(window.__bt);window.__bt=setTimeout(()=>drawB(false),150)});
   drawB();
 
@@ -1323,7 +1488,7 @@ html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-l
     document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;renderInfo();showText();drawB();fillMq();drawDay();document.getElementById('simCap').dataset.k='';simSet(simR.value);document.dispatchEvent(new Event('aib:lang'));
+    window.__lang=l;renderInfo();showText();drawB();drawPick();drawDay();document.getElementById('simCap').dataset.k='';simSet(simR.value);document.dispatchEvent(new Event('aib:lang'));
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}

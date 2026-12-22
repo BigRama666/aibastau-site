@@ -7,19 +7,9 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pre = document.getElementById('pre');
   var rot = document.getElementById('rot');
-  var mf = document.getElementById('mf');
   var words = [], wi = 0, rotTimer = null;
 
   function setWords() { words = String(U('rot')).split('|'); wi = 0; if (rot) rot.textContent = words[0]; }
-
-  /* манифест: каждое слово в своём span */
-  var KEY = /дизайн|функци|design|features|шаблон|template|өз /i;
-  function splitMf() {
-    if (!mf) return [];
-    var t = mf.textContent.trim().split(/\s+/);
-    mf.innerHTML = t.map(function (w) { return '<span class="w' + (KEY.test(w) ? ' c' : '') + '">' + w.replace(/[<>&]/g, '') + '</span>'; }).join(' ');
-    return [].slice.call(mf.querySelectorAll('.w'));
-  }
 
   var ok = !reduce && window.gsap && window.ScrollTrigger;
   if (!ok) {
@@ -56,7 +46,7 @@
     var el = document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: id === '#top' ? 0 : -10, duration: 1.4 });
+    if (lenis) lenis.scrollTo(el, { offset: id === '#top' ? 0 : id === '#contact' ? -52 : -10, duration: 1.4 });
     else el.scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -139,19 +129,6 @@
   }
   maskTitles();
 
-  /* ---------- манифест: слова загораются ---------- */
-  var mw = splitMf(), mfST = null, mfP = { v: 0 };
-  function lightUp(p) {
-    var n = Math.round(p * mw.length);
-    for (var i = 0; i < mw.length; i++) mw[i].classList.toggle('on', i < n);
-  }
-  if (mf) {
-    /* без остановки экрана: слова загораются сами за ~1 с, когда блок появился */
-
-    mfST = ST.create({ trigger: '#mf', start: 'top 80%', once: true,
-      onEnter: function () { gsap.to(mfP, { v: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: function () { lightUp(mfP.v); } }); } });
-  }
-
   /* ---------- избранные проекты: горизонтальная прокрутка ---------- */
   var track = document.getElementById('showTrack');
   if (track && desk) {
@@ -167,20 +144,11 @@
     gsap.fromTo(track.children, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: track, start: 'top 85%', once: true } });
   }
 
-  /* ---------- услуги: появление по очереди, свечение и наклон за курсором ---------- */
-  var svc = document.querySelector('.svc');
-  if (svc) {
-    svc.classList.remove('reveal');
-    gsap.fromTo(svc.children, { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: svc, start: 'top 82%', once: true } });
-    if (fine) [].forEach.call(svc.children, function (c) {
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
-        gsap.to(c, { rotationY: (x / r.width - 0.5) * 5, rotationX: -(y / r.height - 0.5) * 5, transformPerspective: 900, duration: 0.5, ease: 'power2.out' });
-      });
-      c.addEventListener('pointerleave', function () { gsap.to(c, { rotationX: 0, rotationY: 0, duration: 0.8, ease: 'expo.out' }); });
-    });
-  }
+  /* ---------- услуги: плитки выезжают по очереди, потом «рука» зовёт нажать ---------- */
+  var svt = document.getElementById('svt');
+  if (svt) gsap.fromTo(svt.querySelectorAll('.svb'), { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, stagger: 0.09, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity,visibility',
+    scrollTrigger: { trigger: svt, start: 'top 85%', once: true },
+    onComplete: function () { if (!svt.querySelector('[aria-expanded="true"]')) svt.classList.add('wave'); } });
 
   /* ---------- этапы: шкала рисуется, шаги выезжают ---------- */
   var steps = document.querySelector('.steps');
@@ -209,9 +177,9 @@
     gsap.ticker.add(function () { var tgt = 1 + boost; rv += (tgt - rv) * 0.08; boost *= 0.92; try { ra.playbackRate = rv; } catch (e) {} });
   }
 
-  /* бегущие строки тоже ускоряются от прокрутки */
+  /* остальные колонки стены тоже ускоряются */
   gsap.ticker.add(function () {
-    [].forEach.call(document.querySelectorAll('.mq-track, .wall-col'), function (t) {
+    [].forEach.call(document.querySelectorAll('.wall-col'), function (t) {
       var a = t.getAnimations ? t.getAnimations()[0] : null; if (a) try { a.playbackRate = rv; } catch (e) {}
     });
   });
@@ -261,6 +229,7 @@
       cur.classList.toggle('off', !!off);
       cur.classList.toggle('lab', !!lab);
       cur.classList.toggle('big', !!big);
+      cur.classList.toggle('inv', !!t.closest('#process, .sky, .svp-in, .svb[aria-expanded="true"]') && !t.closest('.sim, .svp-v'));
       if (lab) curT.textContent = U('cur');
     });
     document.addEventListener('pointerleave', function () { cur.classList.add('off'); });
@@ -288,8 +257,6 @@
   /* ---------- смена языка ---------- */
   document.addEventListener('aib:lang', function () {
     setWords();
-    mw = splitMf();
-    if (mfST) lightUp(mfP.v);
     maskTitles();
     ST.refresh();
   });
