@@ -140,19 +140,16 @@
   maskTitles();
 
   /* ---------- манифест: слова загораются ---------- */
-  var mw = splitMf(), mfST = null;
+  var mw = splitMf(), mfST = null, mfP = { v: 0 };
   function lightUp(p) {
     var n = Math.round(p * mw.length);
     for (var i = 0; i < mw.length; i++) mw[i].classList.toggle('on', i < n);
   }
   if (mf) {
-    mfST = ST.create(desk ? {
-      trigger: '#manifest', start: 'top top', end: '+=45%', pin: true, scrub: 0.15, anticipatePin: 1,
-      onUpdate: function (s) { lightUp(Math.min(1, s.progress / 0.7)); }
-    } : {
-      trigger: '#mf', start: 'top 85%', end: 'center 60%', scrub: 0.15,
-      onUpdate: function (s) { lightUp(s.progress); }
-    });
+    /* без остановки экрана: слова загораются сами за ~1 с, когда блок появился */
+
+    mfST = ST.create({ trigger: '#mf', start: 'top 80%', once: true,
+      onEnter: function () { gsap.to(mfP, { v: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: function () { lightUp(mfP.v); } }); } });
   }
 
   /* ---------- избранные проекты: горизонтальная прокрутка ---------- */
@@ -292,7 +289,7 @@
   document.addEventListener('aib:lang', function () {
     setWords();
     mw = splitMf();
-    if (mfST) lightUp(mfST.progress);
+    if (mfST) lightUp(mfP.v);
     maskTitles();
     ST.refresh();
   });
