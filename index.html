@@ -767,6 +767,57 @@ header.hide{transform:translateY(-100%)}
 .sim.l3 .book span{animation:chipIn .4s var(--ease) both}
 .sim.l3 .book span:nth-child(2){animation-delay:.08s}.sim.l3 .book span:nth-child(3){animation-delay:.16s}.sim.l3 .book span:nth-child(4){animation-delay:.24s}
 @keyframes chipIn{from{transform:translateY(8px);opacity:0}}
+
+/* ===== Один день вашего бизнеса (22.12.2026) ===== */
+#day{height:460vh;position:relative}
+.day-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.day-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;width:100%}
+.day-l .lead{margin-bottom:22px}
+.sky{position:relative;height:150px;border-radius:22px;overflow:hidden;display:flex;align-items:flex-end;padding:18px 24px;color:var(--bone);transition:color .4s;box-shadow:0 18px 44px rgba(19,35,43,.12)}
+.sky.dark{color:#F7F3EC}
+.arc{position:absolute;inset:14px 24px 30px;pointer-events:none}
+.arc::before{content:"";position:absolute;left:4%;right:4%;top:6%;height:180%;border:1.5px dashed currentColor;border-radius:50%;opacity:.25}
+.sun{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#FFD66B;box-shadow:0 0 0 8px rgba(255,214,107,.25),0 0 30px rgba(255,214,107,.8)}
+.sky.dark .sun{background:#E9EEF0;box-shadow:0 0 0 6px rgba(233,238,240,.12),0 0 20px rgba(233,238,240,.5)}
+.clock{position:relative;font:700 64px/1 var(--m);letter-spacing:-.02em}
+.ev{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:2px}
+.ev li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-n);color:var(--cap-n);transition:color .3s,opacity .3s;opacity:.55}
+.ev li time{font:500 13px var(--m);color:var(--teal);min-width:46px}
+.ev li.done{opacity:.8}
+.ev li.on{opacity:1;color:var(--bone);font-weight:600}
+.ev li.on time{color:var(--cyan)}
+.day-r{display:flex;justify-content:center}
+.phone{position:relative;width:310px;height:min(620px,78vh);border-radius:44px;background:#0F2C33;padding:46px 12px 12px;box-shadow:0 40px 90px rgba(19,35,43,.3)}
+.ph-top{position:absolute;left:0;right:0;top:6px;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;font:600 13px var(--t);z-index:2}
+.ph-top i{width:90px;height:24px;border-radius:14px;background:#000;position:absolute;left:50%;margin-left:-45px}
+.feed{height:100%;border-radius:18px 18px 32px 32px;background:linear-gradient(180deg,#F7F3EC,#EFE9DE);padding:12px 12px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
+.fi{display:none;flex:none}
+.fi.on{display:flex;animation:fiIn .55s var(--ease)}
+@keyframes fiIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.fi:not(.f-chat){align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(19,35,43,.08)}
+.fi>i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 16px var(--t);font-style:normal;flex:none;background:var(--cyan);color:#fff}
+.fi span{display:grid;line-height:1.3}.fi b{font:700 13.5px var(--t);color:var(--bone)}.fi small{font:500 12px var(--t);color:var(--cap-n)}
+.f-chat{flex-direction:column;gap:6px}
+.f-chat p{margin:0;max-width:82%;padding:9px 12px;border-radius:14px;font:500 13px/1.35 var(--t)}
+.f-chat .in{background:#fff;color:var(--bone);border-bottom-left-radius:4px}
+.f-chat .out{align-self:flex-end;background:var(--cyan);color:#fff;border-bottom-right-radius:4px;animation:fiIn .5s var(--ease) .5s both}
+.f-chat small{align-self:flex-end;font:500 11px var(--m);color:var(--teal)}
+.f-come>i{background:var(--mint);color:var(--bone)}
+.f-pay{background:linear-gradient(135deg,#27B868,#13834A)!important}.f-pay>i{background:#fff;color:#13834A}.f-pay b,.f-pay small{color:#fff!important}.f-pay b{font-size:17px!important}
+.f-stock>i{background:#F4C542;color:#5A4300}
+.f-rep{background:var(--teal-deep)!important}.f-rep>i{background:var(--mint);color:var(--bone)}.f-rep b,.f-rep small{color:#fff!important}
+@media (max-width:900px){
+  #day{height:420vh}
+  .day-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .day-l .lbl,.day-l .lead,.ev{display:none}
+  .day-l .tt{font-size:30px;margin:0 0 10px}
+  .sky{height:84px;padding:10px 16px;border-radius:16px}
+  .clock{font-size:38px}
+  .day-stick{align-items:flex-start;padding-top:84px}
+  .phone{width:min(300px,82vw);height:calc(100vh - 250px);min-height:360px;border-radius:36px;padding:40px 9px 9px}
+  .feed{border-radius:14px 14px 28px 28px;padding-top:10px}
+  .ph-top{top:4px}
+}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -914,6 +965,23 @@ header.hide{transform:translateY(-100%)}
       <div><div class="viz" aria-hidden="true"><div class="vz-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
       <div><div class="viz" aria-hidden="true"><div class="vz-ph"><div class="vz-push"><b></b><span><i></i><i></i></span></div></div></div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
       <div><div class="viz" aria-hidden="true"><div class="vz-chat"><i class="me"></i><i class="dots"><u></u><u></u><u></u></i><i class="bot"></i><i class="bot2"></i></div></div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="day">
+  <div class="day-stick">
+    <div class="wrap day-grid">
+      <div class="day-l">
+        <span class="lbl" data-i="d_l">Один день</span>
+        <h2 class="tt" data-i="d_t">Один день вашего бизнеса</h2>
+        <p class="lead" data-i="d_lead">Листайте вниз: пока вы спите, работаете и отдыхаете, система делает своё.</p>
+        <div class="sky" id="sky"><div class="arc"><i class="sun" id="sun"></i></div><b class="clock" id="clock">02:14</b></div>
+        <ol class="ev" id="evList"></ol>
+      </div>
+      <div class="day-r">
+        <div class="phone"><div class="ph-top"><span id="phT">02:14</span><i></i></div><div class="feed" id="feed"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1113,6 +1181,34 @@ header.hide{transform:translateY(-100%)}
     const so2=new IntersectionObserver(es=>{if(!es[0].isIntersecting||simTouched)return;so2.disconnect();const t0=performance.now();const run=t=>{if(simTouched)return;const q=Math.min(1,(t-t0)/7500);simSet(4*(1-Math.pow(1-q,2.4)));if(q<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),500)},{threshold:.5});so2.observe(sim);
   }else simSet(4);
 
+  /* один день вашего бизнеса: прокрутка ведёт часы и ленту в телефоне */
+  const day=document.getElementById('day'),clock=document.getElementById('clock'),phT=document.getElementById('phT'),feed=document.getElementById('feed'),evList=document.getElementById('evList'),sun=document.getElementById('sun'),sky=document.getElementById('sky');
+  const EVT=['02:14','09:00','12:30','13:10','16:00','21:00'],EK=['chat','rem','come','pay','stock','rep'];
+  const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m},hm=x=>{x=Math.round(x);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const drawDay=()=>{
+    const E=String(U('day_ev')).split(';;').map(x=>x.split('|'));
+    evList.innerHTML=E.map((e,i)=>`<li data-k="${i}"><time>${EVT[i]}</time><span>${esc(e[0])}</span></li>`).join('');
+    feed.innerHTML=E.map((e,i)=>{const k=EK[i];
+      if(k==='chat')return `<div class="fi f-chat" data-k="${i}"><p class="in">${esc(e[1])}</p><p class="out">${esc(e[2])}</p><small>${esc(e[0])}</small></div>`;
+      return `<div class="fi f-${k}" data-k="${i}"><i>${k==='pay'?'₸':k==='stock'?'!':k==='rep'?'≡':k==='come'?'✓':'⏰'}</i><span><b>${esc(e[1])}</b><small>${esc(e[2])}</small></span></div>`}).join('');
+    lastK=-2;dayTick();
+  };
+  let lastK=-2,dayRaf=0;
+  const SKY=[[15,44,51],[247,214,170],[200,236,232],[95,212,200],[236,178,120],[19,45,60]];
+  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const dayTick=()=>{dayRaf=0;const r=day.getBoundingClientRect(),H=day.offsetHeight-innerHeight;let p=H>0?Math.min(1,Math.max(0,-r.top/H)):0;
+    const seg=p*(EVT.length-1),k=Math.min(EVT.length-1,Math.floor(seg+.0001)),f=seg-k;
+    const a=mins(EVT[k]),b=mins(EVT[Math.min(k+1,EVT.length-1)]);const t=hm(a+(b-a)*f);clock.textContent=t;phT.textContent=t;
+    const ang=Math.PI*(1-p);sun.style.transform=`translate(${Math.cos(ang)*46+50}%,${(1-Math.sin(ang))*80+5}%)`;
+    const si=Math.min(SKY.length-2,Math.floor(p*(SKY.length-1))),sf=p*(SKY.length-1)-si,c=mix(SKY[si],SKY[si+1],sf);
+    sky.style.background=`linear-gradient(160deg,rgb(${c}),rgb(${mix(c,[255,255,255],.35)}))`;sky.classList.toggle('dark',(c[0]*.3+c[1]*.59+c[2]*.11)<120);
+    const kk=Math.min(EVT.length-1,Math.floor(seg+.35));
+    if(kk!==lastK){lastK=kk;feed.querySelectorAll('.fi').forEach(el=>el.classList.toggle('on',+el.dataset.k<=kk));evList.querySelectorAll('li').forEach(el=>{el.classList.toggle('on',+el.dataset.k===kk);el.classList.toggle('done',+el.dataset.k<kk)})}
+  };
+  addEventListener('scroll',()=>{if(!dayRaf)dayRaf=requestAnimationFrame(dayTick)},{passive:true});
+  addEventListener('resize',()=>{if(!dayRaf)dayRaf=requestAnimationFrame(dayTick)});
+  drawDay();
+
   /* конструктор проекта */
   const bChips=document.getElementById('bChips'),bMap=document.getElementById('bMap'),bLines=document.getElementById('bLines'),bCount=document.getElementById('bCount'),bSend=document.getElementById('bSend'),bEmpty=document.getElementById('bEmpty');
   const CAT=[0,0,0,1,1,1,1,2,3,3,0,1];const bSel=new Set([0,1]);
@@ -1159,7 +1255,7 @@ header.hide{transform:translateY(-100%)}
     document.documentElement.lang=l;document.title=meta[l].title;
     document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
     try{localStorage.setItem('lang',l)}catch(e){}
-    window.__lang=l;renderInfo();showText();drawB();fillMq();document.getElementById('simCap').dataset.k='';simSet(simR.value);document.dispatchEvent(new Event('aib:lang'));
+    window.__lang=l;renderInfo();showText();drawB();fillMq();drawDay();document.getElementById('simCap').dataset.k='';simSet(simR.value);document.dispatchEvent(new Event('aib:lang'));
   };
   document.querySelectorAll('.langs button').forEach(x=>x.addEventListener('click',()=>set(x.dataset.l)));
   let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}
