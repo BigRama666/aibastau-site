@@ -685,18 +685,29 @@ header.hide{transform:translateY(-100%)}
 .sim.l3 .sim-cursor{opacity:1;animation:simCur 3.2s var(--ease) infinite}
 @keyframes simCur{0%{transform:translate(0,0)}35%{transform:translate(70px,-150px)}45%{transform:translate(70px,-150px) scale(.8)}55%{transform:translate(70px,-150px)}80%{transform:translate(-260px,-70px)}100%{transform:translate(0,0)}}
 /* запуск: заявка → запись → деньги */
-.sim-toasts{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:5}
-.stt{position:relative;display:flex;align-items:center;gap:10px;background:var(--bone);color:#fff;font:600 13.5px var(--t);padding:10px 14px 10px 10px;border-radius:12px;box-shadow:0 14px 30px rgba(19,35,43,.28);opacity:0;transform:translateX(40px) scale(.9);transition:opacity .5s var(--ease),transform .6s var(--ease);white-space:nowrap}
-.stt i{width:24px;height:24px;border-radius:7px;background:var(--mint);display:grid;place-items:center;font:700 13px var(--t);font-style:normal;color:var(--bone);flex:none}
-.stt.t2 i{background:var(--cyan)}
-.stt.t3{background:#1FA25B;font-size:15px;padding:12px 16px 12px 12px}
-.stt.t3 i{background:#fff;color:#1FA25B;width:28px;height:28px;font-size:15px}
-.sim.t1 .stt.t1,.sim.t2 .stt.t2,.sim.t3 .stt.t3{opacity:1;transform:none}
-.sim.t3 .stt.t3{animation:sttPop .7s var(--ease)}
-@keyframes sttPop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:none}}
+/* три разных уведомления */
+.nt{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .5s var(--ease),transform .7s var(--ease);white-space:nowrap}
+.nt span{display:grid;line-height:1.25}
+.nt b{font:700 14px var(--t)}.nt small{font:500 12px var(--t);opacity:.7}
+.nt1{right:16px;top:56px;background:#fff;color:var(--bone);padding:10px 14px 10px 10px;border-radius:16px;box-shadow:0 16px 36px rgba(19,35,43,.22);transform:translateY(-30px) scale(.96)}
+.nt1 .ic{width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#fff;display:grid;place-items:center;flex:none}
+.nt1 .now{font-style:normal;color:var(--cyan);font-size:22px;line-height:0;margin-left:4px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.nt2{left:22px;top:150px;background:var(--bone);color:#fff;padding:10px 12px 10px 10px;border-radius:14px;box-shadow:0 16px 36px rgba(19,35,43,.3);transform:perspective(600px) rotateX(-70deg);transform-origin:50% 0}
+.nt2 .cal{width:40px;border-radius:8px;overflow:hidden;background:#fff;color:var(--bone);text-align:center;flex:none;font-style:normal}
+.nt2 .cal small{display:block;background:#E5484D;color:#fff;font:700 9px/1.6 var(--t);letter-spacing:.06em;opacity:1}
+.nt2 .cal b{display:block;font:800 17px/1.4 var(--t)}
+.nt2 .ok{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--bone);display:grid;place-items:center;font:800 12px var(--t);margin-left:6px;transform:scale(0);transition:transform .5s var(--ease) .5s}
+.sim.t2 .nt2 .ok{transform:scale(1)}
+.nt3{right:16px;bottom:16px;background:linear-gradient(135deg,#27B868,#13834A);color:#fff;padding:14px 20px 14px 14px;border-radius:18px;box-shadow:0 20px 44px rgba(19,131,74,.45);transform:translateY(60px)}
+.nt3 .tg{width:42px;height:42px;border-radius:12px;background:#fff;color:#13834A;display:grid;place-items:center;font:800 22px var(--t);font-style:normal;flex:none}
+.nt3 small{font-size:12.5px;opacity:.85}.nt3 b{font:800 26px/1.1 var(--h);letter-spacing:-.02em}
+.sim.t1 .nt1,.sim.t2 .nt2,.sim.t3 .nt3{opacity:1;transform:none}
+.sim.t3 .nt3{animation:ntPop .8s var(--ease)}
+@keyframes ntPop{0%{transform:translateY(60px)}55%{transform:translateY(-8px) scale(1.04)}100%{transform:none}}
 .coins{position:absolute;left:18px;top:0;pointer-events:none}
 .coins u{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#F4C542;box-shadow:inset 0 -2px 0 #D9A520;opacity:0}
-.sim.t3 .coins u{animation:coin 1.4s var(--ease) forwards}
+.sim.t3 .coins u{animation:coin 1.6s var(--ease) forwards}
 .coins u:nth-child(1){--x:-30px;animation-delay:.1s!important}.coins u:nth-child(2){--x:-6px;animation-delay:.25s!important}.coins u:nth-child(3){--x:20px;animation-delay:.15s!important}.coins u:nth-child(4){--x:44px;animation-delay:.35s!important}.coins u:nth-child(5){--x:70px;animation-delay:.2s!important}
 @keyframes coin{0%{opacity:0;transform:translate(0,10px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px) scale(1) rotate(180deg)}}
 .sim-cash{position:absolute;left:22px;bottom:16px;z-index:4;background:#fff;border:1px solid var(--line-n);border-radius:12px;padding:9px 14px;box-shadow:0 10px 26px rgba(19,35,43,.12);opacity:0;transform:translateY(16px);transition:.6s var(--ease)}
@@ -706,7 +717,7 @@ header.hide{transform:translateY(-100%)}
 .sim.t3 .sim-cash b{color:#1FA25B}
 .book span.pick{animation:pick .5s var(--ease)}
 @keyframes pick{50%{transform:scale(1.18)}}
-@media (max-width:760px){.stt{font-size:12px;padding:8px 10px 8px 8px}.stt.t3{font-size:13px}.stt i{width:20px;height:20px}.sim-cash{left:12px;bottom:12px;padding:7px 10px}.sim-cash b{font-size:17px}.sim-toasts{right:10px;bottom:62px}}
+@media (max-width:760px){.nt b{font-size:12.5px}.nt small{font-size:11px}.nt1{right:10px;top:48px;padding:8px 10px 8px 8px}.nt1 .ic{width:26px;height:26px}.nt2{left:10px;top:112px}.nt3{right:10px;bottom:12px;padding:10px 14px 10px 10px}.nt3 .tg{width:32px;height:32px;font-size:17px}.nt3 b{font-size:20px}.sim-cash{left:12px;bottom:12px;padding:7px 10px}.sim-cash b{font-size:17px}}
 /* ползунок на шкале */
 .steps{--p:0}
 .steps::after{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--p)*80%);background:var(--mint);box-shadow:0 0 12px rgba(95,212,200,.7)}
@@ -738,6 +749,24 @@ header.hide{transform:translateY(-100%)}
   .sim-cap b{display:block;color:var(--mint);font-size:18px;margin-bottom:4px}
   .tnav button{width:32px;height:32px;font-size:14px}
 }
+
+/* окна появляются живее */
+.sx{transform:translateY(22px) scale(.96)}
+.sim.l1 .s-nav{transition-delay:0s}.sim.l1 .s-hero{transition-delay:.12s}.sim.l1 .s-cards{transition-delay:.24s}
+.s-cards .cd{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.sim.l1 .s-cards .cd{opacity:1;transform:none}
+.sim.l1 .s-cards .cd:nth-child(2){transition-delay:.32s}.sim.l1 .s-cards .cd:nth-child(3){transition-delay:.44s}
+.himg::after{clip-path:inset(0 100% 0 0);opacity:1!important;transition:clip-path .9s var(--ease)}
+.sim.l2 .himg::after{clip-path:inset(0 0 0 0)}
+.sim.l2 .ht i{transition-delay:calc(var(--d,0)*80ms)}
+.ht .t1{--d:1}.ht .t2{--d:2}.ht .t3{--d:3}.ht .btn1{--d:4}
+.sim.l2 .cd .pic{animation:picIn .7s var(--ease) both}
+.sim.l2 .cd:nth-child(2) .pic{animation-delay:.1s}.sim.l2 .cd:nth-child(3) .pic{animation-delay:.2s}
+@keyframes picIn{from{transform:scale(.85);opacity:.3}}
+.book.sx{transform:translateY(20px) scale(.9)}
+.sim.l3 .book span{animation:chipIn .4s var(--ease) both}
+.sim.l3 .book span:nth-child(2){animation-delay:.08s}.sim.l3 .book span:nth-child(3){animation-delay:.16s}.sim.l3 .book span:nth-child(4){animation-delay:.24s}
+@keyframes chipIn{from{transform:translateY(8px);opacity:0}}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -756,8 +785,8 @@ header.hide{transform:translateY(-100%)}
     <a class="bas" href="#top" aria-label="AI BASTAU"><i></i><span>BAS</span></a>
     <nav class="menu" id="menu">
       <a href="#work" data-i="nav1">Работы</a>
-      <a href="#services" data-i="nav2">Услуги</a>
       <a href="#process" data-i="nav3">Как работаем</a>
+      <a href="#services" data-i="nav2">Услуги</a>
       <a href="#contact" data-i="nav4">Контакты</a>
       <button type="button" class="btn btn-a" data-open-form data-i="nav5">Обсудить проект</button>
     </nav>
@@ -837,22 +866,6 @@ header.hide{transform:translateY(-100%)}
   </div>
 </section>
 
-<section id="services" class="paper">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="lbl" data-i="s_l">Услуги</span>
-      <h2 class="tt" data-i="s_t">Что мы делаем</h2>
-      <p class="lead" data-i="s_lead">Берёмся за задачу целиком: от первого разговора до запуска и поддержки. Цену называем после разбора задачи.</p>
-    </div>
-    <div class="svc reveal">
-      <div><div class="viz" aria-hidden="true"><div class="vz-site"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-ph"><div class="vz-push"><b></b><span><i></i><i></i></span></div></div></div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
-      <div><div class="viz" aria-hidden="true"><div class="vz-chat"><i class="me"></i><i class="dots"><u></u><u></u><u></u></i><i class="bot"></i><i class="bot2"></i></div></div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
-    </div>
-  </div>
-</section>
-
 <div class="mq mq-r" aria-hidden="true"><div class="mq-track"><span class="mq-t" data-i="mq2">Дизайн · Разработка · Запуск · Поддержка ·</span></div></div>
 
 <section id="process">
@@ -872,7 +885,9 @@ header.hide{transform:translateY(-100%)}
         <div class="sx book"><span>10:00</span><span class="on">12:30</span><span>15:00</span><span>17:30</span></div>
         <div class="sim-cursor"></div>
         <div class="sim-cash" id="simCash"><small id="simCashL"></small><b id="simCashV">0 ₸</b></div>
-        <div class="sim-toasts"><div class="stt t1"><i></i><span id="simT1"></span></div><div class="stt t2"><i></i><span id="simT2"></span></div><div class="stt t3"><i>₸</i><span id="simT3"></span><em class="coins"><u></u><u></u><u></u><u></u><u></u></em></div></div>
+        <div class="nt nt1"><i class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></i><span><b id="simT1"></b><small id="simT1s"></small></span><em class="now">•</em></div>
+        <div class="nt nt2"><i class="cal"><small id="simMon"></small><b id="simDay"></b></i><span><b id="simT2"></b><small id="simT2s"></small></span><i class="ok">✓</i></div>
+        <div class="nt nt3"><i class="tg">₸</i><span><small id="simT3s"></small><b id="simT3"></b></span><em class="coins"><u></u><u></u><u></u><u></u><u></u></em></div>
       </div>
     </div>
     <div class="steps reveal" id="simSteps">
@@ -884,6 +899,22 @@ header.hide{transform:translateY(-100%)}
       <div class="step" data-k="4"><span class="lbl" data-i="p5l">Шаг 5</span><h3 data-i="p5">Запуск</h3><p data-i="p5p">Запускаем, учим ваших людей и остаёмся на связи.</p></div>
     </div>
     <div class="sim-cap" id="simCap"></div>
+  </div>
+</section>
+
+<section id="services" class="paper">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl" data-i="s_l">Услуги</span>
+      <h2 class="tt" data-i="s_t">Что мы делаем</h2>
+      <p class="lead" data-i="s_lead">Берёмся за задачу целиком: от первого разговора до запуска и поддержки. Цену называем после разбора задачи.</p>
+    </div>
+    <div class="svc reveal">
+      <div><div class="viz" aria-hidden="true"><div class="vz-site"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div><span class="n">01</span><h3 data-i="sv1">Сайты</h3><p data-i="sv1p">Сайты компаний и лендинги в вашем стиле: с прайсом, онлайн-записью, заявкой и личным кабинетом клиента.</p><ul><li data-i="sv1a">Свой дизайн</li><li data-i="sv1b">RU · KZ · EN</li><li data-i="sv1c">Онлайн-запись</li><li data-i="sv1d">SEO</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-bars"><i style="--h:38%;--k:0"></i><i style="--h:55%;--k:1"></i><i style="--h:46%;--k:2"></i><i style="--h:70%;--k:3"></i><i style="--h:62%;--k:4"></i><i style="--h:84%;--k:5"></i><i style="--h:100%;--k:6"></i></div></div><span class="n">02</span><h3 data-i="sv2">Учёт и CRM</h3><p data-i="sv2p">Системы учёта под ваш бизнес: продажи, склад, кассы, ремонты, клиенты и панель владельца. Для салонов — онлайн-запись, предоплата и напоминания.</p><ul><li data-i="sv2a">Склад и кассы</li><li data-i="sv2b">Роли сотрудников</li><li data-i="sv2c">Панель владельца</li><li data-i="sv2d">Kaspi</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-ph"><div class="vz-push"><b></b><span><i></i><i></i></span></div></div></div><span class="n">03</span><h3 data-i="sv3">Мобильные приложения</h3><p data-i="sv3p">Приложения для ваших клиентов и сотрудников на iOS и Android: каталог, запись, бонусы, уведомления.</p><ul><li data-i="sv3a">iOS и Android</li><li data-i="sv3b">Бонусная карта</li><li data-i="sv3c">Push-уведомления</li></ul></div>
+      <div><div class="viz" aria-hidden="true"><div class="vz-chat"><i class="me"></i><i class="dots"><u></u><u></u><u></u></i><i class="bot"></i><i class="bot2"></i></div></div><span class="n">04</span><h3 data-i="sv4">Боты и ИИ</h3><p data-i="sv4p">Чат-боты для WhatsApp, Telegram и Instagram, которые отвечают клиентам, записывают и передают заявки в учёт.</p><ul><li data-i="sv4a">WhatsApp</li><li data-i="sv4b">Telegram</li><li data-i="sv4c">Интеграции</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -1063,9 +1094,9 @@ header.hide{transform:translateY(-100%)}
   let simTm=[],simOn=false;
   const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸';
   const simPlay=()=>{simOn=true;
-    simTm.push(setTimeout(()=>sim.classList.add('t1'),400));
-    simTm.push(setTimeout(()=>{sim.classList.add('t2');const b=sim.querySelector('.book .on');b&&b.classList.add('pick')},1500));
-    simTm.push(setTimeout(()=>{sim.classList.add('t3');const t0=performance.now();const cnt=t=>{const q=Math.min(1,(t-t0)/1200);simCashV.textContent=fmt(Math.round(15000*(1-Math.pow(1-q,3))/100)*100);if(q<1&&simOn)requestAnimationFrame(cnt)};requestAnimationFrame(cnt)},2700));};
+    simTm.push(setTimeout(()=>sim.classList.add('t1'),500));
+    simTm.push(setTimeout(()=>{sim.classList.add('t2');const b=sim.querySelector('.book .on');b&&b.classList.add('pick')},2100));
+    simTm.push(setTimeout(()=>{sim.classList.add('t3');const t0=performance.now();const cnt=t=>{const q=Math.min(1,(t-t0)/1800);simCashV.textContent=fmt(Math.round(15000*(1-Math.pow(1-q,3))/100)*100);if(q<1&&simOn)requestAnimationFrame(cnt)};requestAnimationFrame(cnt)},3900));};
   const simReset=()=>{simOn=false;simTm.forEach(clearTimeout);simTm=[];sim.classList.remove('t1','t2','t3');simCashV.textContent=fmt(0);const b=sim.querySelector('.book .pick');b&&b.classList.remove('pick')};
   let simTouched=false;
   const simSet=v=>{v=Math.max(0,Math.min(4,+v));simR.value=v;const k=Math.round(v);
@@ -1073,13 +1104,13 @@ header.hide{transform:translateY(-100%)}
     simSteps.style.setProperty('--p',v/4);
     simSteps.querySelectorAll('.step').forEach(st=>{const on=+st.dataset.k===k;st.classList.toggle('on',on);if(on){const c=document.getElementById('simCap');if(c&&c.dataset.k!=k){c.dataset.k=k;c.innerHTML='<b>'+st.querySelector('h3').innerHTML+'</b>'+st.querySelector('p').innerHTML}}});
     simUrl.textContent=v>=3.5?U('sim_url'):'';simLive.textContent=U('sim_live');
-    ['1','2','3'].forEach(n=>document.getElementById('simT'+n).textContent=U('sim_t'+n));document.getElementById('simCashL').textContent=U('sim_cash');
+    ['1','2','3'].forEach(n=>{document.getElementById('simT'+n).textContent=U('sim_t'+n);document.getElementById('simT'+n+'s').textContent=U('sim_t'+n+'s')});{const d=new Date(Date.now()+864e5);document.getElementById('simDay').textContent=d.getDate();let mo='';try{mo=new Intl.DateTimeFormat(window.__lang||'ru',{month:'short'}).format(d).replace('.','')}catch(e){};document.getElementById('simMon').textContent=mo.toUpperCase()}document.getElementById('simCashL').textContent=U('sim_cash');
     if(v>=3.5&&!simOn)simPlay();else if(v<3.5&&simOn)simReset();};
   simR.addEventListener('input',()=>{simTouched=true;simSet(simR.value)});
   simSteps.addEventListener('click',e=>{const st=e.target.closest('.step');if(!st)return;simTouched=true;const from=+simR.value,to=+st.dataset.k,t0=performance.now();const go=t=>{const q=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-q,3);simSet(from+(to-from)*e2);if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
   simSet(0);
   if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    const so2=new IntersectionObserver(es=>{if(!es[0].isIntersecting||simTouched)return;so2.disconnect();const t0=performance.now();const run=t=>{if(simTouched)return;const q=Math.min(1,(t-t0)/6500);simSet(q*4);if(q<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),500)},{threshold:.5});so2.observe(sim);
+    const so2=new IntersectionObserver(es=>{if(!es[0].isIntersecting||simTouched)return;so2.disconnect();const t0=performance.now();const run=t=>{if(simTouched)return;const q=Math.min(1,(t-t0)/7500);simSet(4*(1-Math.pow(1-q,2.4)));if(q<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),500)},{threshold:.5});so2.observe(sim);
   }else simSet(4);
 
   /* конструктор проекта */
