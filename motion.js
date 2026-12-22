@@ -40,7 +40,7 @@
   var lenis = null;
   if (desk && fine && window.Lenis) {
     try {
-      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, prevent: function (n) { return !!(n && n.closest && n.closest('.pm, #screen')); } });
       window.__lenis = lenis;
       lenis.on('scroll', ST.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });

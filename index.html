@@ -870,6 +870,29 @@ html.pm-lock .cur{display:none}
   .pm .screen{height:calc(100vh - 230px)!important;min-height:380px}
   .pm #ctabs{margin-right:48px}
 }
+
+/* окно проекта: обычная мышь, одна прокрутка, демо крупно */
+html.pm-lock,html.pm-lock *{cursor:auto!important}
+html.pm-lock .pm button,html.pm-lock .pm a,html.pm-lock .pm [role=tab],html.pm-lock .pm label{cursor:pointer!important}
+.pm-box{display:flex;flex-direction:column;overflow:hidden;height:94vh}
+.pm .case{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.pm .case-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.pm .case-info h3{font-size:26px!important;margin:0}
+.pm .case-info p{display:none}
+.pm .case-info ul{margin:0}
+.pm .case-info li{font-size:12px;padding:4px 9px}
+.pm .case-info .btn{min-height:34px;padding:6px 14px;font-size:13px;margin-left:auto}
+.pm .viewer{flex:1;min-height:0;display:flex;flex-direction:column}
+.pm .stage{flex:1;min-height:0;display:flex}
+.pm .screen{flex:1;height:auto!important;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pm .stage.phone .screen{flex:none;height:100%!important;max-height:720px}
+.pm .vhint{display:none}
+@media (max-width:900px){
+  .pm-box{height:100%}
+  .pm .case-info ul,.pm .case-info .btn{display:none}
+  .pm .case-info h3{font-size:20px!important}
+  .pm .screen{min-height:0!important}
+}
 </style>
 <script>(function(){var h=document.documentElement;try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.className+=' js-motion loading'}catch(e){}setTimeout(function(){if(!window.__introDone){h.className=h.className.replace(/\b(js-motion|loading)\b/g,'');var p=document.getElementById('pre');if(p)p.style.display='none'}},6000)})();</script>
 </head>
@@ -1071,7 +1094,7 @@ html.pm-lock .cur{display:none}
 </section>
 
 </main>
-<div class="pm" id="pm" hidden aria-hidden="true">
+<div class="pm" id="pm" hidden aria-hidden="true" data-lenis-prevent>
   <div class="pm-bg" data-pm-close></div>
   <div class="pm-box" role="dialog" aria-modal="true">
     <button type="button" class="pm-x" data-pm-close aria-label="Закрыть">×</button>
@@ -1180,7 +1203,8 @@ html.pm-lock .cur{display:none}
     vu.textContent=c.url;vl.textContent=c.href?U('open')+' →':'';vl.hidden=!c.href;vl.href=c.href||'#';
   };
   let caseReady=false;
-  const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();if(CASES[ci])CASES[ci].init(scr);if(caseReady)document.dispatchEvent(new Event('aib:case'));caseReady=true};
+  scr.addEventListener('click',e=>{if(e.target.closest('[data-tab],[data-s],[data-a="time"],[data-a="back"]'))setTimeout(()=>{scr.scrollTop=0},0)});
+  const openCase=i=>{ci=(i+CASES.length)%CASES.length;renderInfo();scr.scrollTop=0;if(CASES[ci])CASES[ci].init(scr);if(caseReady)document.dispatchEvent(new Event('aib:case'));caseReady=true};
   /* проекты: список названий, по клику окно с живым демо */
   const VID=['deva','servicepro','gemini'],plist=document.getElementById('plist'),pm=document.getElementById('pm');
   const showText=()=>{plist.innerHTML=CASES.map((c,i)=>`<button type="button" class="prow" data-open="${i}"><span class="pn">${pad(i+1)}</span><span class="pt"><b>${esc(c.name)}</b><small>${U('cs_'+KEY[i]+'_l')}</small></span><span class="pi"><img src="media/${VID[i]}.webp" alt="" loading="lazy"></span><span class="pgo">${U('sc_try')} →</span></button>`).join('')};
