@@ -1,0 +1,29 @@
+# Проверка сайта до публикации: страницы совпадают с исходниками, домен, CRM и ссылки целы, ключей в коде нет.
+name: Сайт
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Сайт цел
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Страницы совпадают с исходниками
+        run: |
+          node site-src/build.mjs
+          git add -A
+          git diff --cached --exit-code --stat
+      - name: Домен, CRM, ссылки, ключи
+        run: node site-src/check.mjs
