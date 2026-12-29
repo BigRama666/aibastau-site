@@ -1,7 +1,7 @@
 // AI BASTAU: поведение страниц. Сами страницы готовы в HTML, без этого файла их можно читать.
-import {TEL, TEL_T, FIRM} from './data.js?v=f452d8a2';
-import {bylo} from './bylo.js?v=f452d8a2';
-import {agr} from './agr.js?v=f452d8a2';
+import {TEL, TEL_T, FIRM} from './data.js?v=4dbb2201';
+import {bylo} from './bylo.js?v=4dbb2201';
+import {agr} from './agr.js?v=4dbb2201';
 const $ = i => document.getElementById(i), map = (a, f) => a.map(f).join(''), wa = t => `https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
 const drop = v => { $('ub').parentElement.classList.toggle('on', v); $('ub').setAttribute('aria-expanded', v); }, close = () => { drop(false); $('mn').classList.remove('on'); $('bg').setAttribute('aria-expanded', 'false'); $('bg').textContent = 'Меню'; };
 /* живые макеты в ленте: грузятся заранее при подходе */
