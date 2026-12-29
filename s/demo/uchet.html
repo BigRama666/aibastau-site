@@ -32,4 +32,4 @@ onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) ret
   if (d.o) { const o = S.ord[d.o]; o[4] == 2 ? S.pay = 'o' + d.o : (o[4]++, say(`${o[0]}: ${ST[o[4]].toLowerCase()}`)); } if (d.g) S.pay = 'g' + d.g; if (d.add) { S.goods[d.add][3] += 10; say(`${S.goods[d.add][0]}: остаток ${S.goods[d.add][3]} шт.`); }
   if (d.pay) { if (d.k == 'g') { const g = S.goods[d.i]; g[3]--; S.ops.push([g[0], g[1], g[2], d.pay]); say(`Продано: ${g[0]}, ${money(g[1])}. Касса и склад обновлены`); } else { const o = S.ord[d.i]; o[4] = 3; o[5] = d.pay; say(`Выдан: ${o[0]}, ${money(o[2])}. Касса обновлена`); } S.pay = null; } draw(); };
 draw();
-</script></body></html>
+</script><script type="module" src="avto.js"></script></body></html>

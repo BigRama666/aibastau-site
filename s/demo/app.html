@@ -19,4 +19,4 @@ const V = {book: () => `<h1>Здравствуйте, Алина</h1>${U.map((x,
 const draw = () => { $('m').innerHTML = V[S.v](); $('n').innerHTML = Object.entries(N).map(([k, n]) => `<button data-v="${k}" class="${k == S.v ? 'on' : ''}">${n}${k == 'vis' && S.vis.length ? `: ${S.vis.length}` : ''}</button>`).join(''); };
 onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.v) { S.v = d.v; $('m').scrollTop = 0; } if (d.u) S.u = +d.u; if (d.d) S.d = +d.d; if (d.t) S.t = +d.t; if (d.x) S.vis.splice(+d.x, 1); if (b.id == 'ok') { S.vis.push([U[S.u][0], `${short(D[S.d])}, ${H[S.t]}`]); S.v = 'vis'; $('m').scrollTop = 0; } draw(); };
 draw();
-</script></body></html>
+</script><script type="module" src="avto.js"></script></body></html>

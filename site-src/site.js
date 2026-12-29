@@ -6,7 +6,9 @@ const $ = i => document.getElementById(i), map = (a, f) => a.map(f).join(''), wa
 const drop = v => { $('ub').parentElement.classList.toggle('on', v); $('ub').setAttribute('aria-expanded', v); }, close = () => { drop(false); $('mn').classList.remove('on'); $('bg').setAttribute('aria-expanded', 'false'); $('bg').textContent = 'Меню'; };
 /* живые макеты в ленте: грузятся заранее при подходе */
 function feed() { const L = [...document.querySelectorAll('.lv iframe')]; if (!L.length) return null; let w = innerWidth;
-  const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.onload = () => e.target.parentElement.classList.add('ok1'); e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), {rootMargin: '1400px 0px'}); L.forEach(f => io.observe(f));
+  // на компьютере следующий макет грузится сразу за предыдущим, на телефоне при подходе
+  const next = () => innerWidth > 900 && document.readyState == 'complete' && start(L.find(f => !f.src)), start = f => { if (!f || f.src) return; f.onload = () => { f.parentElement.classList.add('ok1'); f.onload = null; next(); }; f.src = f.dataset.src; io.unobserve(f); };
+  const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { start(e.target); } }), {rootMargin: '1400px 0px'}); L.forEach(f => io.observe(f)); addEventListener('load', next);
   const grow = e => { const f = e.data?.maket && L.find(f => f.contentWindow == e.source), h = Math.min(+e.data?.h || 0, 4000); if (f && (innerWidth < 900 || !f.parentElement.classList.contains('fix')) && h > f.offsetHeight) f.style.height = h + 'px'; };
   const size = () => { if (innerWidth != w) { w = innerWidth; L.forEach(f => { f.style.height = ''; }); } };
   addEventListener('message', grow); addEventListener('resize', size); return () => { io.disconnect(); removeEventListener('message', grow); removeEventListener('resize', size); }; }

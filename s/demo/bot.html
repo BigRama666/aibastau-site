@@ -14,7 +14,7 @@ form{display:flex;gap:8px;padding:12px 22px 18px}input{flex:1;height:50px;border
 <script type="module">
 import {$, money, days, short, esc} from './d.js';
 const U = {'Голени': 12000, 'Подмышки': 5000, 'Руки полностью': 14000}, D = days(2), S = {u: '', d: null, rec: [['11:00', 'Мария', 'Подмышки, записал ассистент'], ['14:00', 'Айгерим', 'Голени, записал администратор']], n: 0};
-const add = (t, me) => { const b = document.createElement('div'); b.className = 'b up' + (me ? ' me' : ''); b.textContent = t; $('l').append(b); $('l').scrollTop = 1e6; }, quick = a => { $('q').innerHTML = a.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join(''); };
+const add = (t, me) => { const b = document.createElement('div'); b.className = 'b up' + (me ? ' me' : ''); b.textContent = t; $('l').append(b); $('l').scrollTop = 1e6; }, quick = a => { $('q').innerHTML = a.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join(''); $('l').scrollTop = 1e6; };
 const board = () => { $('a').innerHTML = S.rec.map(r => `<div class="r ${r[3] ? 'new up' : ''}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span></div>`).join(''); };
 const START = ['Сколько стоит?', 'Хочу записаться', 'Позовите человека'];
 function answer(t) { const s = t.toLowerCase(), u = Object.keys(U).find(x => s.includes(x.toLowerCase().slice(0, 5))), d = D.findIndex(x => short(x).toLowerCase() == s), h = s.match(/\b(12:30|16:30|18:00)\b/)?.[1];
@@ -29,4 +29,4 @@ function answer(t) { const s = t.toLowerCase(), u = Object.keys(U).find(x => s.i
 function send(t) { t = t.trim(); if (!t) return; add(t, 1); quick([]); const n = ++S.n; setTimeout(() => { const [a, q] = answer(t); add(a); if (n == S.n) quick(q); }, 550); }
 $('q').onclick = e => { const b = e.target.closest('button'); if (b) send(b.dataset.q); }; $('f').onsubmit = e => { e.preventDefault(); send($('i').value); $('i').value = ''; };
 add('Здравствуйте! Я ИИ-ассистент студии «Сәуле». Подскажу цену и запишу на удобное время.'); quick(START); board();
-</script></body></html>
+</script><script type="module" src="avto.js"></script></body></html>
