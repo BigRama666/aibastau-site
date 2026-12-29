@@ -105,3 +105,4 @@ section.cta{background:linear-gradient(100deg in oklab,#1f5f60,#2a7a74);padding-
 
 
 .en .in>a:first-of-type{margin-left:auto}@media(max-width:760px){.en .in>a:first-of-type{margin-left:0}}
+.pt p+p:not(.mu){margin-top:12px}
