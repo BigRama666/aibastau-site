@@ -18,7 +18,7 @@ svg.f{display:block;width:100%;max-height:min(74vh,620px)}.f [data-z]{cursor:poi
 @media(max-width:1000px){main{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}.say{grid-column:1/-1}.lead{margin-bottom:16px}}
 @media(max-width:620px){header{gap:12px;flex-wrap:wrap}nav{gap:16px}main,.cab{grid-template-columns:minmax(0,1fr)}svg.f{max-height:320px}.cab{gap:24px}h1{font-size:44px}}
 #lz{position:absolute;left:0;top:0;width:280px;height:280px;pointer-events:none;z-index:2;transition:transform .8s cubic-bezier(.77,0,.175,1),opacity .3s}.cv{position:absolute;inset:0;width:100%;height:100%}#lz::after{content:"";position:absolute;left:34px;top:122px;width:36px;height:36px;border-radius:50%;background:radial-gradient(#fff6d8,#e6cd9800 70%);opacity:0}#lz.zap::after{animation:zap .7s .75s}@keyframes zap{30%{opacity:1;transform:scale(1.7)}}@media(max-width:620px){#lz{transform-origin:0 0}}
-</style><link rel="stylesheet" href="live.css"><script src="live.js"></script></head><body>
+.v span:last-child{flex:none}</style><link rel="stylesheet" href="live.css"><script src="live.js"></script></head><body>
 <header><span class="logo">Сәуле</span><nav id="nav"><button data-v="book">Цены и запись</button><button data-v="cab">Мой кабинет</button></nav></header>
 <main id="m"></main><div id="lz" aria-hidden="true"></div><p class="note">Макет AI BASTAU. Студия, цены и бонусы вымышлены.</p>
 <script type="module">
@@ -51,4 +51,4 @@ const L = $('lz'); let z0;
 function fly() { const e = document.querySelector('.f .on'), on = e && S.v == 'book'; L.style.opacity = on ? 1 : 0; if (!on) return; const b = e.getBoundingClientRect(), all = [...document.querySelectorAll('.f .on')].map(x => x.getBoundingClientRect()), r = all.reduce((a, x) => x.right > a.right ? x : a, b), k = innerWidth < 621 ? .72 : 1; const x = r.right + scrollX - 58 * k - (S.z == 'leg' || S.z == 'hand' ? r.width * .28 : 0), y = r.top + scrollY + Math.min(r.height * .4, 120) - 140 * k; L.style.transform = `translate(${Math.min(x, innerWidth - 285 * k)}px,${y}px) scale(${k})`; if (z0 != S.z) { z0 = S.z; L.classList.remove('zap'); void L.offsetWidth; L.classList.add('zap'); lz && (lz.t = 0, stir()); } }
 opt.light = true; let lz = null;
 if (ok()) { const F = await import('../3d/sfery.js'); lz = stage(L, {view: {p: [0, 6, 74], a: [0, 0, 0], lens: 62, ref: 1, sway: .5}, make(s) { s.g = new T.Group(); const m = model(F, 'laser'); m.rotation.set(rad(-14), 0, rad(-72)); s.g.add(m); s.g.scale.setScalar(.95); s.scene.add(s.g); }, tick(s) { const k = Math.sin(io(s.t / 1.1) * Math.PI); s.g.position.set(-11 + k * 3, .6, k * 4); s.g.rotation.y = k * .5; return s.t < 1.2; }}); fly(); new MutationObserver(fly).observe($('m'), {childList: true}); addEventListener('resize', fly); new ResizeObserver(fly).observe(document.body); document.fonts.ready.then(fly); }
-</script></body></html>
+</script><script type="module" src="avto.js"></script></body></html>
