@@ -1,6 +1,6 @@
 // Жёсткий вариант главной: боль, решение, доказательство, возражения, заявка. Факты только из data.js, без цен, сроков и гарантий.
-import {MOCK, SERV, WORK, STEP, TEL, TEL_T, URL_} from './data.js?v=4dbb2201';
-import {byloHtml} from './bylo.js?v=4dbb2201';
+import {MOCK, SERV, WORK, STEP, TEL, TEL_T, URL_} from './data.js?v=70a99c71';
+import {byloHtml} from './bylo.js?v=70a99c71';
 const map = (a, f) => a.map(f).join(''), out = 'target="_blank" rel="noopener"', wa = t => `https://wa.me/${TEL}?text=${encodeURIComponent(t)}`, $ = i => document.getElementById(i);
 const pic = (n, alt = '') => `<img src="img/${n}.webp" alt="${alt}" loading="lazy">`;
 // проблема, что делаем, услуга
