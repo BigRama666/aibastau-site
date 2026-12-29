@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>ИИ-ассистент, который записывает</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="d.css">
+<style>
+body{font-family:Rubik,sans-serif;background:#dfe8d8;color:#1d2a20;height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.ch{display:flex;flex-direction:column;background:#fff;min-height:0}.h{background:#24523a;color:#fff;padding:16px 22px;font-weight:500}.h small{display:block;font-weight:400;opacity:.85}
+#l{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:10px;background:#f1f4ee}.b{max-width:78%;padding:11px 15px;border-radius:4px 16px 16px;background:#fff;white-space:pre-line}.b.me{align-self:flex-end;background:#c9ecb4;border-radius:16px 4px 16px 16px}#q{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 0}#q button{min-height:44px;padding:0 15px;border:1px solid #24523a;border-radius:99px;color:#24523a;font-weight:500}
+form{display:flex;gap:8px;padding:12px 22px 18px}input{flex:1;height:50px;border:1px solid #b6c2b4;border-radius:99px;padding:0 18px;font-size:16px}form button{padding:0 20px;background:#24523a;color:#fff;border-radius:99px;font-weight:500}
+.ad{padding:clamp(20px,4vw,48px);overflow:auto}h1{font-size:clamp(26px,3vw,42px);line-height:1.08;font-weight:500;letter-spacing:-.03em;margin-bottom:22px;text-wrap:balance}.r{display:flex;gap:16px;padding:16px 0;border-top:1px solid #a9b9a5}.r b{min-width:62px}.r small{display:block;color:#4d5e50}.r.new{background:#fff;margin:0 -14px;padding:16px 14px;border-radius:10px}.note{margin-top:24px;font-size:14px;color:#4d5e50}
+@media(max-width:700px){body{height:auto;grid-template-columns:minmax(0,1fr)}.ch{height:78vh}}
+</style><link rel="stylesheet" href="live.css"><script src="live.js"></script><style>.live body{height:auto}@media(max-width:700px){.live .ch{height:600px}}</style></head><body><section class="ch"><div class="h">Сәуле<small>ИИ-ассистент, при сложном вопросе зовёт администратора</small></div><div id="l" aria-live="polite"></div><div id="q"></div><form id="f"><input id="i" autocomplete="off" placeholder="Напишите сообщение" aria-label="Сообщение"><button>Отправить</button></form></section>
+<section class="ad"><h1>Так запись сразу видит администратор</h1><div id="a"></div><p class="note">Макет AI BASTAU. Студия вымышлена, ассистент в макете отвечает по готовому сценарию.</p></section>
+<script type="module">
+import {$, money, days, short, esc} from './d.js';
+const U = {'Голени': 12000, 'Подмышки': 5000, 'Руки полностью': 14000}, D = days(2), S = {u: '', d: null, rec: [['11:00', 'Мария', 'Подмышки, записал ассистент'], ['14:00', 'Айгерим', 'Голени, записал администратор']], n: 0};
+const add = (t, me) => { const b = document.createElement('div'); b.className = 'b up' + (me ? ' me' : ''); b.textContent = t; $('l').append(b); $('l').scrollTop = 1e6; }, quick = a => { $('q').innerHTML = a.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join(''); };
+const board = () => { $('a').innerHTML = S.rec.map(r => `<div class="r ${r[3] ? 'new up' : ''}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span></div>`).join(''); };
+const START = ['Сколько стоит?', 'Хочу записаться', 'Позовите человека'];
+function answer(t) { const s = t.toLowerCase(), u = Object.keys(U).find(x => s.includes(x.toLowerCase().slice(0, 5))), d = D.findIndex(x => short(x).toLowerCase() == s), h = s.match(/\b(12:30|16:30|18:00)\b/)?.[1];
+  if (h && S.u && S.d != null) { S.rec.push([h, 'Вы', `${S.u}, ${short(D[S.d])}, записал ассистент`, 1]); board(); const m = `Записал вас: ${S.u}, ${short(D[S.d])}, ${h}. Накануне пришлю напоминание.`; S.u = ''; S.d = null; return [m, START]; }
+  if (d >= 0 && S.u) { S.d = d; return ['Свободно такое время:', ['12:30', '16:30', '18:00']]; }
+  if (u) { S.u = u; return [`${u}: ${money(U[u])}. На какой день записать?`, D.map(short)]; }
+  if (/сто|цен|прайс/.test(s)) return [Object.entries(U).map(([n, c]) => `${n}: ${money(c)}`).join('\n') + '\nЧто вас интересует?', Object.keys(U)];
+  if (/запис|врем|можно/.test(s)) return ['На какую услугу?', Object.keys(U)];
+  if (/человек|админ|оператор/.test(s)) return ['Передал переписку администратору, он ответит вам здесь.', START];
+  if (/здрав|привет|салем|сәлем|добр/.test(s)) return ['Здравствуйте! Подскажу цену и запишу на удобное время.', START];
+  return ['На это лучше ответит администратор, я позвал его. Могу пока подсказать цену или записать.', START]; }
+function send(t) { t = t.trim(); if (!t) return; add(t, 1); quick([]); const n = ++S.n; setTimeout(() => { const [a, q] = answer(t); add(a); if (n == S.n) quick(q); }, 550); }
+$('q').onclick = e => { const b = e.target.closest('button'); if (b) send(b.dataset.q); }; $('f').onsubmit = e => { e.preventDefault(); send($('i').value); $('i').value = ''; };
+add('Здравствуйте! Я ИИ-ассистент студии «Сәуле». Подскажу цену и запишу на удобное время.'); quick(START); board();
+</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Сәуле, веб-приложение клиента</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="d.css">
+<style>
+body{background:#0f3730;color:#17352f;min-height:100vh;display:grid;place-items:center;padding:20px}.ph{width:min(100%,390px);height:min(780px,calc(100vh - 40px));background:#f7f2e7;border-radius:44px;border:10px solid #08211d;display:flex;flex-direction:column;overflow:hidden;position:relative}
+main{flex:1;overflow:auto;padding:26px 20px}h1{font:600 38px/1 Cormorant,serif;margin-bottom:18px}h2{font-size:17px;font-weight:600;margin:20px 0 10px}.tab{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d9d0bb;background:#fff}.tab button{min-height:62px;font-weight:500;color:#64756d}.tab .on{color:#0f3730;box-shadow:inset 0 3px #0f3730}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:66px;padding:0 16px;background:#fff;border-radius:14px;margin-bottom:8px;text-align:left}.r small{display:block;color:#64756d}.r.on{box-shadow:0 0 0 2px #0f3730}.t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.t button{min-height:52px;background:#fff;border-radius:12px;font-weight:500;line-height:1.15}.t .on{background:#0f3730;color:#fff}
+.go{width:100%;min-height:56px;border-radius:14px;background:#0f3730;color:#fff;font-weight:600;margin-top:18px}.card{background:#0f3730;color:#f2ead9;border-radius:20px;padding:22px;height:210px;display:flex;flex-direction:column;justify-content:space-between}.card b{font:600 64px/1 Cormorant,serif;color:#e6cd98}.x{text-decoration:underline;min-height:44px}
+@media(max-width:480px){body{padding:0;display:block}.ph{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}}
+</style><link rel="stylesheet" href="live.css"><script src="live.js"></script><style>.live body{min-height:0}</style></head><body><div class="ph"><main id="m"></main><nav class="tab" id="n"></nav></div>
+<script type="module">
+import {$, money, days, fmt, short} from './d.js';
+const U = [['Голени', 30, 12000], ['Подмышки', 15, 5000], ['Лицо полностью', 30, 10000], ['Руки полностью', 45, 14000]], D = days(4), H = ['11:00', '12:30', '16:30', '18:00'], N = {book: 'Запись', vis: 'Визиты', bon: 'Бонусы'}, S = {v: 'book', u: 0, d: 1, t: 1, vis: []};
+const V = {book: () => `<h1>Здравствуйте, Алина</h1>${U.map((x, i) => `<button class="r num ${i == S.u ? 'on' : ''}" data-u="${i}"><span>${x[0]}<small>${x[1]} мин</small></span><b>${money(x[2])}</b></button>`).join('')}<h2>День</h2><div class="t">${D.map((d, i) => `<button data-d="${i}" class="${i == S.d ? 'on' : ''}">${fmt(d, {weekday: 'short'})}<br>${d.getDate()}</button>`).join('')}</div><h2>Время</h2><div class="t">${H.map((h, i) => `<button data-t="${i}" class="${i == S.t ? 'on' : ''}">${h}</button>`).join('')}</div><button class="go" id="ok">Записаться, ${short(D[S.d])} в ${H[S.t]}</button>`,
+  vis: () => `<h1>Мои визиты</h1>${S.vis.length ? S.vis.map((v, i) => `<div class="r"><span>${v[0]}<small>${v[1]}</small></span><button class="x" data-x="${i}">Отменить</button></div>`).join('') : '<p>Предстоящих визитов нет.</p><button class="go" data-v="book">Записаться</button>'}<h2>Прошедшие</h2><div class="r num"><span>Подмышки<small>начислено 150 бонусов</small></span><b>${money(5000)}</b></div>`,
+  bon: () => `<h1>Бонусы</h1><div class="card num"><span>Сәуле, кешбэк 3%</span><b>1 240</b><span>1 бонус = 1 ₸</span></div><h2>Как потратить</h2><p>Оплатите бонусами часть следующего визита.</p><button class="go" data-v="book">Выбрать услугу</button><p style="margin-top:22px;font-size:14px;color:#64756d">Макет AI BASTAU. Студия и данные вымышлены.</p>`};
+const draw = () => { $('m').innerHTML = V[S.v](); $('n').innerHTML = Object.entries(N).map(([k, n]) => `<button data-v="${k}" class="${k == S.v ? 'on' : ''}">${n}${k == 'vis' && S.vis.length ? `: ${S.vis.length}` : ''}</button>`).join(''); };
+onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.v) { S.v = d.v; $('m').scrollTop = 0; } if (d.u) S.u = +d.u; if (d.d) S.d = +d.d; if (d.t) S.t = +d.t; if (d.x) S.vis.splice(+d.x, 1); if (b.id == 'ok') { S.vis.push([U[S.u][0], `${short(D[S.d])}, ${H[S.t]}`]); S.v = 'vis'; $('m').scrollTop = 0; } draw(); };
+draw();
+</script></body></html>
