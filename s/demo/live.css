@@ -1,0 +1,8 @@
+/* макет в общей ленте: внутренних прокруток нет */
+.live{overflow:hidden}
+.live .track{height:100vh}.live .pin{position:relative;height:100vh;min-height:0}
+.live .ph{height:auto;min-height:740px}.live .ph main{overflow:visible}
+.live .ch{height:640px}.live #l{overflow:hidden}.live .ad{overflow:visible}
+.live #toast{top:calc(var(--y,40px) + 34px);bottom:auto}
+@media(max-width:820px){.live .track,.live .pin{height:auto}}
+@media(min-width:821px){.live #st{top:148px;height:calc(100% - 190px)}}

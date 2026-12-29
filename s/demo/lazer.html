@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Сәуле, лазерная эпиляция</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="d.css">
+<style>
+body{background:#0f3730;color:#f2ead9}
+header{display:flex;align-items:center;gap:26px;padding:18px clamp(16px,4vw,56px)}
+.logo{font:600 34px/1 Cormorant,serif}nav{display:flex;gap:22px;margin-left:auto}nav button{min-height:44px;border-bottom:1px solid transparent}nav [aria-current]{border-color:#e6cd98}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:14px clamp(16px,4vw,56px) 40px;align-items:start;max-width:1500px;margin:auto}
+h1{font:500 clamp(40px,5vw,76px)/.98 Cormorant,serif;letter-spacing:-.02em;text-wrap:balance}h2{font:500 34px/1.05 Cormorant,serif}.lead{margin:18px 0 26px;font-size:18px;max-width:27em;color:#d5dccf}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button,.t button{min-height:44px;padding:0 16px;border:1px solid #3c645a;border-radius:99px}.tabs .on,.t .on{background:#e6cd98;color:#0f3730;border-color:#e6cd98}
+svg.f{display:block;width:100%;max-height:min(74vh,620px)}.f [data-z]{cursor:pointer;fill:#235a4f;transition:fill .25s}.f .on{fill:#e6cd98}.f .has{fill:#a9b88b}.f .b{fill:#1a483f}
+.box{background:#f5efe2;color:#17352f;padding:24px;border-radius:4px}.row{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;border-top:1px solid #d9d0bb}.row small{display:block;color:#5c6e66}.row i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;margin-left:10px;border:1px solid #17352f;border-radius:50%}.row.on i{background:#0f3730;color:#fff}
+.sum{display:flex;justify-content:space-between;border-top:2px solid #17352f;margin-top:6px;padding:14px 0;font-weight:600;font-size:18px}.go{width:100%;min-height:54px;background:#0f3730;color:#fff;font-weight:600;border-radius:4px}.t{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.t button{border-color:#b9b199}.back{text-decoration:underline;min-height:40px}
+.card{background:#e6cd98;color:#0f3730;border-radius:16px;padding:22px;aspect-ratio:1.62;max-width:420px;display:flex;flex-direction:column;justify-content:space-between}.card b{font:600 58px/1 Cormorant,serif}.card div{display:flex;justify-content:space-between}
+.cab{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px}.v{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #3c645a;padding:16px 0}.note{color:#a9beb1;font-size:14px;padding:0 clamp(16px,4vw,56px) 24px;max-width:1500px;margin:auto}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}.say{grid-column:1/-1}.lead{margin-bottom:16px}}
+@media(max-width:620px){header{gap:12px;flex-wrap:wrap}nav{gap:16px}main,.cab{grid-template-columns:minmax(0,1fr)}svg.f{max-height:320px}.cab{gap:24px}h1{font-size:44px}}
+#lz{position:absolute;left:0;top:0;width:280px;height:280px;pointer-events:none;z-index:2;transition:transform .8s cubic-bezier(.77,0,.175,1),opacity .3s}.cv{position:absolute;inset:0;width:100%;height:100%}#lz::after{content:"";position:absolute;left:34px;top:122px;width:36px;height:36px;border-radius:50%;background:radial-gradient(#fff6d8,#e6cd9800 70%);opacity:0}#lz.zap::after{animation:zap .7s .75s}@keyframes zap{30%{opacity:1;transform:scale(1.7)}}@media(max-width:620px){#lz{transform-origin:0 0}}
+</style><link rel="stylesheet" href="live.css"><script src="live.js"></script></head><body>
+<header><span class="logo">Сәуле</span><nav id="nav"><button data-v="book">Цены и запись</button><button data-v="cab">Мой кабинет</button></nav></header>
+<main id="m"></main><div id="lz" aria-hidden="true"></div><p class="note">Макет AI BASTAU. Студия, цены и бонусы вымышлены.</p>
+<script type="module">
+import {$, money, days, long, short} from './d.js';
+const Z = {face: ['Лицо', [['Верхняя губа', 15, 3000], ['Подбородок', 15, 4000], ['Лицо полностью', 30, 10000]]], arm: ['Подмышки', [['Подмышки', 15, 5000]]], hand: ['Руки', [['Руки до локтя', 30, 9000], ['Руки полностью', 45, 14000]]], bik: ['Бикини', [['Классическое', 20, 8000], ['Глубокое', 30, 12000]]], leg: ['Ноги', [['Голени', 30, 12000], ['Ноги полностью', 60, 22000]]]};
+const D = days(4), H = ['11:00', '12:30', '14:00', '16:30', '18:00'], S = {v: 'book', z: 'leg', pick: ['Голени'], step: 'pick', d: 0, t: '', bonus: 1240, vis: [['Подмышки', '5 000 ₸', '+150']]};
+const all = Object.values(Z).flatMap(z => z[1]), got = () => all.filter(x => S.pick.includes(x[0])), sum = () => got().reduce((a, x) => a + x[2], 0), min = () => got().reduce((a, x) => a + x[1], 0);
+const c = z => `data-z="${z}" class="${z == S.z ? 'on' : Z[z][1].some(x => S.pick.includes(x[0])) ? 'has' : ''}"`;
+const cap = (x, y, w, h, r, a = 0, k = 'class="b"') => `<rect ${k} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" transform="rotate(${a} ${x + w / 2} ${y})"/>`;
+const fig = () => `<svg class="f" viewBox="0 0 260 560" role="group" aria-label="Выберите зону на фигуре"><ellipse ${c('face')} cx="130" cy="48" rx="31" ry="40"/>${cap(117, 84, 26, 34, 12)}
+${cap(70, 116, 30, 210, 15, 9, c('hand'))}${cap(160, 116, 30, 210, 15, -9, c('hand'))}<path class="b" d="M92 112Q130 100 168 112Q180 116 178 140L168 206Q166 226 174 258L86 258Q94 226 92 206L82 140Q80 116 92 112Z"/>
+<ellipse ${c('arm')} cx="92" cy="146" rx="12" ry="16"/><ellipse ${c('arm')} cx="168" cy="146" rx="12" ry="16"/><path ${c('bik')} d="M85 262L175 262Q180 280 178 296L132 314L128 314L82 296Q80 280 85 262Z"/>
+<path ${c('leg')} d="M81 302L127 320L120 420L110 536Q108 548 98 548Q90 548 89 536L82 420Z"/><path ${c('leg')} d="M179 302L133 320L140 420L150 536Q152 548 162 548Q170 548 171 536L178 420Z"/></svg>`;
+const right = () => S.step == 'pick' ? `<h2>${Z[S.z][0]}</h2><div style="margin-top:14px">${Z[S.z][1].map(x => `<button class="row ${S.pick.includes(x[0]) ? 'on' : ''}" data-p="${x[0]}" aria-pressed="${S.pick.includes(x[0])}"><span>${x[0]}<small>${x[1]} мин</small></span><span class="num">${money(x[2])}<i>${S.pick.includes(x[0]) ? '✓' : '+'}</i></span></button>`).join('')}</div><div class="sum num"><span>${min()} мин</span><span>${money(sum())}</span></div><button class="go" data-a="time" ${sum() ? '' : 'disabled'}>${sum() ? 'Выбрать время' : 'Выберите зону'}</button>`
+  : S.step == 'time' ? `<button class="back" data-a="pick">Назад к зонам</button><h2>Когда вам удобно?</h2><div class="t">${D.map((d, i) => `<button data-d="${i}" class="${i == S.d ? 'on' : ''}">${short(d)}</button>`).join('')}</div><div class="t">${H.map((t, i) => `<button data-t="${t}" class="${t == S.t ? 'on' : ''}" ${(i + S.d) % 3 == 1 ? 'disabled' : ''}>${t}</button>`).join('')}</div><div class="sum num"><span>${got().map(x => x[0]).join(', ')}</span><span>${money(sum())}</span></div><button class="go" data-a="ok" ${S.t ? '' : 'disabled'}>${S.t ? `Записаться, ${short(D[S.d])} в ${S.t}` : 'Выберите время'}</button>`
+  : `<h2>Вы записаны</h2><p style="margin:14px 0">${long(D[S.d])}, ${S.t}. ${got().map(x => x[0]).join(', ')}, ${money(sum())}.</p><p style="margin-bottom:20px">После визита начислим ${Math.round(sum() * .03).toLocaleString('ru-RU')} бонусов.</p><button class="go" data-a="cab">Открыть мой кабинет</button>`;
+function draw() {
+  document.querySelectorAll('#nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v == S.v));
+  $('m').innerHTML = S.v == 'cab' ? `<div class="cab up"><div class="card"><div><span>Сәуле</span><span>кешбэк 3%</span></div><b class="num">${S.bonus.toLocaleString('ru-RU')}</b><div><span>бонусов на карте</span><span>№ 0417</span></div></div><div><h2 style="margin-bottom:18px">Мои визиты</h2>${S.next ? `<div class="v"><span>${S.next}</span><span>предстоит</span></div>` : ''}${S.vis.map(v => `<div class="v num"><span>${v[0]}, ${v[1]}</span><span>${v[2]} бонусов</span></div>`).join('')}<button class="back" data-v="book" style="margin-top:14px">Записаться ещё</button></div></div>`
+    : `<div class="say"><h1>Покажите зону. Цена сложится сама</h1><p class="lead">Нажмите на фигуру или выберите в списке, затем подберите удобное время.</p><div class="tabs">${Object.entries(Z).map(([k, z]) => `<button data-z="${k}" class="${k == S.z ? 'on' : ''}">${z[0]}</button>`).join('')}</div></div>${fig()}<section class="box up">${right()}</section>`;
+}
+onclick = e => { const b = e.target.closest('[data-z],[data-p],[data-a],[data-d],[data-t],[data-v]'); if (!b || b.disabled) return; const d = b.dataset;
+  if (d.z) { S.z = d.z; if (S.step != 'time') { if (S.step == 'done') S.pick = []; S.step = 'pick'; } else S.step = 'pick'; } if (d.p) S.pick = S.pick.includes(d.p) ? S.pick.filter(x => x != d.p) : [...S.pick, d.p]; if (d.d) { S.d = +d.d; S.t = ''; } if (d.t) S.t = d.t;
+  if (d.v) { S.v = d.v; if (S.step == 'done') { S.step = 'pick'; S.pick = []; S.t = ''; } } if (d.a == 'time' || d.a == 'pick') S.step = d.a; if (d.a == 'ok') { S.step = 'done'; S.next = `${short(D[S.d])}, ${S.t}. ${got().map(x => x[0]).join(', ')}`; } if (d.a == 'cab') { S.v = 'cab'; S.step = 'pick'; S.pick = []; S.t = ''; } draw(); };
+draw();
+
+/* аппарат в 3D подлетает к выбранной зоне */
+import {T, V, opt, ok, stage, model, rad, io, mix, stir} from '../3d/kit.js';
+const L = $('lz'); let z0;
+function fly() { const e = document.querySelector('.f .on'), on = e && S.v == 'book'; L.style.opacity = on ? 1 : 0; if (!on) return; const b = e.getBoundingClientRect(), all = [...document.querySelectorAll('.f .on')].map(x => x.getBoundingClientRect()), r = all.reduce((a, x) => x.right > a.right ? x : a, b), k = innerWidth < 621 ? .72 : 1; const x = r.right + scrollX - 58 * k - (S.z == 'leg' || S.z == 'hand' ? r.width * .28 : 0), y = r.top + scrollY + Math.min(r.height * .4, 120) - 140 * k; L.style.transform = `translate(${Math.min(x, innerWidth - 285 * k)}px,${y}px) scale(${k})`; if (z0 != S.z) { z0 = S.z; L.classList.remove('zap'); void L.offsetWidth; L.classList.add('zap'); lz && (lz.t = 0, stir()); } }
+opt.light = true; let lz = null;
+if (ok()) { const F = await import('../3d/sfery.js'); lz = stage(L, {view: {p: [0, 6, 74], a: [0, 0, 0], lens: 62, ref: 1, sway: .5}, make(s) { s.g = new T.Group(); const m = model(F, 'laser'); m.rotation.set(rad(-14), 0, rad(-72)); s.g.add(m); s.g.scale.setScalar(.95); s.scene.add(s.g); }, tick(s) { const k = Math.sin(io(s.t / 1.1) * Math.PI); s.g.position.set(-11 + k * 3, .6, k * 4); s.g.rotation.y = k * .5; return s.t < 1.2; }}); fly(); new MutationObserver(fly).observe($('m'), {childList: true}); addEventListener('resize', fly); new ResizeObserver(fly).observe(document.body); document.fonts.ready.then(fly); }
+</script></body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Ұя, кухни на заказ</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../lib/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../live.css"><script src="../live.js"></script></head><body>
+<div id="stage"><canvas id="c" aria-label="Объёмная кухня. Дверцы открываются по нажатию."></canvas></div>
+<header><b class="logo">Ұя</b><span class="where">Кухни на заказ, Атырау</span><button id="light" aria-pressed="false">Вечер</button></header>
+<main>
+<div id="say"><h1 id="h">Откройте свою кухню до покупки</h1><p id="p">Нажмите на любую дверцу. Цвет и столешницу меняйте прямо здесь.</p></div>
+<div id="opt"></div>
+</main>
+<footer>
+<nav id="nav" aria-label="Части кухни"><i id="mark"></i></nav>
+<button id="sum" aria-expanded="false" aria-controls="bill"><small>Эта кухня с установкой</small><strong id="price"></strong></button>
+<button id="go">Вызвать замерщика</button>
+</footer>
+<div id="bill" hidden></div>
+<dialog id="d"><form method="dialog"><h2 id="dh">Когда приехать на замер?</h2><p id="dp">Замер занимает около часа. Покажем образцы фасадов при вашем свете.</p><div id="days"></div><div id="hours"></div><button id="ok" type="button"></button><button id="no" type="submit">Закрыть</button></form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
