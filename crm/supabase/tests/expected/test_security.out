@@ -1,0 +1,50 @@
+existing phone: limited=true same_token=false client_id=null signed=true
+key view: name=Злоумышленник bonus=0 appts=1 own=true client_id=null
+key anketa_get=null
+key anketa_submit=false
+ok key cannot cancel a1: Запись не найдена
+full view appts=2 hides key appt=true name=Клиент А
+ok full token cannot cancel key appt
+key cancels own=true
+key after cancel appts=0
+new phone: limited=false has client_id=true signed=false
+new anketa_get name=Новая Клиентка
+new anketa_submit=true
+anketa whitelist: evil kept=false allergy kept=true signed=true
+audit keeps signature=0
+ok huge signature refused
+ok bad signature refused
+ok anketa rate limit after 5: Анкету отправляли слишком часто. Попробуйте через час
+ok ip rate limit after 10: Слишком много записей подряд. Попробуйте позже или позвоните нам
+other ip can book
+xff ip=203.0.113.7
+cf ip=198.51.100.9
+no headers ip=unknown
+cert code strong=true
+distinct codes of 2000=2000
+old code still found balance=20000
+ok cert check limit after 30: Слишком много проверок. Попробуйте через час или позвоните нам
+busy past rows=0
+ok anon cannot read client_keys
+ok owner cannot read client_keys
+ok owner cannot read rate
+ok member account locked
+ok owner role locked
+ok owner row cannot be deleted
+owner renames member rows=1
+owner master->admin rows=1
+ok bad color refused
+ok bad hours refused
+ok bad tz refused
+ok javascript link refused
+ok quoted link refused
+ok bad cancelHours refused
+ok bad deposit refused
+ok bad staff color refused
+valid settings saved rows=1
+audit keeps med text=0
+audit notes med change=1
+owner deleted key appt rows=1
+key rows after delete=0
+key after delete=null
+platform admin sets owner rows=1

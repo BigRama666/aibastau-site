@@ -1,0 +1,58 @@
+# Автопроверки CRM: сборка совпадает с app/index.html, скрипты без синтаксических ошибок,
+# миграции базы накатываются на чистый PostgreSQL 16, проверки доступа и безопасности проходят.
+name: CRM
+
+on:
+  push:
+    paths: ['crm/**', 'app/index.html', '.github/workflows/crm.yml']
+  pull_request:
+    paths: ['crm/**', 'app/index.html', '.github/workflows/crm.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Собрать и сверить с app/index.html
+        run: |
+          sh crm/build-prod.sh /tmp/index.html
+          if ! cmp -s /tmp/index.html app/index.html; then
+            echo "::error::app/index.html не совпадает с исходниками crm/. Пересоберите: sh crm/build-prod.sh"
+            exit 1
+          fi
+      - name: Синтаксис скриптов
+        run: |
+          node crm/tools/check-build.mjs app/index.html
+          sh crm/build-demo.sh /tmp/demo.html && node crm/tools/check-build.mjs /tmp/demo.html
+      - name: Проверки функций Supabase
+        run: |
+          shopt -s nullglob
+          tests=(crm/supabase/functions/*/*.test.mjs)
+          if [ ${#tests[@]} -gt 0 ]; then node --test "${tests[@]}"; else echo "нет тестов функций"; fi
+
+  database:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: PostgreSQL 16
+        run: |
+          if [ ! -x /usr/lib/postgresql/16/bin/initdb ]; then
+            sudo apt-get update -q && sudo apt-get install -y -q postgresql-16
+          fi
+          sudo cp crm/supabase/local/stubs/* /usr/share/postgresql/16/extension/
+          mkdir -p /tmp/pg
+          /usr/lib/postgresql/16/bin/initdb -D /tmp/pg/data -U postgres --auth=trust > /dev/null
+          /usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg/data -l /tmp/pg/log -w \
+            -o "-p 54329 -k /tmp/pg -c listen_addresses='' -c wal_level=logical" start
+      - name: Миграции и проверки базы
+        env:
+          PGHOST: /tmp/pg
+          PGPORT: '54329'
+          PGUSER: postgres
+        run: bash crm/supabase/local/run-tests.sh

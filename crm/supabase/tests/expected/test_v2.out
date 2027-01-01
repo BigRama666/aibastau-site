@@ -1,0 +1,43 @@
+ok overlap blocked
+ok member staff checked
+owner tenants=1
+owner clients=1
+owner appts=2
+ok owner cannot write other tenant
+ok owner cannot change modules
+ok owner cannot extend rent
+owner rename rows=1
+owner add client ok
+ok members only via function
+master appts=1
+master payments=0
+master status rows=1
+master other appt rows=0
+master other tenant same staff id rows=0
+ok master cannot change price
+other owner sees relax clients=0
+readonly clients=2
+ok readonly insert blocked
+blocked clients=0
+blocked tenants visible=1
+blocked public page=null
+paid until=DATE
+anon clients=0
+public services=1 staff=2
+busy=2
+catalog=2
+ok 10:00 busy: Это время уже занято, выберите другое
+booked 11:00 staff=s1 deposit=3000 signed=false
+ok s1 11:00 taken: Это время уже занято, выберите другое
+s2 11:00 staff=s2
+ok off-grid refused
+anketa for=Анна signed=false
+ok signature required
+anketa saved=true
+anketa signed=true
+cert balance=20000
+cert other tenant=null
+order=true
+ok rate limit: С этого номера уже есть несколько записей. Позвоните нам, пожалуйста
+relax clients now=4
+online appts=2
