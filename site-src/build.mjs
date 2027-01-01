@@ -7,9 +7,9 @@ const SRC = new URL('.', import.meta.url).pathname, OUT = SRC + '../', SITE = 'h
 const wr = (p, t) => { mkdirSync((OUT + p).replace(/[^/]*$/, ''), {recursive: true}); writeFileSync(OUT + p, t); }, att = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // код и стили: из site-src в /s/. Картинки, шрифты, макеты и 3D лежат сразу в /s/
-for (const f of ['site.js', 'agr.js', 'bylo.js', 'data.js', 'site.css']) cpSync(SRC + f, `${OUT}s/${f}`);
-const V = createHash('sha1').update(['site.js', 'agr.js', 'bylo.js', 'data.js', 'site.css'].map(f => rd(SRC + f, 'utf8')).join('')).digest('hex').slice(0, 8);
-for (const f of ['site.js', 'agr.js', 'bylo.js']) writeFileSync(`${OUT}s/${f}`, rd(SRC + f, 'utf8').replace(/from '\.\/(\w+)\.js'/g, `from './$1.js?v=${V}'`));
+for (const f of ['site.js', 'agr.js', 'bylo.js', 'kalk.js', 'data.js', 'site.css']) cpSync(SRC + f, `${OUT}s/${f}`);
+const V = createHash('sha1').update(['site.js', 'agr.js', 'bylo.js', 'kalk.js', 'data.js', 'site.css'].map(f => rd(SRC + f, 'utf8')).join('')).digest('hex').slice(0, 8);
+for (const f of ['site.js', 'agr.js', 'bylo.js', 'kalk.js']) writeFileSync(`${OUT}s/${f}`, rd(SRC + f, 'utf8').replace(/from '\.\/(\w+)\.js'/g, `from './$1.js?v=${V}'`));
 
 // заголовок вкладки и описание для поиска
 const META = {
@@ -23,6 +23,7 @@ const META = {
   'kak-rabotaem': ['Как мы работаем', 'Пять этапов: переговоры, техническое задание, код, тесты и запуск. Что нужно от вас и что вы получите на каждом.'],
   'o-nas': ['О нас', 'AI BASTAU, студия разработки в Атырау. Много лет оказываем услуги людям и компаниям, поэтому знаем, как бизнес устроен внутри.'],
   kontakty: ['Контакты и реквизиты', 'Телефон и WhatsApp +7 778 825 75 51, почта info@aibastau.kz. Атырау, пр. Азаттык, 26, офис 3. ТОО «AiBastau», БИН 170140010271.'],
+  kalkulyator: ['Калькулятор: сколько стоит сотрудник в 2027 году', 'Полный расход на сотрудника в Казахстане по ставкам 2027 года: месяц, год и рабочий час. Сколько стоит ручная работа.'],
   politika: ['Политика данных', 'Какие данные ТОО «AiBastau» получает через сайт, для чего они нужны и как их удалить.']
 };
 for (const m of MOCK) META[m.id] = [`${m.n}: живой макет`, `${m.p} ${m.kind} можно попробовать на странице. Компания и цены вымышлены.`];
@@ -56,7 +57,9 @@ ${foot}
 ${id == 'home' ? bar + '\n' : ''}<div id="t" role="status"></div>
 <script type="module" src="/s/site.js?v=${V}"></script></body></html>
 `; }
-for (const id in URL_) wr(url(id).slice(1) + 'index.html', page(id));
+// дата в карте сайта меняется только у страниц, где изменилось содержание: иначе проверка на GitHub падала бы на следующий день после сборки
+const old = f => { try { return rd(OUT + f, 'utf8'); } catch { return ''; } }, bare = h => h.replace(/\?v=[0-9a-f]{8}/g, ''), MAP = old('sitemap.xml'), DAY = {};
+for (const id in URL_) { const f = url(id).slice(1) + 'index.html', h = page(id), was = MAP.match(new RegExp(`<loc>${SITE}${url(id)}</loc><lastmod>([\\d-]+)`))?.[1]; DAY[url(id)] = was && bare(old(f)) == bare(h) ? was : TODAY; wr(f, h); }
 
 // 404: сначала короткие адреса бизнесов из CRM (aibastau.kz/имя), так их открывают клиенты
 wr('404.html', `<!DOCTYPE html>
@@ -69,7 +72,7 @@ ${nav('404')}
 <main id="page"><section class="hed" style="min-height:60vh"><div class="in"><h1>Такой страницы нет</h1><p class="lead">Возможно, ссылка устарела или в адресе опечатка.</p><div class="acts"><a class="go" href="/">На главную</a><a class="ln" href="${url('kontakty')}">Контакты</a></div></div></section></main>
 ${foot}<div id="t" role="status"></div><script type="module" src="/s/site.js?v=${V}"></script></body></html>
 `);
-wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(URL_).map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(URL_).map(u => `<url><loc>${SITE}${u}</loc><lastmod>${DAY[u]}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 wr('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 cpSync(SRC + 'favicon.ico', OUT + 'favicon.ico');
 console.log(`страниц: ${Object.keys(URL_).length}, версия ${V}`, TEAM.every(x => x.f && x.r && x.b && x.img) ? '' : 'блок команды скрыт: нет данных');

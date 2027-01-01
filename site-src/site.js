@@ -2,6 +2,7 @@
 import {TEL, TEL_T, FIRM} from './data.js';
 import {bylo} from './bylo.js';
 import {agr} from './agr.js';
+import {kalk} from './kalk.js';
 const $ = i => document.getElementById(i), map = (a, f) => a.map(f).join(''), wa = t => `https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
 const drop = v => { $('ub').parentElement.classList.toggle('on', v); $('ub').setAttribute('aria-expanded', v); }, close = () => { drop(false); $('mn').classList.remove('on'); $('bg').setAttribute('aria-expanded', 'false'); $('bg').textContent = 'Меню'; };
 /* живые макеты в ленте: грузятся заранее при подходе */
@@ -35,6 +36,6 @@ function glass() { const ok = $('ok'), wl = ok.querySelector('.wl'), T = ['s-gem
   function draw() { raf = 0; x += (X - x) * .07; y += (Y - y) * .07; wl.style.transform = `rotateX(${22 - y * 2.4}deg) rotateY(${x * 3}deg) rotateZ(-13deg) scale(1.14)`; ok.style.setProperty('--s', `${x * 26}px`); if (on && Math.abs(X - x) + Math.abs(Y - y) > .002) go(); }
   if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) ok.onpointermove = e => { X = e.clientX / innerWidth * 2 - 1; Y = e.clientY / innerHeight * 2 - 1; go(); };
   const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; ok.classList.toggle('off', !on); }); io.observe(ok); return () => { on = false; io.disconnect(); }; }
-if ($('need')) form(); bylo(); agr(); feed(); if ($('ok')) glass();
+if ($('need')) form(); bylo(); agr(); feed(); if ($('ok')) glass(); if ($('kalk')) kalk();
 // при возврате кнопкой «Назад» меню закрыто
 addEventListener('pageshow', e => { if (e.persisted) close(); });
