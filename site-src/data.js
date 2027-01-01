@@ -13,7 +13,7 @@ export const MOCK = [
 ];
 
 // адреса страниц
-export const URL_ = {home: '/', saity: '/saity/', prilozheniya: '/veb-prilozheniya/', crm: '/crm-i-uchet/', avtomatizaciya: '/avtomatizaciya/', makety: '/makety/', raboty: '/raboty/', 'kak-rabotaem': '/kak-rabotaem/', 'o-nas': '/o-nas/', kontakty: '/kontakty/', politika: '/politika/'};
+export const URL_ = {home: '/', saity: '/saity/', prilozheniya: '/veb-prilozheniya/', crm: '/crm-i-uchet/', avtomatizaciya: '/avtomatizaciya/', makety: '/makety/', raboty: '/raboty/', 'kak-rabotaem': '/kak-rabotaem/', 'o-nas': '/o-nas/', kontakty: '/kontakty/', politika: '/politika/', kalkulyator: '/kalkulyator/'};
 for (const m of ['lazer', 'remont', 'snab', 'kuhni', 'app', 'crm', 'bot']) URL_['maket-' + m] = `/makety/${{app: 'prilozhenie', crm: 'uchet', bot: 'ii-assistent', snab: 'snabzhenie'}[m] || m}/`;
 for (const w of ['deva', 'sp', 'gem']) URL_['rabota-' + w] = `/raboty/${{sp: 'servicepro', gem: 'gemini'}[w] || w}/`;
 
